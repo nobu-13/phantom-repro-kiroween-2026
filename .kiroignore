@@ -1,0 +1,15 @@
+# No real confidential input belongs in this development workspace.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials/
+secrets/
+.phantom-private/
+.prep-private/
+node_modules/
+dist/
+coverage/
+.DS_Store

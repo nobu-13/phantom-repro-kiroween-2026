@@ -1,0 +1,825 @@
+diff --git a/prep-policy.json b/prep-policy.json
+index 95fa2ca..890d9ae 100644
+--- a/prep-policy.json
++++ b/prep-policy.json
+@@ -1,30 +1,32 @@
+ {
+   "schemaVersion": 1,
+-  "phase": "core-generator-code-only",
++  "phase": "core-runner-integration-code-only",
+   "productImplementationAuthorized": true,
+-  "implementationAuthorizationScope": "CORE_GENERATOR_CODE_ONLY",
++  "implementationAuthorizationScope": "CORE_RUNNER_INTEGRATION_CODE_ONLY",
+   "implementationAuthorizationBasis": {
+-    "coreDesignProposalCommit": "9203039087e3af975669b3b23200adbd72d7feea",
++    "stage2ProposalCommit": "a47ec50f7fea20e3a00c570c37ca898fade7c548",
+     "authorizedBy": "human",
+     "date": "2026-11-09"
+   },
+   "implementationAllowed": [
+     "authorization_policy_migration",
+     "previous_policy_freezing",
+-    "candidate_generator_interface",
+-    "candidate_generator_input_validation",
+-    "candidate_generator_deterministic_transformation",
+-    "candidate_generator_artifact_manifest",
+-    "candidate_generator_provenance",
+-    "candidate_generator_independence_checks",
+-    "candidate_generator_admission_decision",
++    "runner_integration_contract_types",
++    "candidate_artifact_handoff",
++    "candidate_runtime_bundle_assembly",
++    "fixture_dependency_materialization_code",
++    "lima_copy_shell_command_construction",
++    "guest_runner_agent_source",
++    "engagement_observer_source",
++    "observation_extraction_code",
++    "runrecord_assembly_code",
++    "candidate_run_authorization_schema",
++    "generator_runner_contract_alignment",
+     "candidate_reference_fixture_authoring",
+-    "verifier_core_public_api_consumption",
+-    "candidate_generator_unit_tests",
++    "runner_integration_unit_tests",
+     "generator_test_tempdir_io",
+-    "root_test_script_generator_inclusion",
+-    "root_typecheck_script_generator_inclusion",
+-    "candidate_generator_documentation",
++    "test_tempdir_ledger_io",
++    "runner_integration_documentation",
+     "next_human_gate_proposal_documentation",
+     "kiro_development_evidence"
+   ],
+@@ -122,71 +124,102 @@
+     "generated_candidate_promotion_to_verified_or_shareable",
+     "apps_studio_change",
+     "packaging_or_distribution",
+-    "protected_or_ignored_path_access"
++    "protected_or_ignored_path_access",
++    "runner_integration_execution_constant_change",
++    "guest_agent_execution",
++    "registry_dependency_materialization",
++    "measured_runrecord_emission",
++    "expected_observation_substitution",
++    "reference_snapshot_in_candidate_vm",
++    "candidate_run_authorization_enablement",
++    "isolated_runtime_validation_execution",
++    "real_candidate_execution",
++    "measured_evidence_issuance"
+   ],
+   "implementationDeniedExceptions": [
+     {
+       "denied": "candidate_generator",
+       "deniedScope": "Any Candidate Generator.",
+       "exceptionAllowed": [
+-        "candidate_generator_interface",
+-        "candidate_generator_input_validation",
+-        "candidate_generator_deterministic_transformation",
+-        "candidate_generator_artifact_manifest",
+-        "candidate_generator_provenance",
+-        "candidate_generator_independence_checks",
+-        "candidate_generator_admission_decision",
++        "generator_runner_contract_alignment",
+         "candidate_reference_fixture_authoring",
+-        "candidate_generator_unit_tests",
+         "generator_test_tempdir_io"
+       ],
+-      "exceptionScope": "Deterministic Candidate Generator code under packages/candidate-generator only. Inputs are the hand-written synthetic fixtures under packages/candidate-generator/fixtures; outputs are written only to test temporary directories. Generated files and reference fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM. Admission is a data decision and never a permission to execute.",
++      "exceptionScope": "Only aligning the existing deterministic generator under packages/candidate-generator with the Runner contract (stdout-json/v1 observations, Runner-supplied scenario input, closed extractor and method ids), amending its hand-written synthetic fixtures (package manifests, a reference driver), and its tests writing to test temporary directories. Generated files and fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM.",
+       "paths": [
+         "packages/candidate-generator/**"
+       ]
+     },
+     {
+-      "denied": "ci_workflow_or_root_test_script_integration",
+-      "deniedScope": "Any CI workflow change and any root npm script change that adds tests or type checks to CI.",
++      "denied": "runner_agent",
++      "deniedScope": "Any Runner Agent.",
+       "exceptionAllowed": [
+-        "root_test_script_generator_inclusion",
+-        "root_typecheck_script_generator_inclusion"
++        "guest_runner_agent_source"
+       ],
+-      "exceptionScope": "Only these two script value changes in package.json (append only). Workflows stay unchanged.",
+-      "file": "package.json",
+-      "scriptChanges": [
+-        {
+-          "script": "test",
+-          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio",
+-          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio && node --test \"packages/candidate-generator/test/**/*.test.ts\""
+-        },
+-        {
+-          "script": "typecheck",
+-          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json",
+-          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json && tsc -p packages/candidate-generator/tsconfig.json"
+-        }
++      "exceptionScope": "Only the source of the guest Runner Agent under packages/runner-controller, checked statically and with fake facts. It is never copied into a VM, started or executed.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "engagement_extractor_implementation",
++      "deniedScope": "Any engagement extractor.",
++      "exceptionAllowed": [
++        "engagement_observer_source"
++      ],
++      "exceptionScope": "Only the engagement observer and trace parser source under packages/runner-controller, tested on synthetic trace text. No tracer is started.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "observation_extractor_registry_implementation",
++      "deniedScope": "Any observation extractor registry.",
++      "exceptionAllowed": [
++        "observation_extraction_code"
++      ],
++      "exceptionScope": "Only the closed extractor registry of design.md 9.1 under packages/runner-controller, tested on synthetic bytes. No process output is read.",
++      "paths": [
++        "packages/runner-controller/**"
+       ]
+     },
+     {
+-      "denied": "root_npm_script_change_beyond_synthetic_cli_inclusion",
+-      "deniedScope": "Any root npm script change other than the synthetic CLI inclusion.",
++      "denied": "runrecord_full_acquisition",
++      "deniedScope": "Acquiring RunRecords from runs.",
+       "exceptionAllowed": [
+-        "root_test_script_generator_inclusion",
+-        "root_typecheck_script_generator_inclusion"
++        "runrecord_assembly_code"
+       ],
+-      "exceptionScope": "Only these two script value changes in package.json (append only). The script set is unchanged.",
+-      "file": "package.json",
+-      "scriptChanges": [
+-        {
+-          "script": "test",
+-          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio",
+-          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio && node --test \"packages/candidate-generator/test/**/*.test.ts\""
+-        },
+-        {
+-          "script": "typecheck",
+-          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json",
+-          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json && tsc -p packages/candidate-generator/tsconfig.json"
+-        }
++      "exceptionScope": "Only assembling Task A RunRecords from synthetic facts under packages/runner-controller, validated with the Task A public API. evidenceClass measured is never emitted.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "dependency_materialization_pipeline",
++      "deniedScope": "Any dependency materialization.",
++      "exceptionAllowed": [
++        "fixture_dependency_materialization_code"
++      ],
++      "exceptionScope": "Only building the TargetArtifactManifest and the read-only dependency tree of a synthetic package from the generator fixtures, in memory or in test temporary directories. No registry, lockfile install, network or script.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "runner_controller_integration",
++      "deniedScope": "Integrating the Runner Controller with other packages.",
++      "exceptionAllowed": [
++        "runner_integration_contract_types",
++        "candidate_artifact_handoff",
++        "candidate_runtime_bundle_assembly",
++        "lima_copy_shell_command_construction",
++        "candidate_run_authorization_schema",
++        "runner_integration_unit_tests",
++        "test_tempdir_ledger_io"
++      ],
++      "exceptionScope": "Only code and non-executing tests under packages/runner-controller connecting the Candidate artifact to the Controller (contract types, artifact handoff, runtime bundle, Lima copy / shell argv construction, candidate-run authorization schema). Every execution gate stays REFUSED and every execution constant stays unchanged.",
++      "paths": [
++        "packages/runner-controller/**"
+       ]
+     }
+   ],
+diff --git a/tools/b2-entry/test/authorization-migration.test.mjs b/tools/b2-entry/test/authorization-migration.test.mjs
+index 5c08e36..a450ef3 100644
+--- a/tools/b2-entry/test/authorization-migration.test.mjs
++++ b/tools/b2-entry/test/authorization-migration.test.mjs
+@@ -27,11 +27,11 @@ test('the frozen B2 Entry Closure authorization is the exact, unchanged B2 Entry
+ // Updated by the B2-P1b + P1d, B2-P1c, B2 real readiness, B2 pre-smoke hardening, B2 async boundary hardening, B2 OS
+ // binding safety closure, B2 process ownership closure, B2 durable ownership final safety (2026-11-05), B2 limited OS
+ // harness preparation, B2 limited OS execution preparation, B2 HS-01 real OS safety closure, B2 HS-01 real OS wiring
+-// source-only, B2 HS-01 execution entry code-only, B2 HS-01 CWD preflight code-only, synthetic product E2E CLI code-only (2026-11-06), synthetic CLI CI integration code-only and Phantom Studio client UI code-only (2026-11-07) and Core Generator code-only (2026-11-09) migrations: the live policy is now the Core Generator code-only scope. The B2 Entry harness still refuses it exactly as it refused the earlier scopes.
+-test('the live policy is the Core Generator code-only scope and is not accepted by the B2 Entry harness (no fallback, no union)', () => {
++// source-only, B2 HS-01 execution entry code-only, B2 HS-01 CWD preflight code-only, synthetic product E2E CLI code-only (2026-11-06), synthetic CLI CI integration code-only and Phantom Studio client UI code-only (2026-11-07) and Core Generator code-only (2026-11-09) and Runner Integration code-only (Stage 2A) migrations: the live policy is now the Runner Integration code-only scope. The B2 Entry harness still refuses it exactly as it refused the earlier scopes.
++test('the live policy is the Runner Integration code-only scope and is not accepted by the B2 Entry harness (no fallback, no union)', () => {
+   const l = live();
+-  assert.equal(l.phase, 'core-generator-code-only'); assert.equal(l.implementationAuthorizationScope, 'CORE_GENERATOR_CODE_ONLY');
+-  assert.deepEqual(l.implementationAuthorizationBasis, { coreDesignProposalCommit: '9203039087e3af975669b3b23200adbd72d7feea', authorizedBy: 'human', date: '2026-11-09' });
++  assert.equal(l.phase, 'core-runner-integration-code-only'); assert.equal(l.implementationAuthorizationScope, 'CORE_RUNNER_INTEGRATION_CODE_ONLY');
++  assert.deepEqual(l.implementationAuthorizationBasis, { stage2ProposalCommit: 'a47ec50f7fea20e3a00c570c37ca898fade7c548', authorizedBy: 'human', date: '2026-11-09' });
+   assert.equal(checkScope(l), 'PHASE_NOT_B2_ENTRY_CLOSURE');
+   // Combining the two scopes, or relabelling one with the other's phase / scope, is never SCOPE_OK.
+   const f = frozen();
+diff --git a/tools/prep/check.mjs b/tools/prep/check.mjs
+index 85ad86d..84a1214 100644
+--- a/tools/prep/check.mjs
++++ b/tools/prep/check.mjs
+@@ -363,6 +363,7 @@ const PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY_AUTHORIZATION = {
+   denied: [...SYNTHETIC_CLI_CI_INTEGRATION_CODE_ONLY_AUTHORIZATION.denied, ...["renderer_verdict_generation","renderer_evidence_mutation","renderer_node_integration","renderer_arbitrary_command_execution","ipc_unlisted_or_unvalidated_channel","external_navigation_or_remote_content","file_access_outside_user_selected_bundle_settings_or_saved_draft","runner_adapter_execution","ui_backend_operation_simulation","unapproved_or_generated_asset_substitution","auto_update","telemetry_or_crash_report_upload","developer_id_signing_or_notarization","installer_publication_or_release_upload","dependency_outside_approved_list","studio_ci_electron_e2e_without_workflow_gate"]],
+   deniedExceptions: PHANTOM_STUDIO_CLIENT_UI_DENIED_EXCEPTIONS,
+ };
++// RETIRED by the Runner Integration code-only migration (Stage 2A): kept only in RETIRED_AUTHORIZATIONS_BY_PHASE.
+ // Core Generator, CODE ONLY (Stage 1 of docs/design/core/policy-migration-proposal.md, Human Decision
+ // CORE_GENERATOR_CODE_ONLY_CONDITIONALLY_AUTHORIZED, 2026-11-09, basis = Stage 1 migration proposal commit 9203039;
+ // the design reviewed in 568fb59 is unchanged). A deterministic Candidate Generator under packages/candidate-generator: interface, input validation,
+@@ -411,13 +412,75 @@ const CORE_GENERATOR_CODE_ONLY_AUTHORIZATION = {
+     'apps_studio_change', 'packaging_or_distribution', 'protected_or_ignored_path_access'],
+   deniedExceptions: CORE_GENERATOR_DENIED_EXCEPTIONS,
+ };
++// Runner Integration, CODE ONLY (Stage 2A of docs/design/core/stage2/README.md; Human Decision H0 fixed the stage
++// order; Stage 2A conditionally approved with H-06, H-09, H-10 and H-16 (basis = proposal commit a47ec50), 2026-11-09). Code and non-executing tests that connect the Stage 1 Candidate artifact to the existing B2
++// Runner Controller: contract types, artifact handoff, runtime bundle assembly, fixture-only dependency
++// materialization, closed Lima copy / shell argv construction (built, never run), guest Runner Agent and engagement
++// observer source (never run), observation extraction and RunRecord assembly over synthetic facts, the schema of a
++// candidate-run Human Authorization (verification stays REFUSED), and the generator / fixture alignment. All 94
++// earlier denied items stay in the same order and 10 are appended. Seven denied items get a narrow exception recorded
++// exactly in deniedExceptions. Nothing is executed: no Lima, VM, guest, process, network, Candidate or reference run,
++// and the B2 execution constants (REAL_EXECUTION_ENABLED, LIMA_REAL_TRANSPORT_EXECUTION_AUTHORIZED,
++// TRUSTED_WALL_CLOCK_AVAILABLE, PRODUCTION_PRIVATE_LEDGER_WRITE_AUTHORIZED, PRODUCTION_VM_CONFIG_WRITE_AUTHORIZED and
++// the empty trusted key list) stay unchanged. Stage 2B (isolated runtime validation), 2C (Candidate execution) and
++// Stage 3 (measured evidence issuance) are separate migrations.
++const RUNNER_INTEGRATION_RC_PATHS = ['packages/runner-controller/**'];
++const RUNNER_INTEGRATION_CONTROLLER_ITEMS = ['runner_integration_contract_types', 'candidate_artifact_handoff',
++  'candidate_runtime_bundle_assembly', 'lima_copy_shell_command_construction', 'candidate_run_authorization_schema',
++  'runner_integration_unit_tests', 'test_tempdir_ledger_io'];
++const RUNNER_INTEGRATION_DENIED_EXCEPTIONS = [
++  {denied: 'candidate_generator', deniedScope: 'Any Candidate Generator.',
++    exceptionAllowed: ['generator_runner_contract_alignment', 'candidate_reference_fixture_authoring', 'generator_test_tempdir_io'],
++    exceptionScope: 'Only aligning the existing deterministic generator under packages/candidate-generator with the Runner contract (stdout-json/v1 observations, Runner-supplied scenario input, closed extractor and method ids), amending its hand-written synthetic fixtures (package manifests, a reference driver), and its tests writing to test temporary directories. Generated files and fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM.',
++    paths: ['packages/candidate-generator/**']},
++  {denied: 'runner_agent', deniedScope: 'Any Runner Agent.',
++    exceptionAllowed: ['guest_runner_agent_source'],
++    exceptionScope: 'Only the source of the guest Runner Agent under packages/runner-controller, checked statically and with fake facts. It is never copied into a VM, started or executed.',
++    paths: RUNNER_INTEGRATION_RC_PATHS},
++  {denied: 'engagement_extractor_implementation', deniedScope: 'Any engagement extractor.',
++    exceptionAllowed: ['engagement_observer_source'],
++    exceptionScope: 'Only the engagement observer and trace parser source under packages/runner-controller, tested on synthetic trace text. No tracer is started.',
++    paths: RUNNER_INTEGRATION_RC_PATHS},
++  {denied: 'observation_extractor_registry_implementation', deniedScope: 'Any observation extractor registry.',
++    exceptionAllowed: ['observation_extraction_code'],
++    exceptionScope: 'Only the closed extractor registry of design.md 9.1 under packages/runner-controller, tested on synthetic bytes. No process output is read.',
++    paths: RUNNER_INTEGRATION_RC_PATHS},
++  {denied: 'runrecord_full_acquisition', deniedScope: 'Acquiring RunRecords from runs.',
++    exceptionAllowed: ['runrecord_assembly_code'],
++    exceptionScope: 'Only assembling Task A RunRecords from synthetic facts under packages/runner-controller, validated with the Task A public API. evidenceClass measured is never emitted.',
++    paths: RUNNER_INTEGRATION_RC_PATHS},
++  {denied: 'dependency_materialization_pipeline', deniedScope: 'Any dependency materialization.',
++    exceptionAllowed: ['fixture_dependency_materialization_code'],
++    exceptionScope: 'Only building the TargetArtifactManifest and the read-only dependency tree of a synthetic package from the generator fixtures, in memory or in test temporary directories. No registry, lockfile install, network or script.',
++    paths: RUNNER_INTEGRATION_RC_PATHS},
++  {denied: 'runner_controller_integration', deniedScope: 'Integrating the Runner Controller with other packages.',
++    exceptionAllowed: RUNNER_INTEGRATION_CONTROLLER_ITEMS,
++    exceptionScope: 'Only code and non-executing tests under packages/runner-controller connecting the Candidate artifact to the Controller (contract types, artifact handoff, runtime bundle, Lima copy / shell argv construction, candidate-run authorization schema). Every execution gate stays REFUSED and every execution constant stays unchanged.',
++    paths: RUNNER_INTEGRATION_RC_PATHS},
++];
++const RUNNER_INTEGRATION_CODE_ONLY_AUTHORIZATION = {
++  scope: 'CORE_RUNNER_INTEGRATION_CODE_ONLY',
++  basis: {stage2ProposalCommit: 'a47ec50f7fea20e3a00c570c37ca898fade7c548', authorizedBy: 'human', date: '2026-11-09'},
++  allowed: ['authorization_policy_migration', 'previous_policy_freezing', 'runner_integration_contract_types',
++    'candidate_artifact_handoff', 'candidate_runtime_bundle_assembly', 'fixture_dependency_materialization_code',
++    'lima_copy_shell_command_construction', 'guest_runner_agent_source', 'engagement_observer_source',
++    'observation_extraction_code', 'runrecord_assembly_code', 'candidate_run_authorization_schema',
++    'generator_runner_contract_alignment', 'candidate_reference_fixture_authoring', 'runner_integration_unit_tests',
++    'generator_test_tempdir_io', 'test_tempdir_ledger_io', 'runner_integration_documentation',
++    'next_human_gate_proposal_documentation', 'kiro_development_evidence'],
++  denied: [...CORE_GENERATOR_CODE_ONLY_AUTHORIZATION.denied, 'runner_integration_execution_constant_change',
++    'guest_agent_execution', 'registry_dependency_materialization', 'measured_runrecord_emission',
++    'expected_observation_substitution', 'reference_snapshot_in_candidate_vm', 'candidate_run_authorization_enablement',
++    'isolated_runtime_validation_execution', 'real_candidate_execution', 'measured_evidence_issuance'],
++  deniedExceptions: RUNNER_INTEGRATION_DENIED_EXCEPTIONS,
++};
+ const AUTHORIZATIONS_BY_PHASE = {'task-a-core-1': CORE_1_AUTHORIZATION, 'task-a-core-2-gates': CORE_2_GATES_AUTHORIZATION,
+   'task-a-core-2-correspondence': CORE_2_A1_A2_AUTHORIZATION, 'task-a-core-2-delta-control': CORE_2_A3_A4_AUTHORIZATION,
+   'task-a-finalization': TASK_A_FINALIZATION_AUTHORIZATION,
+   'task-a-integrity-amendment': TASK_A_INTEGRITY_AMENDMENT_AUTHORIZATION,
+   'task-b-b1-isolation': TASK_B_B1_ISOLATION_AUTHORIZATION,
+   'task-b-b2-entry-closure': TASK_B_B2_ENTRY_CLOSURE_AUTHORIZATION,
+-  'core-generator-code-only': CORE_GENERATOR_CODE_ONLY_AUTHORIZATION};
++  'core-runner-integration-code-only': RUNNER_INTEGRATION_CODE_ONLY_AUTHORIZATION};
+ // Retired authorizations: recorded exactly (frozen fixture tools/prep/fixtures/b2-p1a-runner-policy-prep-policy.json) but
+ // never accepted again as a live policy. B2-P1a was superseded by the P1b + P1d offline scope; re-enabling it, falling back
+ // to it or combining it with the current scope is rejected.
+@@ -457,7 +520,9 @@ const RETIRED_AUTHORIZATIONS_BY_PHASE = {'task-b-b2-p1a-runner-policy': TASK_B_B
+   // Retired by the Phantom Studio client UI code-only migration (frozen fixture tools/prep/fixtures/synthetic-cli-ci-integration-code-only-prep-policy.json).
+   'synthetic-cli-ci-integration-code-only': SYNTHETIC_CLI_CI_INTEGRATION_CODE_ONLY_AUTHORIZATION,
+   // Retired by the Core Generator code-only migration (frozen fixture tools/prep/fixtures/phantom-studio-client-ui-code-only-prep-policy.json).
+-  'phantom-studio-client-ui-code-only': PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY_AUTHORIZATION};
++  'phantom-studio-client-ui-code-only': PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY_AUTHORIZATION,
++  // Retired by the Runner Integration code-only migration (frozen fixture tools/prep/fixtures/core-generator-code-only-prep-policy.json).
++  'core-generator-code-only': CORE_GENERATOR_CODE_ONLY_AUTHORIZATION};
+
+ // True only for an exact copy of a retired authorization. Used to verify frozen fixtures; never grants anything.
+ export function retiredAuthorizationMatches(policy) {
+diff --git a/tools/prep/check.test.mjs b/tools/prep/check.test.mjs
+index de741b7..0be34d7 100644
+--- a/tools/prep/check.test.mjs
++++ b/tools/prep/check.test.mjs
+@@ -547,6 +547,37 @@ const CG_EXCEPTIONS=[
+     exceptionAllowed:['root_test_script_generator_inclusion','root_typecheck_script_generator_inclusion'],
+     exceptionScope:'Only these two script value changes in package.json (append only). The script set is unchanged.',file:'package.json',scriptChanges:CG_SCRIPT_CHANGES},
+ ];
++// The Core Generator code-only authorization was RETIRED by the Runner Integration code-only migration (Stage 2A):
++// byte-identical fixture with a fixed SHA-256. Its three exceptions stay only in this frozen record.
++const FROZEN_CG_POLICY=path.join(ROOT,'tools/prep/fixtures/core-generator-code-only-prep-policy.json');
++const FROZEN_CG_POLICY_SHA256='597508ec87cd64985ee02699b0ad444432ba0782fc6da191b09ebdf8a465b3bf';
++const frozenCg=()=>JSON.parse(fs.readFileSync(FROZEN_CG_POLICY,'utf8'));
++function cgb(p){
++  p.phase='core-generator-code-only';p.productImplementationAuthorized=true;p.implementationAuthorizationScope='CORE_GENERATOR_CODE_ONLY';
++  p.implementationAuthorizationBasis=structuredClone(CG_BASIS);p.implementationAllowed=[...CG_ALLOWED];p.implementationDenied=[...CG_DENIED];p.implementationDeniedExceptions=structuredClone(CG_EXCEPTIONS);
++}
++const fromCg=fn=>p=>{cgb(p);fn(p);};
++const asCg=fn=>asPolicy(fromCg(fn));
++// Current state: CORE_RUNNER_INTEGRATION_CODE_ONLY (Stage 2A). 20 Allowed, 94 + 10 Denied, 7 phase-bound exceptions.
++// Code and non-executing tests only: every execution gate and execution constant of the B2 Runner stays as it is.
++const RI_RC_PATHS=['packages/runner-controller/**'];
++const RI_CONTROLLER_ITEMS=['runner_integration_contract_types','candidate_artifact_handoff','candidate_runtime_bundle_assembly','lima_copy_shell_command_construction','candidate_run_authorization_schema','runner_integration_unit_tests','test_tempdir_ledger_io'];
++const RI_ALLOWED=['authorization_policy_migration','previous_policy_freezing','runner_integration_contract_types','candidate_artifact_handoff','candidate_runtime_bundle_assembly','fixture_dependency_materialization_code','lima_copy_shell_command_construction','guest_runner_agent_source','engagement_observer_source','observation_extraction_code','runrecord_assembly_code','candidate_run_authorization_schema','generator_runner_contract_alignment','candidate_reference_fixture_authoring','runner_integration_unit_tests','generator_test_tempdir_io','test_tempdir_ledger_io','runner_integration_documentation','next_human_gate_proposal_documentation','kiro_development_evidence'];
++const RI_ADDED_DENIED=['runner_integration_execution_constant_change','guest_agent_execution','registry_dependency_materialization','measured_runrecord_emission','expected_observation_substitution','reference_snapshot_in_candidate_vm','candidate_run_authorization_enablement','isolated_runtime_validation_execution','real_candidate_execution','measured_evidence_issuance'];
++const RI_BASIS={stage2ProposalCommit:'a47ec50f7fea20e3a00c570c37ca898fade7c548',authorizedBy:'human',date:'2026-11-09'};
++// The first proposal of this scope (basis 3c445ad) was not approved (H-16 moved the basis to a47ec50).
++const RI_PROPOSAL_BASIS={stage1ImplementationCommit:'3c445adc493040c6f8163eeeec1dfab800b50aef',authorizedBy:'human',date:'2026-11-09'};
++const RI_PROPOSED_POLICY=path.join(ROOT,'docs/design/core/stage2/proposed-prep-policy.r2.json');
++const RI_EXCEPTIONS=()=>JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8')).implementationDeniedExceptions;
++// The B2 execution constants that Stage 2A must not touch (runner_integration_execution_constant_change is denied).
++const RI_EXECUTION_CONSTANTS=[
++  ['packages/runner-controller/src/execution-gate.ts','export const REAL_EXECUTION_ENABLED = false as const;'],
++  ['packages/runner-controller/src/lima-backend.ts','export const LIMA_REAL_TRANSPORT_EXECUTION_AUTHORIZED = false as const;'],
++  ['packages/runner-controller/src/human-authorization.ts','export const TRUSTED_WALL_CLOCK_AVAILABLE = false as const;'],
++  ['packages/runner-controller/src/human-authorization.ts','export const TRUSTED_HUMAN_AUTHORIZATION_KEYS: readonly TrustAnchor[] = Object.freeze([]);'],
++  ['packages/runner-controller/src/private-ledger-store.ts','export const PRODUCTION_PRIVATE_LEDGER_WRITE_AUTHORIZED = false as const;'],
++  ['packages/runner-controller/src/vm-config-writer.ts','export const PRODUCTION_VM_CONFIG_WRITE_AUTHORIZED = false as const;'],
++];
+ const CG_PACKAGE_LOCK_SHA256='1a7a0066a19f5701aa89e779ef7444a9cb8e956579762d5132799932682f0795';
+ // Static boundary for the newly opened path: generator source and tests may not start processes, open the network, load
+ // or evaluate code at run time, read the environment or the home directory, or name protected / ignored locations.
+@@ -570,17 +601,17 @@ test('B2 real readiness keeps every spawn, limactl / VM / smoke execution, gate
+   for(const item of [...P1A_ALLOWED,...P1BD_ALLOWED,...P1C_ALLOWED].filter(x=>!['task_b_traceability','kiro_development_evidence','task_b_design_alignment','test_tempdir_ledger_io','real_runtime_archive_offline_read'].includes(x)))
+     assert.ok(!RR_ALLOWED.includes(item),item);
+ });
+-test('current state: the Core Generator code-only authorization (Stage 1) is recognised exactly',()=>{
++test('current state: the Runner Integration code-only authorization (Stage 2A) is recognised exactly',()=>{
+   const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
+-  assert.equal(policy.phase,'core-generator-code-only');assert.equal(policy.productImplementationAuthorized,true);
+-  assert.equal(policy.implementationAuthorizationScope,'CORE_GENERATOR_CODE_ONLY');
+-  assert.deepEqual(policy.implementationAuthorizationBasis,CG_BASIS);
+-  assert.deepEqual(policy.implementationAllowed,CG_ALLOWED);
+-  assert.deepEqual(policy.implementationDenied,CG_DENIED);
+-  assert.deepEqual(policy.implementationDeniedExceptions,CG_EXCEPTIONS);
++  assert.equal(policy.phase,'core-runner-integration-code-only');assert.equal(policy.productImplementationAuthorized,true);
++  assert.equal(policy.implementationAuthorizationScope,'CORE_RUNNER_INTEGRATION_CODE_ONLY');
++  assert.deepEqual(policy.implementationAuthorizationBasis,RI_BASIS);
++  assert.deepEqual(policy.implementationAllowed,RI_ALLOWED);
++  assert.deepEqual(policy.implementationDenied,[...CG_DENIED,...RI_ADDED_DENIED]);
++  assert.equal(policy.implementationDeniedExceptions.length,7);
+   assert.equal(policy.schemaVersion,1);assert.equal(policy.minimumNodeMajor,22);assert.equal(policy.newWorkspaceMcpServersAllowed,false);
+   assert.deepEqual(policy.baselineSha256,{'docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md':'8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05','docs/baseline/phantom-repro-product-quality-baseline-v1.md':'ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605'});
+-  for(const f of [frozenP1a(),frozenP1bd(),frozenP1c(),frozenRr(),frozenPs(),frozenAb(),frozenOs(),frozenPo(),frozenDo(),frozenLh(),frozenEp(),frozenSc(),frozenSw(),frozenEe(),frozenCp(),frozenSp(),frozenCi(),frozenUi()])for(const k of ['schemaVersion','minimumNodeMajor','newWorkspaceMcpServersAllowed','baselineSha256'])assert.deepEqual(policy[k],f[k],k);
++  for(const f of [frozenP1a(),frozenP1bd(),frozenP1c(),frozenRr(),frozenPs(),frozenAb(),frozenOs(),frozenPo(),frozenDo(),frozenLh(),frozenEp(),frozenSc(),frozenSw(),frozenEe(),frozenCp(),frozenSp(),frozenCi(),frozenUi(),frozenCg()])for(const k of ['schemaVersion','minimumNodeMajor','newWorkspaceMcpServersAllowed','baselineSha256'])assert.deepEqual(policy[k],f[k],k);
+   assert.equal(checkPreparation().ok,true);
+ });
+ test('synthetic CLI CI integration: the 59 earlier denied items are kept in order; the single exception is exact and leaves no Allowed / Denied contradiction',()=>{
+@@ -1466,12 +1497,12 @@ test('Core Generator: 81 earlier denied items kept in order, 13 appended; 18 all
+ });
+ test('Core Generator: package.json, the lockfile, verify.yml and apps/studio/package.json stay unchanged except the two recorded script appends; the generator has no package.json',()=>{
+   const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
+-  if(policy.phase!=='core-generator-code-only')return; // only while this scope is live
++  if(!['core-generator-code-only','core-runner-integration-code-only'].includes(policy.phase))return; // only while these scopes are live
+   const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
+   const {scripts,workspaces,...rest}=pkg;const {workspaces:_w,...baseRest}=CI_PACKAGE_JSON_NON_SCRIPT;
+   assert.deepEqual(rest,baseRest);assert.deepEqual(workspaces,UI_WORKSPACES_AFTER);
+   assert.deepEqual(Object.keys(scripts).sort(),['test','test:b1','test:b2-entry','typecheck']);
+-  for(const c of CG_SCRIPT_CHANGES)assert.ok([c.before,c.after].includes(scripts[c.script]),c.script);
++  for(const c of CG_SCRIPT_CHANGES)assert.ok((policy.phase==='core-generator-code-only'?[c.before,c.after]:[c.after]).includes(scripts[c.script]),c.script);
+   for(const [name,value] of Object.entries(CI_OTHER_SCRIPTS))assert.equal(scripts[name],value,name);
+   assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'package-lock.json'))).digest('hex'),CG_PACKAGE_LOCK_SHA256);
+   assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'.github/workflows/verify.yml'))).digest('hex'),CI_VERIFY_WORKFLOW_SHA256);
+@@ -1492,63 +1523,64 @@ test('Core Generator: the static boundary scanner rejects processes, network, ru
+ });
+ test('Core Generator: every file under packages/candidate-generator passes the static boundary and no symlink exists there',()=>{
+   const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
+-  if(policy.phase!=='core-generator-code-only')return; // only while this scope is live
++  if(!['core-generator-code-only','core-runner-integration-code-only'].includes(policy.phase))return; // only while these scopes are live
+   for(const file of generatorFiles(path.join(ROOT,'packages/candidate-generator'))){
+     const rel=path.relative(ROOT,file);
+     if(!/\.(ts|mts|cts|js|mjs|cjs)$/.test(file))continue;
+     assert.deepEqual(generatorBoundaryViolations(fs.readFileSync(file,'utf8')),[],rel);
+   }
+ });
+-test('Core Generator authorization is accepted only as an exact match: every exception removed, widened, re-targeted, duplicated or moved is rejected',t=>{
++test('Core Generator authorization (retired) stays rejected with every injection: every exception removed, widened, re-targeted, duplicated or moved',t=>{
++  rejects(t,d=>update(d,'prep-policy.json',cgb),'preparation_scope_changed');
+   for(const item of ['generated_candidate_execution','child_process_spawn','network_access','runner_agent','runner_adapter_execution','automatic_phantom_generation','generator_model_or_api_connectivity','measured_pass','sharing','git_push','dependency_addition','studio_react_renderer','studio_electron_launch_tests','studio_macos_packaging_local','ui'])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed.push(item);})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationAllowed.push(item);})),false);
+   // Every single removal, checked in memory with the checker's own matcher (CI gives this file 60 s).
+-  for(const item of CG_DENIED)assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false,item);
+-  for(const item of CG_ALLOWED)assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false,item);
++  for(const item of CG_DENIED)assert.equal(matchesAny(asCg(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false,item);
++  for(const item of CG_ALLOWED)assert.equal(matchesAny(asCg(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false,item);
+   // Representative removals through the full file-based check.
+   for(const item of ['candidate_generator','generated_candidate_execution','child_process_spawn','network_access','apps_studio_change','protected_or_ignored_path_access'])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false);
+   for(const item of ['candidate_generator_independence_checks','generator_test_tempdir_io'])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{delete p.implementationDeniedExceptions;})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=[];})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=structuredClone(UI_EXCEPTIONS);})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(...structuredClone(UI_EXCEPTIONS));})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.reverse();})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false);
++  assert.equal(matchesAny(asCg(p=>{delete p.implementationDeniedExceptions;})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions=[];})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions=structuredClone(UI_EXCEPTIONS);})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions.push(...structuredClone(UI_EXCEPTIONS));})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions.reverse();})),false);
+   for(let i=0;i<CG_EXCEPTIONS.length;i++){
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.splice(i,1);})),false);
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));})),false);
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].denied='child_process_spawn';})),false);
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('generated_candidate_execution');})),false);
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions.splice(i,1);})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions[i].denied='child_process_spawn';})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('generated_candidate_execution');})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';})),false);
+   }
+   for(const paths of [['**'],['packages/**'],['packages/candidate-generator/**','apps/studio/**'],['packages/verifier-core/**'],['packages/candidate-generator/../runner-controller/**']])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[0].paths=paths;})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[0].exceptionAllowed.push('automatic_phantom_generation');})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[1].scriptChanges[0].after+=' && node tools/anything.mjs';})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[2].scriptChanges.push({script:'test:b1',before:'node --test tools/b1/test/',after:'node --test tools/'});})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[1].file='.github/workflows/verify.yml';})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions[0].paths=paths;})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions[0].exceptionAllowed.push('automatic_phantom_generation');})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions[1].scriptChanges[0].after+=' && node tools/anything.mjs';})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions[2].scriptChanges.push({script:'test:b1',before:'node --test tools/b1/test/',after:'node --test tools/'});})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions[1].file='.github/workflows/verify.yml';})),false);
+   for(const build of [uib,cib,spb,cpb,finalization])
+-    assert.equal(matchesAny(asPolicy(p=>{const e=p.implementationDeniedExceptions;build(p);p.implementationDeniedExceptions=e;})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{const e=p.implementationDeniedExceptions;CLOSED(p);p.phase='task-b-design';p.implementationDeniedExceptions=e;})),false);
++    assert.equal(matchesAny(asCg(p=>{const e=p.implementationDeniedExceptions;build(p);p.implementationDeniedExceptions=e;})),false);
++  assert.equal(matchesAny(asCg(p=>{const e=p.implementationDeniedExceptions;CLOSED(p);p.phase='task-b-design';p.implementationDeniedExceptions=e;})),false);
+   for(const scope of ['CORE_GENERATOR','CORE_GENERATOR_ONLY','CORE_GENERATOR_EXECUTION','CORE_SHARE_RECEIVE_CODE_ONLY','PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY'])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationScope=scope;})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationAuthorizationScope=scope;})),false);
+   for(const phase of ['core-generator','core-share-receive-code-only','phantom-studio-client-ui-code-only'])
+-    assert.equal(matchesAny(asPolicy(p=>{p.phase=phase;})),false);
++    assert.equal(matchesAny(asCg(p=>{p.phase=phase;})),false);
+   for(const basis of [UI_BASIS,CI_BASIS,{...CG_BASIS,...UI_BASIS},CG_PROPOSAL_BASIS])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis={...basis};})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis.coreDesignProposalCommit='9cb9a77000000000000000000000000000000000';})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis.coreDesignProposalCommit=CG_PROPOSAL_BASIS.coreDesignProposalCommit;})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis.date='2026-11-08';})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis.date='2026-11-10';})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=[...p.implementationAllowed].reverse();})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied=[...p.implementationDenied].reverse();})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied.push('extra_denied_item');})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.productImplementationAuthorized=false;})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=[...new Set([...CG_ALLOWED,...UI_ALLOWED])];})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=[...p.implementationDeniedExceptions,...structuredClone(UI_EXCEPTIONS)];p.implementationAllowed=[...new Set([...CG_ALLOWED,...UI_ALLOWED])];})),false);
++    assert.equal(matchesAny(asCg(p=>{p.implementationAuthorizationBasis={...basis};})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationAuthorizationBasis.coreDesignProposalCommit='9cb9a77000000000000000000000000000000000';})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationAuthorizationBasis.coreDesignProposalCommit=CG_PROPOSAL_BASIS.coreDesignProposalCommit;})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationAuthorizationBasis.date='2026-11-08';})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationAuthorizationBasis.date='2026-11-10';})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationAllowed=[...p.implementationAllowed].reverse();})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDenied=[...p.implementationDenied].reverse();})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDenied.push('extra_denied_item');})),false);
++  assert.equal(matchesAny(asCg(p=>{p.productImplementationAuthorized=false;})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationAllowed=[...new Set([...CG_ALLOWED,...UI_ALLOWED])];})),false);
++  assert.equal(matchesAny(asCg(p=>{p.implementationDeniedExceptions=[...p.implementationDeniedExceptions,...structuredClone(UI_EXCEPTIONS)];p.implementationAllowed=[...new Set([...CG_ALLOWED,...UI_ALLOWED])];})),false);
+   // Representative cases through the full file-based check.
+   for(const fn of [p=>{p.implementationAllowed.push('generated_candidate_execution');},p=>{p.implementationAllowed.push('studio_electron_launch_tests');},
+     p=>{delete p.implementationDeniedExceptions;},p=>{p.implementationDeniedExceptions[0].paths=['**'];},
+@@ -1557,7 +1589,7 @@ test('Core Generator authorization is accepted only as an exact match: every exc
+     p=>{p.implementationDeniedExceptions[1].scriptChanges[0].after+=' && node tools/anything.mjs';},
+     p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';},p=>{p.productImplementationAuthorized=false;},
+     p=>{const e=p.implementationDeniedExceptions;uib(p);p.implementationDeniedExceptions=e;}])
+-    rejects(t,d=>update(d,'prep-policy.json',fn),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromCg(fn)),'preparation_scope_changed');
+ });
+ test('the Phantom Studio client UI code-only authorization is frozen with a fixed SHA-256 and recorded exactly as retired (with its own exceptions only)',()=>{
+   assert.equal(createHash('sha256').update(fs.readFileSync(FROZEN_UI_POLICY)).digest('hex'),FROZEN_UI_POLICY_SHA256);
+@@ -1580,3 +1612,104 @@ test('re-enabling the Phantom Studio client UI code-only authorization is reject
+   for(const from of [fromUi,fromCi,fromSp])
+     rejects(t,d=>update(d,'prep-policy.json',from(p=>{p.implementationAllowed=[...CG_ALLOWED];p.implementationDenied=[...CG_DENIED];p.implementationDeniedExceptions=structuredClone(CG_EXCEPTIONS);})),'preparation_scope_changed');
+ });
++
++test('Runner Integration: 94 earlier denied items kept in order, 10 appended; 20 allowed; 7 exact exceptions; nothing executes',()=>{
++  const RI_DENIED=[...CG_DENIED,...RI_ADDED_DENIED];
++  assert.equal(RI_DENIED.length,104);assert.equal(new Set(RI_DENIED).size,104);assert.deepEqual(RI_DENIED.slice(0,94),CG_DENIED);
++  assert.equal(RI_ALLOWED.length,20);assert.equal(new Set(RI_ALLOWED).size,20);
++  for(const item of RI_ALLOWED)assert.ok(!RI_DENIED.includes(item),item);
++  const ex=RI_EXCEPTIONS();
++  assert.deepEqual(ex.map(e=>e.denied),['candidate_generator','runner_agent','engagement_extractor_implementation','observation_extractor_registry_implementation','runrecord_full_acquisition','dependency_materialization_pipeline','runner_controller_integration']);
++  assert.deepEqual(ex[0].paths,['packages/candidate-generator/**']);
++  for(const e of ex.slice(1))assert.deepEqual(e.paths,RI_RC_PATHS,e.denied);
++  assert.deepEqual(ex[6].exceptionAllowed,RI_CONTROLLER_ITEMS);
++  for(const e of ex){assert.ok(RI_DENIED.includes(e.denied),e.denied);for(const a of e.exceptionAllowed)assert.ok(RI_ALLOWED.includes(a),a);assert.ok(!Object.hasOwn(e,'scriptChanges')&&!Object.hasOwn(e,'file'),e.denied);}
++  // Every exception item is in exactly one exception; the only allowed items outside exceptions are migration and documentation.
++  const exItems=ex.flatMap(e=>e.exceptionAllowed);assert.equal(new Set(exItems).size,exItems.length);
++  assert.deepEqual(RI_ALLOWED.filter(x=>!exItems.includes(x)),['authorization_policy_migration','previous_policy_freezing','runner_integration_documentation','next_human_gate_proposal_documentation','kiro_development_evidence']);
++  // No allowed item names an execution, process start, invocation, enablement, network, model, measured, sharing, packaging, push or Studio capability.
++  for(const item of RI_ALLOWED)assert.ok(!/execution|_spawn|invocation|enablement|network|model|measured|shar|publish|packag|push|merge|studio|issuance/.test(item),item);
++  // Execution, process, VM, network, measured, sharing and contract items get no exception.
++  for(const name of ['child_process_spawn','lima_invocation','real_lima_transport_execution','vm_lifecycle_execution','guest_execution','network_access','node_runtime_execution','node_runtime_download','one_vm_smoke_execution','real_execution_gate_enablement','generated_candidate_execution','reference_fixture_execution','measured_pass','measured_verification_enablement','measured_evidence_generation_or_change','production_private_ledger_write','trusted_human_key_enablement','trusted_wall_clock_enablement','real_os_verified_evidence_issuance','task_a_verifier_or_contract_change','sharing','git_push','pr_merge','dependency_addition','package_lock_change','apps_studio_change','ci_workflow_change','ci_workflow_or_root_test_script_integration','root_npm_script_change_beyond_synthetic_cli_inclusion',...RI_ADDED_DENIED])
++    assert.ok(RI_DENIED.includes(name)&&!ex.some(e=>e.denied===name),name);
++  // No Stage 1 exception is carried over (no script change in this scope).
++  for(const e of CG_EXCEPTIONS.slice(1))assert.ok(!ex.some(x=>x.denied===e.denied),e.denied);
++});
++test('Runner Integration: the B2 execution constants and the empty trusted key list are unchanged; scripts, lockfile and workflows unchanged',()=>{
++  const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
++  if(policy.phase!=='core-runner-integration-code-only')return; // only while this scope is live
++  for(const [file,line] of RI_EXECUTION_CONSTANTS){
++    const text=fs.readFileSync(path.join(ROOT,file),'utf8');
++    assert.equal(text.split(line).length,2,`${file}: ${line}`);
++  }
++  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
++  for(const c of CG_SCRIPT_CHANGES)assert.equal(pkg.scripts[c.script],c.after,c.script);
++  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'package-lock.json'))).digest('hex'),CG_PACKAGE_LOCK_SHA256);
++  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'.github/workflows/verify.yml'))).digest('hex'),CI_VERIFY_WORKFLOW_SHA256);
++});
++test('Runner Integration: the live policy equals the reviewed proposal artifact byte for byte',()=>{
++  const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
++  if(policy.phase!=='core-runner-integration-code-only'||!fs.existsSync(RI_PROPOSED_POLICY))return;
++  assert.deepEqual(fs.readFileSync(path.join(ROOT,'prep-policy.json')),fs.readFileSync(RI_PROPOSED_POLICY));
++});
++test('Runner Integration authorization is accepted only as an exact match: every exception removed, widened, re-targeted, duplicated or carried over is rejected',t=>{
++  for(const item of ['real_candidate_execution','isolated_runtime_validation_execution','measured_evidence_issuance','child_process_spawn','lima_invocation','guest_execution','network_access','generated_candidate_execution','reference_fixture_execution','measured_pass','one_vm_smoke_execution','candidate_run_authorization_enablement','sharing','git_push','root_test_script_generator_inclusion','candidate_generator_interface'])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed.push(item);})),false,item);
++  for(const item of [...CG_DENIED,...RI_ADDED_DENIED])assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false,item);
++  for(const item of RI_ALLOWED)assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false,item);
++  assert.equal(matchesAny(asPolicy(p=>{delete p.implementationDeniedExceptions;})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=[];})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=structuredClone(CG_EXCEPTIONS);})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(...structuredClone(CG_EXCEPTIONS.slice(1)));})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.reverse();})),false);
++  for(let i=0;i<7;i++){
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.splice(i,1);})),false,i);
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));})),false,i);
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].denied='child_process_spawn';})),false,i);
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('real_candidate_execution');})),false,i);
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';})),false,i);
++    for(const paths of [['**'],['packages/**'],['packages/runner-controller/**','packages/verifier-core/**'],['tools/**'],['packages/runner-controller/../verifier-core/**']])
++      assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].paths=paths;})),false,i);
++  }
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[6].file='package.json';})),false);
++  for(const build of [cgb,uib,cib,spb,cpb,finalization])
++    assert.equal(matchesAny(asPolicy(p=>{const e=p.implementationDeniedExceptions;build(p);p.implementationDeniedExceptions=e;})),false);
++  for(const scope of ['CORE_RUNNER_INTEGRATION','CORE_RUNNER_INTEGRATION_ONE_VM_ONLY','CORE_RUNNER_RUNTIME_VALIDATION_ONE_VM','CORE_CANDIDATE_EXECUTION_ONE_VM','CORE_GENERATOR_CODE_ONLY'])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationScope=scope;})),false,scope);
++  for(const phase of ['core-runner-integration','core-runner-runtime-validation-one-vm','core-candidate-execution-one-vm','core-generator-code-only'])
++    assert.equal(matchesAny(asPolicy(p=>{p.phase=phase;})),false,phase);
++  for(const basis of [CG_BASIS,{...RI_BASIS,...CG_BASIS},{...RI_BASIS,date:'2026-11-10'},{...RI_BASIS,authorizedBy:'kiro'},{...RI_BASIS,stage2ProposalCommit:'b01270c000000000000000000000000000000000'},RI_PROPOSAL_BASIS,{...RI_PROPOSAL_BASIS,...RI_BASIS},{stage2ProposalCommit:'3c445adc493040c6f8163eeeec1dfab800b50aef',authorizedBy:'human',date:'2026-11-09'}])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis={...basis};})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=[...p.implementationAllowed].reverse();})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied.push('extra_denied_item');})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.productImplementationAuthorized=false;})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=[...new Set([...RI_ALLOWED,...CG_ALLOWED])];})),false);
++  // Representative cases through the full file-based check.
++  for(const fn of [p=>{p.implementationAllowed.push('real_candidate_execution');},p=>{p.implementationAllowed.push('isolated_runtime_validation_execution');},
++    p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!=='measured_evidence_issuance');},p=>{delete p.implementationDeniedExceptions;},
++    p=>{p.implementationDeniedExceptions[6].paths=['**'];},p=>{p.implementationDeniedExceptions[1].exceptionAllowed.push('guest_agent_execution');},
++    p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));},
++    p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';},p=>{const e=p.implementationDeniedExceptions;cgb(p);p.implementationDeniedExceptions=e;}])
++    rejects(t,d=>update(d,'prep-policy.json',fn),'preparation_scope_changed');
++});
++test('the Core Generator code-only authorization is frozen with a fixed SHA-256 and recorded exactly as retired (with its own exceptions only)',()=>{
++  assert.equal(createHash('sha256').update(fs.readFileSync(FROZEN_CG_POLICY)).digest('hex'),FROZEN_CG_POLICY_SHA256);
++  const f=frozenCg();
++  assert.equal(f.phase,'core-generator-code-only');assert.equal(f.implementationAuthorizationScope,'CORE_GENERATOR_CODE_ONLY');
++  assert.deepEqual(f.implementationAuthorizationBasis,CG_BASIS);assert.deepEqual(f.implementationAllowed,CG_ALLOWED);assert.deepEqual(f.implementationDenied,CG_DENIED);
++  assert.deepEqual(f.implementationDeniedExceptions,CG_EXCEPTIONS);
++  assert.equal(retiredAuthorizationMatches(f),true);assert.equal(authorizationMatchesPolicy(f),false);
++  assert.equal(retiredAuthorizationMatches({...f,implementationDeniedExceptions:RI_EXCEPTIONS()}),false);
++  const {implementationDeniedExceptions:_e,...noException}=f;assert.equal(retiredAuthorizationMatches(noException),false);
++});
++test('re-enabling the Core Generator code-only authorization is rejected (exact copy, byte-identical fixture, widened or unioned)',t=>{
++  rejects(t,d=>update(d,'prep-policy.json',cgb),'preparation_scope_changed');
++  rejects(t,d=>fs.copyFileSync(FROZEN_CG_POLICY,path.join(d,'prep-policy.json')),'preparation_scope_changed');
++  for(const item of RI_ALLOWED.filter(x=>!CG_ALLOWED.includes(x)))assert.equal(matchesAny(asCg(p=>{p.implementationAllowed.push(item);})),false,item);
++  rejects(t,d=>update(d,'prep-policy.json',fromCg(p=>{p.implementationAuthorizationScope='CORE_RUNNER_INTEGRATION_CODE_ONLY';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromCg(p=>{p.implementationDeniedExceptions=RI_EXCEPTIONS();})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromCg(p=>{p.implementationDeniedExceptions.push(...RI_EXCEPTIONS());})),'preparation_scope_changed');
++  for(const from of [fromCg,fromUi])
++    rejects(t,d=>update(d,'prep-policy.json',from(p=>{p.implementationAllowed=[...RI_ALLOWED];p.implementationDenied=[...CG_DENIED,...RI_ADDED_DENIED];p.implementationDeniedExceptions=RI_EXCEPTIONS();})),'preparation_scope_changed');
++});
+diff --git a/tools/prep/fixtures/core-generator-code-only-prep-policy.json b/tools/prep/fixtures/core-generator-code-only-prep-policy.json
+new file mode 100644
+index 0000000..95fa2ca
+--- /dev/null
++++ b/tools/prep/fixtures/core-generator-code-only-prep-policy.json
+@@ -0,0 +1,199 @@
++{
++  "schemaVersion": 1,
++  "phase": "core-generator-code-only",
++  "productImplementationAuthorized": true,
++  "implementationAuthorizationScope": "CORE_GENERATOR_CODE_ONLY",
++  "implementationAuthorizationBasis": {
++    "coreDesignProposalCommit": "9203039087e3af975669b3b23200adbd72d7feea",
++    "authorizedBy": "human",
++    "date": "2026-11-09"
++  },
++  "implementationAllowed": [
++    "authorization_policy_migration",
++    "previous_policy_freezing",
++    "candidate_generator_interface",
++    "candidate_generator_input_validation",
++    "candidate_generator_deterministic_transformation",
++    "candidate_generator_artifact_manifest",
++    "candidate_generator_provenance",
++    "candidate_generator_independence_checks",
++    "candidate_generator_admission_decision",
++    "candidate_reference_fixture_authoring",
++    "verifier_core_public_api_consumption",
++    "candidate_generator_unit_tests",
++    "generator_test_tempdir_io",
++    "root_test_script_generator_inclusion",
++    "root_typecheck_script_generator_inclusion",
++    "candidate_generator_documentation",
++    "next_human_gate_proposal_documentation",
++    "kiro_development_evidence"
++  ],
++  "implementationDenied": [
++    "runner_agent",
++    "full_runner_execution_engine",
++    "child_process_spawn",
++    "lima_invocation",
++    "real_lima_transport_execution",
++    "vm_lifecycle_execution",
++    "network_access",
++    "guest_execution",
++    "node_runtime_download",
++    "node_runtime_execution",
++    "production_target_execution",
++    "real_user_project_execution",
++    "production_private_ledger_write",
++    "real_execution_gate_enablement",
++    "one_vm_smoke_execution",
++    "full_probe_execution",
++    "b2_entry_probe_execution",
++    "measured_pass",
++    "measured_verification_enablement",
++    "measured_evidence_generation_or_change",
++    "aws",
++    "git_push",
++    "pr_merge",
++    "candidate_generator",
++    "automatic_phantom_generation",
++    "engagement_extractor_implementation",
++    "observation_extractor_registry_implementation",
++    "runrecord_full_acquisition",
++    "dependency_materialization_pipeline",
++    "sharing",
++    "ui",
++    "github_integration_product_feature",
++    "public_verification_summary_generation",
++    "real_world_bug_e2e",
++    "b2_p2_and_later_execution_features",
++    "os_process_binding_execution",
++    "trust_anchor_or_signing_key_generation",
++    "actual_process_signal_delivery",
++    "actual_os_process_lifecycle_testing",
++    "approved_os_adapter_registration",
++    "production_capability_enablement",
++    "production_vm_config_write",
++    "trusted_wall_clock_enablement",
++    "production_ownership_journal_write",
++    "os_lifecycle_harness_execution_enablement",
++    "real_os_verified_evidence_generation",
++    "real_os_verified_evidence_issuance",
++    "ci_real_os_job_execution",
++    "trusted_human_key_enablement",
++    "actual_signal_zero_probe",
++    "real_os_binding_execution_enablement",
++    "real_os_primitive_release",
++    "repository_settings_change",
++    "cli_runner_recorded_minting",
++    "in_process_candidate_or_target_execution",
++    "task_a_verifier_or_contract_change",
++    "synthetic_evidence_promotion_to_measured",
++    "runner_controller_integration",
++    "ci_workflow_or_root_test_script_integration",
++    "ci_workflow_change",
++    "root_npm_script_set_change",
++    "root_npm_script_change_beyond_synthetic_cli_inclusion",
++    "package_json_non_script_change",
++    "dependency_addition",
++    "package_lock_change",
++    "renderer_verdict_generation",
++    "renderer_evidence_mutation",
++    "renderer_node_integration",
++    "renderer_arbitrary_command_execution",
++    "ipc_unlisted_or_unvalidated_channel",
++    "external_navigation_or_remote_content",
++    "file_access_outside_user_selected_bundle_settings_or_saved_draft",
++    "runner_adapter_execution",
++    "ui_backend_operation_simulation",
++    "unapproved_or_generated_asset_substitution",
++    "auto_update",
++    "telemetry_or_crash_report_upload",
++    "developer_id_signing_or_notarization",
++    "installer_publication_or_release_upload",
++    "dependency_outside_approved_list",
++    "studio_ci_electron_e2e_without_workflow_gate",
++    "generated_candidate_execution",
++    "generated_candidate_import_or_evaluation",
++    "reference_fixture_execution",
++    "generator_model_or_api_connectivity",
++    "reference_source_copy_as_generated_candidate",
++    "independence_claim_from_digest_only",
++    "generator_input_outside_declared_fixtures",
++    "generator_write_outside_test_tempdir",
++    "candidate_admission_as_execution_permission",
++    "generated_candidate_promotion_to_verified_or_shareable",
++    "apps_studio_change",
++    "packaging_or_distribution",
++    "protected_or_ignored_path_access"
++  ],
++  "implementationDeniedExceptions": [
++    {
++      "denied": "candidate_generator",
++      "deniedScope": "Any Candidate Generator.",
++      "exceptionAllowed": [
++        "candidate_generator_interface",
++        "candidate_generator_input_validation",
++        "candidate_generator_deterministic_transformation",
++        "candidate_generator_artifact_manifest",
++        "candidate_generator_provenance",
++        "candidate_generator_independence_checks",
++        "candidate_generator_admission_decision",
++        "candidate_reference_fixture_authoring",
++        "candidate_generator_unit_tests",
++        "generator_test_tempdir_io"
++      ],
++      "exceptionScope": "Deterministic Candidate Generator code under packages/candidate-generator only. Inputs are the hand-written synthetic fixtures under packages/candidate-generator/fixtures; outputs are written only to test temporary directories. Generated files and reference fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM. Admission is a data decision and never a permission to execute.",
++      "paths": [
++        "packages/candidate-generator/**"
++      ]
++    },
++    {
++      "denied": "ci_workflow_or_root_test_script_integration",
++      "deniedScope": "Any CI workflow change and any root npm script change that adds tests or type checks to CI.",
++      "exceptionAllowed": [
++        "root_test_script_generator_inclusion",
++        "root_typecheck_script_generator_inclusion"
++      ],
++      "exceptionScope": "Only these two script value changes in package.json (append only). Workflows stay unchanged.",
++      "file": "package.json",
++      "scriptChanges": [
++        {
++          "script": "test",
++          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio",
++          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio && node --test \"packages/candidate-generator/test/**/*.test.ts\""
++        },
++        {
++          "script": "typecheck",
++          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json",
++          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json && tsc -p packages/candidate-generator/tsconfig.json"
++        }
++      ]
++    },
++    {
++      "denied": "root_npm_script_change_beyond_synthetic_cli_inclusion",
++      "deniedScope": "Any root npm script change other than the synthetic CLI inclusion.",
++      "exceptionAllowed": [
++        "root_test_script_generator_inclusion",
++        "root_typecheck_script_generator_inclusion"
++      ],
++      "exceptionScope": "Only these two script value changes in package.json (append only). The script set is unchanged.",
++      "file": "package.json",
++      "scriptChanges": [
++        {
++          "script": "test",
++          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio",
++          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio && node --test \"packages/candidate-generator/test/**/*.test.ts\""
++        },
++        {
++          "script": "typecheck",
++          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json",
++          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json && tsc -p packages/candidate-generator/tsconfig.json"
++        }
++      ]
++    }
++  ],
++  "minimumNodeMajor": 22,
++  "newWorkspaceMcpServersAllowed": false,
++  "baselineSha256": {
++    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
++    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
++  }
++}

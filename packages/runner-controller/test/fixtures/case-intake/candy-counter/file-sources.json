@@ -1,0 +1,8 @@
+{
+  "notice": "Where the test reads the bytes of each Case Package part. The bytes are the existing synthetic candy-counter reference fixture of the Candidate Generator, read only (never copied, executed, imported or evaluated).",
+  "parts": {
+    "application/": "packages/candidate-generator/fixtures/reference/candy-counter-synthetic/consumer",
+    "dependencies/before/": "packages/candidate-generator/fixtures/reference/candy-counter-synthetic/lib/candy-counter-1.0.0",
+    "dependencies/after/": "packages/candidate-generator/fixtures/reference/candy-counter-synthetic/lib/candy-counter-1.1.0"
+  }
+}

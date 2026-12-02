@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "phase": "mvp-node-local-four-cell-code-only",
+  "productImplementationAuthorized": true,
+  "implementationAuthorizationScope": "MVP_NODE_LOCAL_FOUR_CELL_CODE_ONLY",
+  "implementationAuthorizationBasis": {
+    "mvpAuditedBaselineCommit": "ea0cce638e05edf24be01420ac33005e595a649b",
+    "authorizedBy": "human",
+    "date": "2026-11-17",
+    "approvalRecord": "HD-0023"
+  },
+  "implementationAllowed": [
+    "authorization_policy_migration",
+    "previous_policy_freezing",
+    "mvp_case_intake_code",
+    "mvp_four_cell_plan_code",
+    "mvp_engine_code",
+    "mvp_cli_code",
+    "mvp_studio_code",
+    "offline_public_case_code",
+    "real_oss_offline_case_code",
+    "mvp_unit_tests",
+    "mvp_test_tempdir_io",
+    "mvp_documentation",
+    "kiro_development_evidence"
+  ],
+  "implementationDenied": [
+    "runner_agent",
+    "full_runner_execution_engine",
+    "child_process_spawn",
+    "lima_invocation",
+    "real_lima_transport_execution",
+    "vm_lifecycle_execution",
+    "network_access",
+    "guest_execution",
+    "node_runtime_download",
+    "node_runtime_execution",
+    "production_target_execution",
+    "real_user_project_execution",
+    "production_private_ledger_write",
+    "real_execution_gate_enablement",
+    "one_vm_smoke_execution",
+    "full_probe_execution",
+    "b2_entry_probe_execution",
+    "measured_pass",
+    "measured_verification_enablement",
+    "measured_evidence_generation_or_change",
+    "aws",
+    "git_push",
+    "pr_merge",
+    "candidate_generator",
+    "automatic_phantom_generation",
+    "engagement_extractor_implementation",
+    "observation_extractor_registry_implementation",
+    "runrecord_full_acquisition",
+    "dependency_materialization_pipeline",
+    "sharing",
+    "ui",
+    "github_integration_product_feature",
+    "public_verification_summary_generation",
+    "real_world_bug_e2e",
+    "b2_p2_and_later_execution_features",
+    "os_process_binding_execution",
+    "trust_anchor_or_signing_key_generation",
+    "actual_process_signal_delivery",
+    "actual_os_process_lifecycle_testing",
+    "approved_os_adapter_registration",
+    "production_capability_enablement",
+    "production_vm_config_write",
+    "trusted_wall_clock_enablement",
+    "production_ownership_journal_write",
+    "os_lifecycle_harness_execution_enablement",
+    "real_os_verified_evidence_generation",
+    "real_os_verified_evidence_issuance",
+    "ci_real_os_job_execution",
+    "trusted_human_key_enablement",
+    "actual_signal_zero_probe",
+    "real_os_binding_execution_enablement",
+    "real_os_primitive_release",
+    "repository_settings_change",
+    "cli_runner_recorded_minting",
+    "in_process_candidate_or_target_execution",
+    "task_a_verifier_or_contract_change",
+    "synthetic_evidence_promotion_to_measured",
+    "runner_controller_integration",
+    "ci_workflow_or_root_test_script_integration",
+    "ci_workflow_change",
+    "root_npm_script_set_change",
+    "root_npm_script_change_beyond_synthetic_cli_inclusion",
+    "package_json_non_script_change",
+    "dependency_addition",
+    "package_lock_change",
+    "renderer_verdict_generation",
+    "renderer_evidence_mutation",
+    "renderer_node_integration",
+    "renderer_arbitrary_command_execution",
+    "ipc_unlisted_or_unvalidated_channel",
+    "external_navigation_or_remote_content",
+    "file_access_outside_user_selected_bundle_settings_or_saved_draft",
+    "runner_adapter_execution",
+    "ui_backend_operation_simulation",
+    "unapproved_or_generated_asset_substitution",
+    "auto_update",
+    "telemetry_or_crash_report_upload",
+    "developer_id_signing_or_notarization",
+    "installer_publication_or_release_upload",
+    "dependency_outside_approved_list",
+    "studio_ci_electron_e2e_without_workflow_gate",
+    "generated_candidate_execution",
+    "generated_candidate_import_or_evaluation",
+    "reference_fixture_execution",
+    "generator_model_or_api_connectivity",
+    "reference_source_copy_as_generated_candidate",
+    "independence_claim_from_digest_only",
+    "generator_input_outside_declared_fixtures",
+    "generator_write_outside_test_tempdir",
+    "candidate_admission_as_execution_permission",
+    "generated_candidate_promotion_to_verified_or_shareable",
+    "apps_studio_change",
+    "packaging_or_distribution",
+    "protected_or_ignored_path_access",
+    "runner_integration_execution_constant_change",
+    "guest_agent_execution",
+    "registry_dependency_materialization",
+    "measured_runrecord_emission",
+    "expected_observation_substitution",
+    "reference_snapshot_in_candidate_vm",
+    "candidate_run_authorization_enablement",
+    "isolated_runtime_validation_execution",
+    "real_candidate_execution",
+    "measured_evidence_issuance",
+    "candidate_or_reference_execution_in_runtime_validation",
+    "runtime_validation_more_than_one_vm",
+    "kiro_initiated_execution",
+    "guest_image_or_tool_installation",
+    "guest_network_enablement",
+    "raw_private_output_in_repository",
+    "runtime_validation_authorization_reuse",
+    "candidate_run_operation_enablement",
+    "stage2b_limit_change",
+    "clock_high_water_override"
+  ],
+  "implementationDeniedExceptions": [
+    {
+      "denied": "candidate_generator",
+      "deniedScope": "The denied item candidate_generator outside this exception.",
+      "exceptionAllowed": [
+        "mvp_engine_code",
+        "offline_public_case_code",
+        "real_oss_offline_case_code",
+        "mvp_unit_tests"
+      ],
+      "exceptionScope": "Only deterministic relation extraction and transformation code under packages/candidate-generator, with synthetic tests. P1 is made by applying the same ChangeSet to P0. No model, no external API, no execution of a Candidate or of the reference. HD-0024 (OFFLINE_PUBLIC_CASE_CODE_ONLY): also offline public-source case data handling of caller-supplied bytes with declared, not verified, provenance. No network, no fetch, no registry dependency materialization, no execution. HD-0025 (REAL_OSS_OFFLINE_CASE_CODE_ONLY): also the dependency-pure-function/v1 relation, Case Package v3 with an authored harness and classified attachments, over caller-supplied real public source bytes with declared, not verified, provenance. No network, no fetch, no registry dependency materialization, no execution.",
+      "paths": [
+        "packages/candidate-generator/**"
+      ]
+    },
+    {
+      "denied": "automatic_phantom_generation",
+      "deniedScope": "The denied item automatic_phantom_generation outside this exception.",
+      "exceptionAllowed": [
+        "mvp_engine_code"
+      ],
+      "exceptionScope": "Only deterministic generation code under packages/candidate-generator. No model, no external API, no execution of a Candidate or of the reference.",
+      "paths": [
+        "packages/candidate-generator/**"
+      ]
+    },
+    {
+      "denied": "ui",
+      "deniedScope": "The denied item ui outside this exception.",
+      "exceptionAllowed": [
+        "mvp_studio_code"
+      ],
+      "exceptionScope": "Only displaying Plan, NOT_RUN, Generate and Compare states in Phantom Studio from the shared contracts. Nothing that has not run is shown as a success. No dependency addition, no Electron launch or packaging by Kiro.",
+      "paths": [
+        "apps/studio/src/**",
+        "apps/studio/test/**"
+      ]
+    },
+    {
+      "denied": "runner_controller_integration",
+      "deniedScope": "The denied item runner_controller_integration outside this exception.",
+      "exceptionAllowed": [
+        "mvp_case_intake_code",
+        "mvp_four_cell_plan_code",
+        "offline_public_case_code",
+        "real_oss_offline_case_code",
+        "mvp_unit_tests"
+      ],
+      "exceptionScope": "Only pure Case Intake and Four-Cell Plan functions and their non-executing tests under packages/runner-controller. The existing static boundary test rules are unchanged; every execution gate, execution constant and the Candidate run entry stay as they are (REFUSED). HD-0024 (OFFLINE_PUBLIC_CASE_CODE_ONLY): also offline public-source case data handling of caller-supplied bytes with declared, not verified, provenance. No network, no fetch, no registry dependency materialization, no execution. HD-0025 (REAL_OSS_OFFLINE_CASE_CODE_ONLY): also the dependency-pure-function/v1 relation, Case Package v3 with an authored harness and classified attachments, over caller-supplied real public source bytes with declared, not verified, provenance. No network, no fetch, no registry dependency materialization, no execution.",
+      "paths": [
+        "packages/runner-controller/src/case-intake.ts",
+        "packages/runner-controller/src/four-cell-plan.ts",
+        "packages/runner-controller/src/candidate-dependency-tree.ts",
+        "packages/runner-controller/test/case-intake.test.ts",
+        "packages/runner-controller/test/four-cell-plan.test.ts",
+        "packages/runner-controller/test/candidate-dependency-tree.test.ts",
+        "packages/runner-controller/test/fixtures/case-intake/**"
+      ]
+    },
+    {
+      "denied": "apps_studio_change",
+      "deniedScope": "The denied item apps_studio_change outside this exception.",
+      "exceptionAllowed": [
+        "mvp_studio_code"
+      ],
+      "exceptionScope": "Only displaying Plan, NOT_RUN, Generate and Compare states in Phantom Studio from the shared contracts. Nothing that has not run is shown as a success. No dependency addition, no Electron launch or packaging by Kiro.",
+      "paths": [
+        "apps/studio/src/**",
+        "apps/studio/test/**"
+      ]
+    }
+  ],
+  "minimumNodeMajor": 22,
+  "newWorkspaceMcpServersAllowed": false,
+  "baselineSha256": {
+    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
+    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2024"],
+    "types": ["node"]
+  },
+  "include": ["src/main/**/*.ts", "src/preload/**/*.ts", "src/shared/**/*.ts", "test/main/**/*.ts", "test/preload/**/*.ts", "test/shared/**/*.ts", "test/static/**/*.ts", "test/support/**/*.ts", "test/e2e/workspace.ts", "test/e2e/lifecycle.ts", "scripts/**/*.ts"]
+}

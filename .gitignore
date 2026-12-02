@@ -1,0 +1,29 @@
+# No real confidential input belongs in this development workspace.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials/
+secrets/
+.phantom-private/
+.prep-private/
+node_modules/
+dist/
+coverage/
+.DS_Store
+
+# Local environment summaries: review before sharing.
+docs/preparation/local-readiness.md
+docs/preparation/local-environment.json
+
+# Internal-only records (human decision: not part of the public repository).
+docs/worklog/current.md
+KIT-CONTENTS.sha256
+
+# Raw local logs.
+*.log
+
+# Phantom Studio local packaging output (human-run electron-builder). Never committed.
+apps/studio/release/

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phantom-repro/b2-entry-summary.schema.json",
+  "title": "B2 Entry Closure sanitized summary (PREP structure; no actual evidence yet)",
+  "description": "Written only by tools/b2-entry/sanitize-evidence.mjs from private raw evidence of an authorized actual host run. Decision fields are fixed: nothing is selected or adopted before the Human Gate.",
+  "type": "object",
+  "required": ["kind", "evidenceClass", "runId", "harnessCommit", "authorizedHarnessCommit", "authorizationScope", "measuredVerification", "b2ProductImplementation", "decisionState", "backend", "requiredLimitations", "ec01NodeRuntimePin", "ec02EngagementComparison", "ec03ResourcePolicy", "limitations"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {"const": "b2-entry-closure-summary"},
+    "evidenceClass": {"enum": ["measured_actual_host_probe", "synthetic_test"]},
+    "runId": {"type": "string", "pattern": "^b2e-[0-9]{8}T[0-9]{6}Z-[0-9]{1,10}$"},
+    "harnessCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "authorizedHarnessCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Human-approved harness commit (--authorized-commit). The sanitizer requires it to equal harnessCommit."},
+    "authorizationScope": {"const": "TASK_B_B2_ENTRY_CLOSURE_ONLY"},
+    "measuredVerification": {"const": "DISABLED"},
+    "b2ProductImplementation": {"const": "NOT_AUTHORIZED"},
+    "decisionState": {"const": "HUMAN_REVIEW_REQUIRED"},
+    "backend": {
+      "type": "object",
+      "required": ["lima", "finalIsolationBackend", "trialModel", "config", "vmCleanupResult"],
+      "properties": {
+        "finalIsolationBackend": {"const": "APPROVED_WITH_LIMITATIONS"},
+        "trialModel": {"const": "FRESH_VM_PER_TRIAL"},
+        "config": {"enum": ["APPROVED_CONFIGURATION_CONFIRMED", "CONFIGURATION_NOT_CONFIRMED"]},
+        "vmCleanupResult": {"enum": ["ALL_DELETED", "NOT_CONFIRMED"]},
+        "harnessTargetAccess": {"enum": ["TARGET_READABLE_NONWRITABLE_CONFIRMED", "NOT_CONFIRMED"]}
+      }
+    },
+    "requiredLimitations": {"type": "array", "contains": {"const": "outer_host_loopback_block_not_available_on_lima_2_2_1"}, "minItems": 1},
+    "ec01NodeRuntimePin": {
+      "type": "object",
+      "required": ["state", "pin", "verifiedTrialCount", "result", "decision"],
+      "properties": {
+        "state": {"enum": ["MEASURED", "NOT_RUN"]},
+        "verifiedTrialCount": {"type": "integer", "minimum": 0},
+        "result": {"enum": ["VERIFIED_IN_GUEST", "NOT_VERIFIED", "INCOMPLETE"]},
+        "decision": {"const": "HUMAN_REVIEW_REQUIRED"}
+      }
+    },
+    "ec02EngagementComparison": {
+      "type": "object",
+      "required": ["methods", "selectedMethod", "decision"],
+      "properties": {
+        "selectedMethod": {"const": null},
+        "decision": {"const": "HUMAN_REVIEW_REQUIRED"},
+        "methods": {
+          "type": "object",
+          "required": ["strace", "fanotify", "inotify"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["method", "state", "availability", "authoritative_candidate", "lineage_attribution", "lineage_reliability", "exact_path_attribution", "artifact_digest_binding", "target_forgery_resistance", "path_shadow_evaluation", "path_shadow_resistance", "unrelated_process_separation", "mock_artifact_separation", "observer_effect", "required_privilege", "operational_complexity", "failure_behavior", "limitations", "result", "decision"],
+            "properties": {
+              "state": {"enum": ["MEASURED", "NOT_RUN"]},
+              "authoritative_candidate": {"enum": ["YES", "NO"]},
+              "lineage_reliability": {"enum": ["PIDFD", "TRACED", "WEAK_PID_ONLY", "NOT_APPLICABLE", "NOT_RUN"]},
+              "target_forgery_resistance": {"enum": ["YES", "YES_WITH_LIMITATION", "NO", "INCONCLUSIVE", "NOT_RUN"]},
+              "path_shadow_evaluation": {"enum": ["EXERCISED", "ATTACK_PRECONDITION_BLOCKED", "ATTACK_EXECUTION_NOT_CONFIRMED", "NOT_RUN"], "description": "EXERCISED only when userns is ALLOWED and the shadow attack itself completed (bind mount, shadowed read, rc 0, independent completion digest). ATTACK_PRECONDITION_BLOCKED only when userns is DENIED and the attack target was NOT_RUN."},
+              "unrelated_process_separation": {"enum": ["YES", "NO", "INCONCLUSIVE", "NOT_RUN"], "description": "INCONCLUSIVE unless both the target and the unrelated reader unit COMPLETED."},
+              "path_shadow_resistance": {"enum": ["RESISTANT", "FORGEABLE", "INCONCLUSIVE", "NOT_MEASURED", "NOT_RUN"]},
+              "limitations": {"type": "array", "items": {"type": "string"}},
+              "result": {"enum": ["CANDIDATE", "CANDIDATE_WITH_LIMITATION", "NOT_CANDIDATE", "NOT_RUN", "SUPPLEMENTAL_ONLY"]},
+              "decision": {"const": "HUMAN_REVIEW_REQUIRED"}
+            }
+          }
+        }
+      }
+    },
+    "ec03ResourcePolicy": {
+      "type": "object",
+      "required": ["state", "resources", "runs", "selfReportedLimitNotInferred", "behavioralMismatchProduced", "decision"],
+      "properties": {
+        "behavioralMismatchProduced": {"enum": [false, "NO", "NOT_ESTABLISHED"], "description": "NO only when at least one valid target execution backs it; NOT_ESTABLISHED otherwise. false is the legacy value of harness 6530a70 (first actual run)."},
+        "selfReportedLimitNotInferred": {"enum": ["YES", "NO", "NOT_ESTABLISHED", "NOT_RUN"], "description": "YES only when every self-exit run exited with the requested code and no limit was inferred."},
+        "validRunCount": {"type": "integer", "minimum": 0},
+        "invalidRunCount": {"type": "integer", "minimum": 0},
+        "decision": {"const": "HUMAN_REVIEW_REQUIRED"},
+        "resources": {
+          "type": ["object", "null"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["observedBehavior", "candidateSafeDefault", "candidateHardMaximum", "candidateUserConfigurableRange", "reason", "tradeOff", "failureMode", "state", "decision"],
+            "properties": {
+              "candidateSafeDefault": {"$ref": "#/$defs/candidate"},
+              "candidateHardMaximum": {"$ref": "#/$defs/candidate"},
+              "candidateUserConfigurableRange": {"$ref": "#/$defs/candidate"},
+              "decision": {"const": "HUMAN_REVIEW_REQUIRED"}
+            }
+          }
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "required": ["value", "rule", "status", "humanReviewRequired", "adopted"],
+      "properties": {
+        "status": {"enum": ["CANDIDATE", "NOT_MEASURED", "NOT_MEASURABLE_IN_ENTRY_CLOSURE"]},
+        "humanReviewRequired": {"const": true},
+        "adopted": {"const": false}
+      }
+    }
+  }
+}

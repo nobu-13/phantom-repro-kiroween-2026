@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "phase": "task-b-b2-p1bd-offline",
+  "productImplementationAuthorized": true,
+  "implementationAuthorizationScope": "TASK_B_B2_P1BD_OFFLINE_ONLY",
+  "implementationAuthorizationBasis": {
+    "b2p1aAcceptedCommit": "dc35f2548875cc962d8f3d7a41541f06895212fa",
+    "authorizedBy": "human",
+    "date": "2026-11-05"
+  },
+  "implementationAllowed": [
+    "b2_p1a_code_reuse_and_fixes",
+    "controller_state_machine",
+    "write_ahead_run_ledger",
+    "test_tempdir_ledger_io",
+    "fake_vm_backend_interface",
+    "node_runtime_asset_offline_verification",
+    "b2_p1bd_synthetic_tests",
+    "task_b_design_alignment",
+    "task_b_traceability",
+    "kiro_development_evidence"
+  ],
+  "implementationDenied": [
+    "runner_agent",
+    "full_runner_execution_engine",
+    "run_ledger_io_outside_test_tempdir",
+    "vm_lifecycle_backend",
+    "lima_invocation",
+    "network_access",
+    "child_process_spawn",
+    "node_runtime_download",
+    "node_runtime_execution",
+    "b2_entry_probe_execution",
+    "production_target_execution",
+    "real_user_project_execution",
+    "candidate_generator",
+    "automatic_phantom_generation",
+    "engagement_extractor_implementation",
+    "observation_extractor_registry_implementation",
+    "runrecord_full_acquisition",
+    "dependency_materialization_pipeline",
+    "sharing",
+    "ui",
+    "aws",
+    "github_integration_product_feature",
+    "measured_pass",
+    "measured_verification_enablement",
+    "measured_evidence_generation_or_change",
+    "public_verification_summary_generation",
+    "real_world_bug_e2e",
+    "b2_product_implementation_beyond_p1bd"
+  ],
+  "minimumNodeMajor": 22,
+  "newWorkspaceMcpServersAllowed": false,
+  "baselineSha256": {
+    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
+    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
+  }
+}

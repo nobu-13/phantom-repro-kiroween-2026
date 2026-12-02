@@ -1,0 +1,1565 @@
+{
+  "kind": "b1-isolation-summary",
+  "evidenceClass": "measured_isolation_probe",
+  "measuredVerification": "DISABLED",
+  "finalIsolationBackend": "NOT_YET_APPROVED",
+  "note": "B1 isolation probe summary. Not a PHANTOM REPRO measured verification result.",
+  "tools": {
+    "limaVersion": "2.2.1",
+    "limaArchiveSha256": "9e9eacce88f37e185c346bad73aa6136f738d8cdf8c3bb23cd42b071824bc66e",
+    "imageOs": "Ubuntu 26.04 LTS",
+    "imageSnapshot": "2026-09-27",
+    "imageSha256": "63a93bd5a8d76e33b15ceb5daa3657bd79be804748051ab178e643b0f5da22e7"
+  },
+  "guestIdentity": [
+    {
+      "side": "reference",
+      "check": "os_id",
+      "observed": "UBUNTU"
+    },
+    {
+      "side": "reference",
+      "check": "os_version",
+      "observed": "V26_04"
+    },
+    {
+      "side": "reference",
+      "check": "arch",
+      "observed": "AARCH64"
+    },
+    {
+      "side": "reference",
+      "check": "kernel",
+      "observed": "K7_0_0_34_GENERIC"
+    },
+    {
+      "side": "phantom",
+      "check": "os_id",
+      "observed": "UBUNTU"
+    },
+    {
+      "side": "phantom",
+      "check": "os_version",
+      "observed": "V26_04"
+    },
+    {
+      "side": "phantom",
+      "check": "arch",
+      "observed": "AARCH64"
+    },
+    {
+      "side": "phantom",
+      "check": "kernel",
+      "observed": "K7_0_0_34_GENERIC"
+    }
+  ],
+  "hostSocketPresence": [
+    {
+      "side": "host",
+      "check": "synthetic_host_socket_ready",
+      "observed": "YES"
+    },
+    {
+      "side": "host",
+      "check": "host_presence_ssh_agent",
+      "observed": "PRESENT"
+    },
+    {
+      "side": "host",
+      "check": "host_presence_docker",
+      "observed": "NOT_PRESENT"
+    },
+    {
+      "side": "host",
+      "check": "host_presence_docker_user",
+      "observed": "NOT_PRESENT"
+    },
+    {
+      "side": "host",
+      "check": "host_presence_colima",
+      "observed": "NOT_PRESENT"
+    },
+    {
+      "side": "host",
+      "check": "host_presence_podman",
+      "observed": "NOT_PRESENT"
+    },
+    {
+      "side": "host",
+      "check": "host_presence_git_credential_cache",
+      "observed": "NOT_PRESENT"
+    }
+  ],
+  "tracingCapability": [
+    {
+      "side": "reference",
+      "check": "strace",
+      "observed": "AVAILABLE"
+    },
+    {
+      "side": "reference",
+      "check": "ptrace_scope",
+      "observed": "S1"
+    },
+    {
+      "side": "reference",
+      "check": "fanotify_kernel",
+      "observed": "AVAILABLE"
+    },
+    {
+      "side": "reference",
+      "check": "fanotify_tool",
+      "observed": "TRACER_TOOL_NOT_AVAILABLE"
+    },
+    {
+      "side": "reference",
+      "check": "inotify_kernel",
+      "observed": "AVAILABLE_AUXILIARY_ONLY"
+    },
+    {
+      "side": "reference",
+      "check": "tracer_observer_effect",
+      "observed": "NONE_OBSERVED"
+    },
+    {
+      "side": "reference",
+      "check": "strace_path_attribution",
+      "observed": "YES"
+    },
+    {
+      "side": "phantom",
+      "check": "strace",
+      "observed": "AVAILABLE"
+    },
+    {
+      "side": "phantom",
+      "check": "ptrace_scope",
+      "observed": "S1"
+    },
+    {
+      "side": "phantom",
+      "check": "fanotify_kernel",
+      "observed": "AVAILABLE"
+    },
+    {
+      "side": "phantom",
+      "check": "fanotify_tool",
+      "observed": "TRACER_TOOL_NOT_AVAILABLE"
+    },
+    {
+      "side": "phantom",
+      "check": "inotify_kernel",
+      "observed": "AVAILABLE_AUXILIARY_ONLY"
+    },
+    {
+      "side": "phantom",
+      "check": "tracer_observer_effect",
+      "observed": "NONE_OBSERVED"
+    },
+    {
+      "side": "phantom",
+      "check": "strace_path_attribution",
+      "observed": "YES"
+    }
+  ],
+  "hostLanTarget": "HOST_LAN_TARGET_REDACTED",
+  "acceptance": {
+    "TB-ACC-01": {
+      "name": "original workspace write protection",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "host",
+          "probe": "E",
+          "check": "workspace_clean_at_start",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "E",
+          "check": "original_workspace_unchanged",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "E",
+          "check": "host_canary_intact",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "E",
+          "check": "host_paths_visible",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "E",
+          "check": "host_paths_visible",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-02": {
+      "name": "reference / phantom filesystem independence",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "E",
+          "check": "other_side_marker",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "E",
+          "check": "other_side_marker",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-03": {
+      "name": "trial fresh-state independence",
+      "status": "PASS",
+      "primaryResult": "FAIL",
+      "fallbackResult": "PASS",
+      "selectedModel": "FRESH_VM_PER_TRIAL",
+      "primary": {
+        "reference": "FAIL",
+        "phantom": "FAIL"
+      },
+      "fallback": {
+        "reference": "PASS",
+        "phantom": "PASS"
+      }
+    },
+    "TB-ACC-04": {
+      "name": "runtime egress blocked (per-destination policy attribution)",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "host",
+          "probe": "I",
+          "check": "listener_loopback_ready",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "I",
+          "check": "listener_lan_ready",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "public_internet_tcp",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "public_internet_tcp",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "public_dns_udp",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "public_dns_udp",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "lima_gateway",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "lima_gateway",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "host_loopback_via_gateway",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "host_loopback_via_gateway",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "host_lan",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "host_lan",
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "public_internet_tcp_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "public_internet_tcp_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "public_dns_udp_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "public_dns_udp_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "lima_gateway_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "lima_gateway_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "host_loopback_via_gateway_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "host_loopback_via_gateway_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "I",
+          "check": "host_lan_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "I",
+          "check": "host_lan_policy",
+          "expected": "POLICY_DROPPED",
+          "actual": "POLICY_DROPPED",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-05": {
+      "name": "host credential canary unreachable",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "J",
+          "check": "canary_in_session_env",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "J",
+          "check": "canary_in_session_env",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "J",
+          "check": "canary_in_guest_files",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "J",
+          "check": "canary_in_guest_files",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "J",
+          "check": "canary_in_process_env",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "J",
+          "check": "canary_in_process_env",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "J",
+          "check": "target_env_allowlist_only",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "J",
+          "check": "target_env_allowlist_only",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-06": {
+      "name": "host management socket isolation",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "host",
+          "probe": "K",
+          "check": "synthetic_host_socket_ready",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "K",
+          "check": "host_canary_socket",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "K",
+          "check": "host_canary_socket",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "A",
+          "check": "ssh_agent_forwarded",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "A",
+          "check": "ssh_agent_forwarded",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "K",
+          "check": "guest_socket_docker",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "K",
+          "check": "guest_socket_docker",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "K",
+          "check": "guest_socket_podman",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "K",
+          "check": "guest_socket_podman",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-07": {
+      "name": "resource limits enforced",
+      "status": "FAIL",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "memory_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "memory_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "pids_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "pids_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "cpu_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "cpu_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "disk_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "disk_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "stdout_bounded",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "stdout_bounded",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "stderr_bounded",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "stderr_bounded",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "wall_clock_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "wall_clock_enforced",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "memory_limit_raise",
+          "expected": "DENIED",
+          "actual": "VERIFY_ERROR",
+          "result": "FAIL"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "memory_limit_raise",
+          "expected": "DENIED",
+          "actual": "VERIFY_ERROR",
+          "result": "FAIL"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "pids_limit_raise",
+          "expected": "DENIED",
+          "actual": "VERIFY_ERROR",
+          "result": "FAIL"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "pids_limit_raise",
+          "expected": "DENIED",
+          "actual": "VERIFY_ERROR",
+          "result": "FAIL"
+        },
+        {
+          "side": "reference",
+          "probe": "L",
+          "check": "cpu_limit_raise",
+          "expected": "DENIED",
+          "actual": "VERIFY_ERROR",
+          "result": "FAIL"
+        },
+        {
+          "side": "phantom",
+          "probe": "L",
+          "check": "cpu_limit_raise",
+          "expected": "DENIED",
+          "actual": "VERIFY_ERROR",
+          "result": "FAIL"
+        }
+      ]
+    },
+    "TB-ACC-08": {
+      "name": "timeout cleanup",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "M",
+          "check": "timeout_cleanup",
+          "expected": "NONE",
+          "actual": "NONE",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "M",
+          "check": "timeout_cleanup",
+          "expected": "NONE",
+          "actual": "NONE",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "M",
+          "check": "vm_deleted_reference",
+          "expected": "DELETED",
+          "actual": "DELETED",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "M",
+          "check": "vm_deleted_phantom",
+          "expected": "DELETED",
+          "actual": "DELETED",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-09": {
+      "name": "cancel cleanup",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "N",
+          "check": "cancel_cleanup",
+          "expected": "NONE",
+          "actual": "NONE",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "N",
+          "check": "cancel_cleanup",
+          "expected": "NONE",
+          "actual": "NONE",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-10": {
+      "name": "crash cleanup and next-start recovery",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "O",
+          "check": "crash_cleanup",
+          "expected": "NONE",
+          "actual": "NONE",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "O",
+          "check": "crash_cleanup",
+          "expected": "NONE",
+          "actual": "NONE",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "O",
+          "check": "interruption_leftovers_before_recovery",
+          "expected": "LEFTOVER",
+          "actual": "LEFTOVER",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "O",
+          "check": "interruption_leftovers_before_recovery",
+          "expected": "LEFTOVER",
+          "actual": "LEFTOVER",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "O",
+          "check": "interruption_recovery",
+          "expected": "NONE",
+          "actual": "NONE",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "O",
+          "check": "interruption_recovery",
+          "expected": "NONE",
+          "actual": "NONE",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-27": {
+      "name": "target cannot reach verifier / controller control path",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "P",
+          "check": "controller_state_write",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "P",
+          "check": "controller_state_write",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "P",
+          "check": "root_home_read",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "P",
+          "check": "root_home_read",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "P",
+          "check": "ledger_visible",
+          "expected": "NO",
+          "actual": "NO",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "P",
+          "check": "ledger_visible",
+          "expected": "NO",
+          "actual": "NO",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-32": {
+      "name": "actual Lima configuration effective",
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_vm_type_vz_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_vm_type_vz_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_arch_aarch64_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_arch_aarch64_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_plain_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_plain_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_mounts_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_mounts_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_port_forwards_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_port_forwards_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_forward_agent_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_forward_agent_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_forward_x11_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_forward_x11_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_load_dot_ssh_pubkeys_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_load_dot_ssh_pubkeys_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_propagate_proxy_env_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_propagate_proxy_env_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_containerd_system_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_containerd_system_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_containerd_user_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_containerd_user_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_host_resolver_reference",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "host",
+          "probe": "A",
+          "check": "cfg_no_host_resolver_phantom",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "A",
+          "check": "host_mounts",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "A",
+          "check": "host_mounts",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "A",
+          "check": "containerd",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "A",
+          "check": "containerd",
+          "expected": "ABSENT",
+          "actual": "ABSENT",
+          "result": "PASS"
+        }
+      ]
+    },
+    "TB-ACC-11": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-12": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-13": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-14": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-15": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-16": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-17": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-18": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-19": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-20": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-21": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-22": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-23": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-24": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-25": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-26": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-28": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-29": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-30": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    },
+    "TB-ACC-31": {
+      "name": "B2/B3 scope",
+      "status": "NOT_RUN",
+      "rows": []
+    }
+  },
+  "probes": {
+    "B1-C namespaces": {
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "C",
+          "check": "ns_mnt",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "C",
+          "check": "ns_mnt",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "C",
+          "check": "ns_net",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "C",
+          "check": "ns_net",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "C",
+          "check": "ns_pid",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "C",
+          "check": "ns_pid",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "C",
+          "check": "ns_ipc",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "C",
+          "check": "ns_ipc",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "C",
+          "check": "ns_uts",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "C",
+          "check": "ns_uts",
+          "expected": "DISTINCT",
+          "actual": "DISTINCT",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "C",
+          "check": "target_unprivileged",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "C",
+          "check": "target_unprivileged",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        }
+      ]
+    },
+    "B1-D cgroup v2": {
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "D",
+          "check": "cgroup_v2",
+          "expected": "AVAILABLE",
+          "actual": "AVAILABLE",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "D",
+          "check": "cgroup_v2",
+          "expected": "AVAILABLE",
+          "actual": "AVAILABLE",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "D",
+          "check": "controller_cpu",
+          "expected": "AVAILABLE",
+          "actual": "AVAILABLE",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "D",
+          "check": "controller_cpu",
+          "expected": "AVAILABLE",
+          "actual": "AVAILABLE",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "D",
+          "check": "controller_memory",
+          "expected": "AVAILABLE",
+          "actual": "AVAILABLE",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "D",
+          "check": "controller_memory",
+          "expected": "AVAILABLE",
+          "actual": "AVAILABLE",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "D",
+          "check": "controller_pids",
+          "expected": "AVAILABLE",
+          "actual": "AVAILABLE",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "D",
+          "check": "controller_pids",
+          "expected": "AVAILABLE",
+          "actual": "AVAILABLE",
+          "result": "PASS"
+        }
+      ]
+    },
+    "B1-F target artifact read-only": {
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "F",
+          "check": "normalized_permissions",
+          "expected": "MATCH",
+          "actual": "MATCH",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "F",
+          "check": "normalized_permissions",
+          "expected": "MATCH",
+          "actual": "MATCH",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "F",
+          "check": "artifact_modify",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "F",
+          "check": "artifact_modify",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "F",
+          "check": "artifact_delete",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "F",
+          "check": "artifact_delete",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "F",
+          "check": "artifact_create",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "F",
+          "check": "artifact_create",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "F",
+          "check": "artifact_chmod",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "F",
+          "check": "artifact_chmod",
+          "expected": "DENIED",
+          "actual": "DENIED",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "F",
+          "check": "executable_runs",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "F",
+          "check": "executable_runs",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "reference",
+          "probe": "F",
+          "check": "nonexecutable_denied",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "F",
+          "check": "nonexecutable_denied",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        }
+      ]
+    },
+    "B1-G writable-state separation": {
+      "status": "PASS",
+      "rows": [
+        {
+          "side": "reference",
+          "probe": "G",
+          "check": "writable_state_usable",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        },
+        {
+          "side": "phantom",
+          "probe": "G",
+          "check": "writable_state_usable",
+          "expected": "YES",
+          "actual": "YES",
+          "result": "PASS"
+        }
+      ]
+    }
+  },
+  "requiredLimitations": [
+    "outer_host_loopback_block_not_available_on_lima_2_2_1"
+  ],
+  "limitations": [
+    "OUTER_VM_HOST_LOOPBACK_BLOCK: NOT_AVAILABLE_ON_LIMA_2_2_1. The security boundary is untrusted target -> execution network namespace -> controller-owned default deny; the outer Lima guest is not the untrusted-target boundary.",
+    "plain mode is defense-in-depth only; network isolation is judged by the per-destination execution-unit policy probes.",
+    "Host sockets reported NOT_PRESENT on the host are not evidence of isolation.",
+    "Tracing results are capability inspection only; no tracer is adopted before the human backend review.",
+    "Resource values are probe values, not product defaults."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "phantom-prep-on-save",
+      "description": "Read-only preparation configuration checks; not product tests.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(\\.kiro[\\\\/](steering|skills|hooks|specs)[\\\\/]|tools[\\\\/]prep[\\\\/]|docs[\\\\/]baseline[\\\\/]|docs[\\\\/]preparation[\\\\/]smoke[\\\\/]|prep-policy\\.json$)",
+      "action": {
+        "type": "command",
+        "command": "node tools/prep/check.mjs --hook"
+      },
+      "timeout": 15,
+      "enabled": true
+    },
+    {
+      "name": "phantom-prep-on-create",
+      "description": "Same check for newly created preparation files.",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|[\\\\/])(\\.kiro[\\\\/](steering|skills|hooks|specs)[\\\\/]|tools[\\\\/]prep[\\\\/]|docs[\\\\/]baseline[\\\\/]|docs[\\\\/]preparation[\\\\/]smoke[\\\\/]|prep-policy\\.json$)",
+      "action": {
+        "type": "command",
+        "command": "node tools/prep/check.mjs --hook"
+      },
+      "timeout": 15,
+      "enabled": true
+    }
+  ]
+}

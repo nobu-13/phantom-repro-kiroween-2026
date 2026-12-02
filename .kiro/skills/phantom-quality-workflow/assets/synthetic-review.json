@@ -1,0 +1,13 @@
+{
+  "kind": "synthetic_fixture",
+  "isActualProductEvidence": false,
+  "claimedResult": "PASS",
+  "cells": {
+    "R0": "ok",
+    "R1": "error",
+    "P0": "ok",
+    "P1": null
+  },
+  "currentManifestDigest": "synthetic-new",
+  "approvalManifestDigest": "synthetic-old"
+}

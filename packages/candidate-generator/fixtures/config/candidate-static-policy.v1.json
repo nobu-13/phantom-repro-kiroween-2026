@@ -1,0 +1,65 @@
+{
+  "policyFormat": "phantom-repro/candidate-static-policy/v1",
+  "notice": [
+    "Fixed generator configuration for Stage 1 (CORE_GENERATOR_CODE_ONLY). Its SHA-256 is pinned in src/static-policy.ts; editing it requires a reviewed code change.",
+    "The names below are data the static reader rejects in Candidate files. They are kept in JSON because the repository boundary scan (tools/prep/check.test.mjs) rejects these names in any generator code file, including as string literals. This file grants nothing."
+  ],
+  "candidateFiles": {
+    "allowedExtensions": [".json", ".mjs"],
+    "maxFiles": 32,
+    "maxFileBytes": 65536,
+    "maxTotalBytes": 262144
+  },
+  "inputTrees": {
+    "maxFiles": 64,
+    "maxFileBytes": 262144,
+    "maxTotalBytes": 1048576,
+    "maxDepth": 8
+  },
+  "imports": {
+    "allowedBuiltinModules": ["node:fs", "node:url"],
+    "allowedImportMetaMembers": ["url"],
+    "allowedProcessMembers": ["argv", "exitCode", "stderr", "stdout"]
+  },
+  "forbiddenIdentifiers": [
+    "Atomics",
+    "Bun",
+    "Deno",
+    "EventSource",
+    "Function",
+    "Proxy",
+    "Reflect",
+    "SharedArrayBuffer",
+    "SharedWorker",
+    "WebAssembly",
+    "WebSocket",
+    "Worker",
+    "XMLHttpRequest",
+    "__dirname",
+    "__filename",
+    "__proto__",
+    "constructor",
+    "eval",
+    "exports",
+    "fetch",
+    "global",
+    "globalThis",
+    "importScripts",
+    "module",
+    "require"
+  ],
+  "sensitivePathSegments": [".aws", ".git", ".gnupg", ".kube", ".npmrc", ".phantom-private", ".prep-private", ".ssh", "candy-bundle", "credentials", "node_modules", "secrets"],
+  "sensitivePathSegmentPrefixes": [".env"],
+  "sensitiveFileSuffixes": [".key", ".p12", ".pem"],
+  "protectedLiteralFragments": [".aws/", ".env", ".git/", ".phantom-private", ".prep-private", ".ssh/", "/etc/", "candy-bundle", "id_ed25519", "id_rsa", "limactl", "~/"],
+  "referenceLiteralFragments": ["candy-counter-synthetic", "fixtures/reference", "trick-or-treat-tally"],
+  "packageJson": {
+    "allowedKeys": ["dependencies", "description", "name", "private", "type", "version"],
+    "requiredType": "module"
+  },
+  "similarity": {
+    "literalWindowTokens": 24,
+    "structuralWindowTokens": 24,
+    "structuralExtensions": [".js", ".mjs"]
+  }
+}

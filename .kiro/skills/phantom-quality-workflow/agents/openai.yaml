@@ -1,0 +1,3 @@
+interface:
+  display_name: "Phantom Quality Workflow"
+  short_description: "再現ケース・四セル比較・Evidence・幻影UIを根拠に基づいてレビュー"

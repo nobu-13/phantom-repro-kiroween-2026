@@ -1,0 +1,99 @@
+{
+  "appId": "dev.phantom-repro.studio",
+  "productName": "Phantom Studio",
+  "copyright": "PHANTOM REPRO contributors. Apache-2.0.",
+  "directories": {
+    "output": "release",
+    "buildResources": "build-resources"
+  },
+  "files": [
+    "dist/**/*",
+    "package.json",
+    "!**/node_modules/**/*"
+  ],
+  "extraResources": [],
+  "asar": true,
+  "npmRebuild": false,
+  "buildDependenciesFromSource": false,
+  "includePdb": false,
+  "publish": null,
+  "electronFuses": {
+    "runAsNode": false,
+    "enableCookieEncryption": true,
+    "enableNodeOptionsEnvironmentVariable": false,
+    "enableNodeCliInspectArguments": false,
+    "enableEmbeddedAsarIntegrityValidation": true,
+    "onlyLoadAppFromAsar": true,
+    "grantFileProtocolExtraPrivileges": false,
+    "resetAdHocDarwinSignature": true
+  },
+  "mac": {
+    "category": "public.app-category.developer-tools",
+    "target": [
+      {
+        "target": "dir",
+        "arch": [
+          "arm64"
+        ]
+      },
+      {
+        "target": "zip",
+        "arch": [
+          "arm64"
+        ]
+      },
+      {
+        "target": "dmg",
+        "arch": [
+          "arm64"
+        ]
+      }
+    ],
+    "identity": null,
+    "notarize": false,
+    "hardenedRuntime": false,
+    "gatekeeperAssess": false,
+    "darkModeSupport": true
+  },
+  "dmg": {
+    "title": "Phantom Studio ${version}",
+    "writeUpdateInfo": false
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "zip",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false
+  },
+  "linux": {
+    "target": [
+      {
+        "target": "AppImage",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "deb",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "category": "Development"
+  }
+}

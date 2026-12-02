@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "phase": "phantom-studio-client-ui-code-only",
+  "productImplementationAuthorized": true,
+  "implementationAuthorizationScope": "PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY",
+  "implementationAuthorizationBasis": {
+    "syntheticCliCiVerifiedCommit": "f52cad0dfe863fa520cb6dd9b0e60703529ffb31",
+    "authorizedBy": "human",
+    "date": "2026-11-07"
+  },
+  "implementationAllowed": [
+    "authorization_policy_migration",
+    "previous_policy_freezing",
+    "studio_electron_main_process",
+    "studio_preload_typed_ipc",
+    "studio_react_renderer",
+    "studio_design_system",
+    "studio_screens",
+    "studio_approved_assets",
+    "studio_state_driven_animation",
+    "studio_local_settings_persistence",
+    "synthetic_bundle_read_adapter",
+    "runner_adapter_interface_only",
+    "studio_unit_component_ipc_tests",
+    "studio_accessibility_tests",
+    "studio_electron_launch_tests",
+    "studio_visual_review_screenshots",
+    "studio_macos_packaging_local",
+    "root_workspace_registration_apps_studio",
+    "approved_dependency_installation_by_human",
+    "root_test_script_studio_inclusion",
+    "root_typecheck_script_studio_inclusion",
+    "studio_documentation",
+    "next_human_gate_proposal_documentation",
+    "kiro_development_evidence",
+    "test_tempdir_ledger_io",
+    "studio_target_conditions_explicit_save"
+  ],
+  "implementationDenied": [
+    "runner_agent",
+    "full_runner_execution_engine",
+    "child_process_spawn",
+    "lima_invocation",
+    "real_lima_transport_execution",
+    "vm_lifecycle_execution",
+    "network_access",
+    "guest_execution",
+    "node_runtime_download",
+    "node_runtime_execution",
+    "production_target_execution",
+    "real_user_project_execution",
+    "production_private_ledger_write",
+    "real_execution_gate_enablement",
+    "one_vm_smoke_execution",
+    "full_probe_execution",
+    "b2_entry_probe_execution",
+    "measured_pass",
+    "measured_verification_enablement",
+    "measured_evidence_generation_or_change",
+    "aws",
+    "git_push",
+    "pr_merge",
+    "candidate_generator",
+    "automatic_phantom_generation",
+    "engagement_extractor_implementation",
+    "observation_extractor_registry_implementation",
+    "runrecord_full_acquisition",
+    "dependency_materialization_pipeline",
+    "sharing",
+    "ui",
+    "github_integration_product_feature",
+    "public_verification_summary_generation",
+    "real_world_bug_e2e",
+    "b2_p2_and_later_execution_features",
+    "os_process_binding_execution",
+    "trust_anchor_or_signing_key_generation",
+    "actual_process_signal_delivery",
+    "actual_os_process_lifecycle_testing",
+    "approved_os_adapter_registration",
+    "production_capability_enablement",
+    "production_vm_config_write",
+    "trusted_wall_clock_enablement",
+    "production_ownership_journal_write",
+    "os_lifecycle_harness_execution_enablement",
+    "real_os_verified_evidence_generation",
+    "real_os_verified_evidence_issuance",
+    "ci_real_os_job_execution",
+    "trusted_human_key_enablement",
+    "actual_signal_zero_probe",
+    "real_os_binding_execution_enablement",
+    "real_os_primitive_release",
+    "repository_settings_change",
+    "cli_runner_recorded_minting",
+    "in_process_candidate_or_target_execution",
+    "task_a_verifier_or_contract_change",
+    "synthetic_evidence_promotion_to_measured",
+    "runner_controller_integration",
+    "ci_workflow_or_root_test_script_integration",
+    "ci_workflow_change",
+    "root_npm_script_set_change",
+    "root_npm_script_change_beyond_synthetic_cli_inclusion",
+    "package_json_non_script_change",
+    "dependency_addition",
+    "package_lock_change",
+    "renderer_verdict_generation",
+    "renderer_evidence_mutation",
+    "renderer_node_integration",
+    "renderer_arbitrary_command_execution",
+    "ipc_unlisted_or_unvalidated_channel",
+    "external_navigation_or_remote_content",
+    "file_access_outside_user_selected_bundle_settings_or_saved_draft",
+    "runner_adapter_execution",
+    "ui_backend_operation_simulation",
+    "unapproved_or_generated_asset_substitution",
+    "auto_update",
+    "telemetry_or_crash_report_upload",
+    "developer_id_signing_or_notarization",
+    "installer_publication_or_release_upload",
+    "dependency_outside_approved_list",
+    "studio_ci_electron_e2e_without_workflow_gate"
+  ],
+  "implementationDeniedExceptions": [
+    {
+      "denied": "ui",
+      "deniedScope": "Any user interface.",
+      "exceptionAllowed": [
+        "studio_electron_main_process",
+        "studio_preload_typed_ipc",
+        "studio_react_renderer",
+        "studio_design_system",
+        "studio_screens",
+        "studio_approved_assets",
+        "studio_state_driven_animation",
+        "studio_local_settings_persistence",
+        "studio_visual_review_screenshots",
+        "studio_macos_packaging_local",
+        "studio_target_conditions_explicit_save"
+      ],
+      "exceptionScope": "The Phantom Studio Electron client under apps/studio only. The renderer never decides a verdict; unavailable backend operations stay disabled with their reason.",
+      "paths": [
+        "apps/studio/**"
+      ]
+    },
+    {
+      "denied": "dependency_addition",
+      "deniedScope": "Any new dependency.",
+      "exceptionAllowed": [
+        "approved_dependency_installation_by_human"
+      ],
+      "exceptionScope": "Only these exact direct dependencies of apps/studio, installed by the human. Root dependencies are unchanged.",
+      "file": "apps/studio/package.json",
+      "dependencies": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "@fontsource/cinzel-decorative": "5.3.0",
+        "@fontsource/cormorant-garamond": "5.3.0",
+        "@fontsource/inter": "5.3.0",
+        "@fontsource/jetbrains-mono": "5.3.0"
+      },
+      "devDependencies": {
+        "electron": "45.2.3",
+        "@types/react": "19.3.0",
+        "@types/react-dom": "19.3.0",
+        "vite": "8.3.6",
+        "@vitejs/plugin-react": "6.2.1",
+        "vitest": "5.1.0",
+        "happy-dom": "21.0.4",
+        "@testing-library/react": "16.3.3",
+        "@testing-library/dom": "10.4.2",
+        "@testing-library/user-event": "14.6.8",
+        "@playwright/test": "1.65.0",
+        "axe-core": "4.14.0",
+        "electron-builder": "26.18.0"
+      }
+    },
+    {
+      "denied": "package_lock_change",
+      "deniedScope": "Any change to package-lock.json.",
+      "exceptionAllowed": [
+        "approved_dependency_installation_by_human"
+      ],
+      "exceptionScope": "Only the change produced by installing the approved apps/studio dependencies. Every installed entry is resolved from the registry with an integrity hash.",
+      "file": "package-lock.json",
+      "registry": "https://registry.npmjs.org/"
+    },
+    {
+      "denied": "package_json_non_script_change",
+      "deniedScope": "Any change to root package.json outside its scripts.",
+      "exceptionAllowed": [
+        "root_workspace_registration_apps_studio"
+      ],
+      "exceptionScope": "Only appending apps/studio to the root workspaces.",
+      "file": "package.json",
+      "field": "workspaces",
+      "before": [
+        "packages/verifier-core",
+        "packages/runner-controller"
+      ],
+      "after": [
+        "packages/verifier-core",
+        "packages/runner-controller",
+        "apps/studio"
+      ]
+    },
+    {
+      "denied": "ci_workflow_or_root_test_script_integration",
+      "deniedScope": "Any CI workflow change and any root npm script change that adds tests or type checks to CI.",
+      "exceptionAllowed": [
+        "root_test_script_studio_inclusion",
+        "root_typecheck_script_studio_inclusion"
+      ],
+      "exceptionScope": "Only these two script value changes in package.json. Workflows stay unchanged.",
+      "file": "package.json",
+      "scriptChanges": [
+        {
+          "script": "test",
+          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\"",
+          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio"
+        },
+        {
+          "script": "typecheck",
+          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json",
+          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json"
+        }
+      ]
+    },
+    {
+      "denied": "root_npm_script_change_beyond_synthetic_cli_inclusion",
+      "deniedScope": "Any root npm script change other than the synthetic CLI inclusion.",
+      "exceptionAllowed": [
+        "root_test_script_studio_inclusion",
+        "root_typecheck_script_studio_inclusion"
+      ],
+      "exceptionScope": "Only these two script value changes in package.json. The script set is unchanged.",
+      "file": "package.json",
+      "scriptChanges": [
+        {
+          "script": "test",
+          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\"",
+          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio"
+        },
+        {
+          "script": "typecheck",
+          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json",
+          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json"
+        }
+      ]
+    },
+    {
+      "denied": "child_process_spawn",
+      "deniedScope": "Starting any child process.",
+      "exceptionAllowed": [
+        "studio_electron_launch_tests"
+      ],
+      "exceptionScope": "Only Playwright under apps/studio/test/e2e launching Phantom Studio (unpackaged Electron or the locally packaged app), run by the human. Product code never starts a process.",
+      "paths": [
+        "apps/studio/test/e2e/**"
+      ]
+    }
+  ],
+  "minimumNodeMajor": 22,
+  "newWorkspaceMcpServersAllowed": false,
+  "baselineSha256": {
+    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
+    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
+  }
+}

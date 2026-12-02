@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "phase": "synthetic-cli-ci-integration-code-only",
+  "productImplementationAuthorized": true,
+  "implementationAuthorizationScope": "SYNTHETIC_CLI_CI_INTEGRATION_CODE_ONLY",
+  "implementationAuthorizationBasis": {
+    "syntheticCliReadmeReviewedCommit": "e44d1bd11d7b93c1bc322bd554922d11e237da63",
+    "authorizedBy": "human",
+    "date": "2026-11-07"
+  },
+  "implementationAllowed": [
+    "authorization_policy_migration",
+    "previous_policy_freezing",
+    "root_npm_test_script_synthetic_cli_inclusion",
+    "root_typecheck_script_synthetic_cli_inclusion",
+    "readme_verification_state_correction",
+    "synthetic_cli_tests",
+    "test_tempdir_ledger_io",
+    "next_human_gate_proposal_documentation",
+    "kiro_development_evidence"
+  ],
+  "implementationDenied": [
+    "runner_agent",
+    "full_runner_execution_engine",
+    "child_process_spawn",
+    "lima_invocation",
+    "real_lima_transport_execution",
+    "vm_lifecycle_execution",
+    "network_access",
+    "guest_execution",
+    "node_runtime_download",
+    "node_runtime_execution",
+    "production_target_execution",
+    "real_user_project_execution",
+    "production_private_ledger_write",
+    "real_execution_gate_enablement",
+    "one_vm_smoke_execution",
+    "full_probe_execution",
+    "b2_entry_probe_execution",
+    "measured_pass",
+    "measured_verification_enablement",
+    "measured_evidence_generation_or_change",
+    "aws",
+    "git_push",
+    "pr_merge",
+    "candidate_generator",
+    "automatic_phantom_generation",
+    "engagement_extractor_implementation",
+    "observation_extractor_registry_implementation",
+    "runrecord_full_acquisition",
+    "dependency_materialization_pipeline",
+    "sharing",
+    "ui",
+    "github_integration_product_feature",
+    "public_verification_summary_generation",
+    "real_world_bug_e2e",
+    "b2_p2_and_later_execution_features",
+    "os_process_binding_execution",
+    "trust_anchor_or_signing_key_generation",
+    "actual_process_signal_delivery",
+    "actual_os_process_lifecycle_testing",
+    "approved_os_adapter_registration",
+    "production_capability_enablement",
+    "production_vm_config_write",
+    "trusted_wall_clock_enablement",
+    "production_ownership_journal_write",
+    "os_lifecycle_harness_execution_enablement",
+    "real_os_verified_evidence_generation",
+    "real_os_verified_evidence_issuance",
+    "ci_real_os_job_execution",
+    "trusted_human_key_enablement",
+    "actual_signal_zero_probe",
+    "real_os_binding_execution_enablement",
+    "real_os_primitive_release",
+    "repository_settings_change",
+    "cli_runner_recorded_minting",
+    "in_process_candidate_or_target_execution",
+    "task_a_verifier_or_contract_change",
+    "synthetic_evidence_promotion_to_measured",
+    "runner_controller_integration",
+    "ci_workflow_or_root_test_script_integration",
+    "ci_workflow_change",
+    "root_npm_script_set_change",
+    "root_npm_script_change_beyond_synthetic_cli_inclusion",
+    "package_json_non_script_change",
+    "dependency_addition",
+    "package_lock_change"
+  ],
+  "implementationDeniedExceptions": [
+    {
+      "denied": "ci_workflow_or_root_test_script_integration",
+      "deniedScope": "Any CI workflow change and any root npm script change that adds tests or type checks to CI.",
+      "exceptionAllowed": [
+        "root_npm_test_script_synthetic_cli_inclusion",
+        "root_typecheck_script_synthetic_cli_inclusion"
+      ],
+      "exceptionScope": "Only these two value changes in package.json. Every other part of the denied item stays denied.",
+      "file": "package.json",
+      "scriptChanges": [
+        {
+          "script": "test",
+          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\"",
+          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\""
+        },
+        {
+          "script": "typecheck",
+          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json",
+          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json"
+        }
+      ],
+      "stillDenied": [
+        "ci_workflow_change",
+        "root_npm_script_set_change",
+        "root_npm_script_change_beyond_synthetic_cli_inclusion",
+        "package_json_non_script_change",
+        "dependency_addition",
+        "package_lock_change"
+      ]
+    }
+  ],
+  "minimumNodeMajor": 22,
+  "newWorkspaceMcpServersAllowed": false,
+  "baselineSha256": {
+    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
+    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
+  }
+}

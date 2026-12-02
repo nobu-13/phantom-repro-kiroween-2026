@@ -1,0 +1,10 @@
+{
+  "name": "trick-or-treat-tally",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SYNTHETIC REFERENCE FIXTURE: invented consumer application for PHANTOM REPRO. Not a real package. Never executed in this repository.",
+  "main": "./run-scenario.js",
+  "dependencies": {
+    "candy-counter": "1.0.0"
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "requestFormat": "phantom-repro/candidate-generation-request/v1",
+  "synthetic": true,
+  "notice": [
+    "SYNTHETIC generation request for PHANTOM REPRO Stage 1. Hand-written; digests computed with the package and Task A computeArtifactDigest.",
+    "Generating from this request writes data to a test temporary directory only. Nothing generated is executed.",
+    "Amended on 2026-11-09 (H-11, H-12): generator 1.1.0, extractors stdout-json/v1, pins and ChangeSet sides use TargetArtifactManifest digests, re-sealed."
+  ],
+  "requestId": "generation-candy-counter-synthetic-phantom",
+  "generator": {
+    "generatorId": "phantom-deterministic-template",
+    "generatorVersion": "1.1.0",
+    "caseShape": "dependency-feed-sequence/v1"
+  },
+  "reference": {
+    "referenceId": "candy-counter-synthetic",
+    "referenceSnapshotDigest": "sha256:ad6aa7f511b342e777f8228ffe66e21766ed69808628a736371fa3a45e5ba91b"
+  },
+  "projectRequest": {
+    "artifactType": "ProjectRequest",
+    "schemaVersion": "1",
+    "requestId": "request-candy-counter-synthetic-phantom",
+    "entry": "bug_reproduction",
+    "usage": "local_only",
+    "allowedInputRefs": [
+      "input-candy-counter-synthetic"
+    ],
+    "runtimeProfileId": "synthetic-fixture-profile-v1",
+    "inputSnapshotDigest": "sha256:ad6aa7f511b342e777f8228ffe66e21766ed69808628a736371fa3a45e5ba91b",
+    "digest": "sha256:a9a3a1e2d84c40a8650e4d6e65f372d45b398bcd7e95686a18b439ce5dff05a3"
+  },
+  "reproContract": {
+    "artifactType": "ReproContract",
+    "schemaVersion": "1",
+    "contractId": "contract-candy-counter-synthetic-reference",
+    "contractVersion": "1.0.0",
+    "mode": {
+      "entry": "bug_reproduction",
+      "requiredAxes": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "notApplicableAxes": []
+    },
+    "scenarios": [
+      {
+        "scenarioId": "scenario-wrapper-only-candy",
+        "trials": {
+          "R0": 3,
+          "R1": 3,
+          "P0": 3,
+          "P1": 3
+        }
+      },
+      {
+        "scenarioId": "scenario-plain-bag",
+        "trials": {
+          "R0": 3,
+          "R1": 3,
+          "P0": 3,
+          "P1": 3
+        }
+      }
+    ],
+    "observables": [
+      {
+        "observableId": "obs-threw",
+        "observableType": "presence",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": {
+          "relation": "EXACT"
+        },
+        "delta": {
+          "policy": "EXACT_CHANGE"
+        },
+        "domain": {
+          "kind": "boolean"
+        },
+        "extractorId": "stdout-json/v1",
+        "disclosure": "safe"
+      },
+      {
+        "observableId": "obs-count",
+        "observableType": "numeric",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": {
+          "relation": "NUMERIC_TOLERANCE",
+          "absTol": 0
+        },
+        "delta": {
+          "policy": "NUMERIC_DELTA_TOLERANCE",
+          "deltaAbsTol": 0
+        },
+        "domain": {
+          "kind": "safe_integer",
+          "min": 0,
+          "max": 1000
+        },
+        "extractorId": "stdout-json/v1",
+        "disclosure": "safe"
+      },
+      {
+        "observableId": "obs-status",
+        "observableType": "categorical",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": {
+          "relation": "ENUM_EQUIVALENCE",
+          "classes": [
+            {
+              "classId": "class-ok",
+              "members": [
+                "ok",
+                "OK"
+              ]
+            },
+            {
+              "classId": "class-error",
+              "members": [
+                "error"
+              ]
+            }
+          ]
+        },
+        "delta": {
+          "policy": "EQUIVALENCE_CLASS_CHANGE",
+          "classes": [
+            {
+              "classId": "delta-ok",
+              "members": [
+                "ok",
+                "OK"
+              ]
+            },
+            {
+              "classId": "delta-error",
+              "members": [
+                "error"
+              ]
+            }
+          ]
+        },
+        "domain": {
+          "kind": "string"
+        },
+        "extractorId": "stdout-json/v1",
+        "disclosure": "safe"
+      }
+    ],
+    "normalizationRules": [],
+    "controls": [
+      {
+        "controlId": "control-counterfactual",
+        "kind": "counterfactual",
+        "scenarioId": "scenario-wrapper-only-candy",
+        "evaluationPairs": [
+          "BEFORE"
+        ]
+      },
+      {
+        "controlId": "control-neutral",
+        "kind": "neutral",
+        "scenarioId": "scenario-plain-bag",
+        "evaluationPairs": [
+          "BEFORE",
+          "AFTER"
+        ]
+      }
+    ],
+    "engagementObservations": [
+      {
+        "engagementId": "engagement-candy-counter",
+        "required": true,
+        "methodId": "node-external-file-access-trace/v1"
+      }
+    ],
+    "targetDependencies": [
+      {
+        "name": "candy-counter",
+        "version": "1.0.0",
+        "artifactDigest": "sha256:c1cc468eb8eb9155f9e8f34ba64eff3e1b027d22162d57c387fd584e2b504e08"
+      }
+    ],
+    "limitations": [
+      "Synthetic contract for the Stage 1 generator fixture. Not measured. Does not represent a real application or library.",
+      "The contract approval referenced by approvalRef is a fixture state, not a verified human approval."
+    ],
+    "approvalRef": "approval-contract-candy-counter-synthetic-reference",
+    "digest": "sha256:9b98923f4ab58ea9171123ef0cfff99619cce292763c59535ca9da05953b2bd5"
+  },
+  "changeSet": {
+    "artifactType": "ChangeSet",
+    "schemaVersion": "1",
+    "changeSetId": "changeset-candy-counter-synthetic-1.1.0",
+    "targetDependency": {
+      "name": "candy-counter"
+    },
+    "beforeVersion": "1.0.0",
+    "beforeArtifactDigest": "sha256:c1cc468eb8eb9155f9e8f34ba64eff3e1b027d22162d57c387fd584e2b504e08",
+    "afterVersion": "1.1.0",
+    "afterArtifactDigest": "sha256:a0a52f9c57353859988124497518b57924cb59191b454494c1ec6b3de82bd746",
+    "applicationScope": [
+      "node_modules/candy-counter"
+    ],
+    "derivationRule": "apply_same_change_set_to_p0",
+    "digest": "sha256:048bb04b3dfe131de633f6ce47f17a0eede542e98fbd7392decfeb9db0cf6d41"
+  },
+  "scenarioInputs": [
+    {
+      "scenarioId": "scenario-wrapper-only-candy",
+      "items": [
+        {
+          "wrapper": "orange",
+          "candies": [
+            "pumpkin-chew",
+            "bat-caramel",
+            "ghost-mint",
+            "moon-toffee",
+            "owl-cocoa"
+          ]
+        },
+        {
+          "wrapper": "purple",
+          "candies": [
+            "spider-gum",
+            "witch-taffy",
+            "cauldron-fizz",
+            "lantern-drop",
+            "raven-licorice",
+            "comet-crunch",
+            "fog-marshmallow"
+          ]
+        },
+        {
+          "wrapper": "foil"
+        }
+      ]
+    },
+    {
+      "scenarioId": "scenario-plain-bag",
+      "items": [
+        {
+          "wrapper": "orange",
+          "candies": [
+            "pumpkin-chew",
+            "ghost-mint",
+            "owl-cocoa"
+          ]
+        },
+        {
+          "wrapper": "purple",
+          "candies": [
+            "bat-caramel",
+            "spider-gum",
+            "witch-taffy",
+            "moon-toffee"
+          ]
+        }
+      ]
+    }
+  ],
+  "interactionSpec": {
+    "targetDependency": "candy-counter",
+    "factoryExport": "createCounter",
+    "feedMethod": "add",
+    "totalMethod": "total"
+  },
+  "observableBindings": [
+    {
+      "observableId": "obs-threw",
+      "probe": "feed_threw"
+    },
+    {
+      "observableId": "obs-count",
+      "probe": "total_after_feed"
+    },
+    {
+      "observableId": "obs-status",
+      "probe": "status_label",
+      "labels": {
+        "completed": "OK",
+        "threw": "error"
+      }
+    }
+  ],
+  "candidateLayout": {
+    "candidateId": "candidate-candy-counter-phantom-generated",
+    "packageName": "phantom-candy-counter-tally",
+    "entrypoint": "src/phantom-tally.mjs"
+  }
+}

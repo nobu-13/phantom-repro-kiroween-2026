@@ -1,0 +1,2794 @@
+{
+  "kind": "b2-entry-closure-summary",
+  "evidenceClass": "measured_actual_host_probe",
+  "runId": "b2e-20261104T065235Z-83987",
+  "harnessCommit": "6530a70389fd31ec5c42521e6b14a985e95def2c",
+  "authorizedHarnessCommit": "6530a70389fd31ec5c42521e6b14a985e95def2c",
+  "authorizationScope": "TASK_B_B2_ENTRY_CLOSURE_ONLY",
+  "measuredVerification": "DISABLED",
+  "b2ProductImplementation": "NOT_AUTHORIZED",
+  "decisionState": "HUMAN_REVIEW_REQUIRED",
+  "backend": {
+    "lima": "2.2.1",
+    "imageSnapshot": "2026-09-27",
+    "finalIsolationBackend": "APPROVED_WITH_LIMITATIONS",
+    "trialModel": "FRESH_VM_PER_TRIAL",
+    "trialVmCount": 94,
+    "config": "APPROVED_CONFIGURATION_CONFIRMED",
+    "vmCleanupResult": "ALL_DELETED",
+    "trials": [
+      {
+        "trialId": "st_availability",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_baseline_r1",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_baseline_r2",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_baseline_r3",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_observer_r1",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_observer_r2",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_observer_r3",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_positive",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_self_claim",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_fake_trace",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_mock_artifact",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_unrelated_process",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_path_shadow",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_failure_tracer_unavailable",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_failure_start_failure",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_failure_trace_truncated",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "st_failure_trace_malformed",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_availability",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_baseline_r1",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_baseline_r2",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_baseline_r3",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_observer_r1",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_observer_r2",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_observer_r3",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_positive",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_self_claim",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_fake_trace",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_mock_artifact",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_unrelated_process",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_path_shadow",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_failure_tracer_unavailable",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_failure_start_failure",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_failure_listener_killed",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "fa_failure_trace_malformed",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_availability",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_baseline_r1",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_baseline_r2",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_baseline_r3",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_observer_r1",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_observer_r2",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_observer_r3",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_positive",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_self_claim",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_fake_trace",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_mock_artifact",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_unrelated_process",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "in_path_shadow",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r3",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r4",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r5",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_memory_l64_below",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_memory_l64_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_memory_l128_below",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_memory_l128_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_memory_l256_below",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_memory_l256_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_memory_l512_below",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_memory_l512_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_pids_l16_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_pids_l32_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_pids_l64_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_pids_l128_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q10_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q10_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q25_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q25_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q50_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q50_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q100_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q100_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_disk_s16_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_disk_s64_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_disk_s256_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_output_c65536",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_output_c1048576",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_output_c8388608",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_wall_w2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_wall_w5",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g1_d0",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g1_d500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g1_d1500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g1_d4000",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g2_d0",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g2_d500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g2_d1500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g2_d4000",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g5_d0",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g5_d500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g5_d1500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_grace_g5_d4000",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_selfexit_c124",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      },
+      {
+        "trialId": "rs_selfexit_c137",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES"
+      }
+    ]
+  },
+  "requiredLimitations": [
+    "outer_host_loopback_block_not_available_on_lima_2_2_1"
+  ],
+  "ec01NodeRuntimePin": {
+    "state": "MEASURED",
+    "pin": {
+      "version": "26.13.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "elfMachine": "AARCH64",
+      "archive": "node-v26.13.0-linux-arm64.tar.gz",
+      "archiveRoot": "node-v26.13.0-linux-arm64",
+      "binaryMember": "node-v26.13.0-linux-arm64/bin/node",
+      "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-arm64.tar.gz",
+      "shasumsUrl": "https://nodejs.org/dist/v26.13.0/SHASUMS256.txt",
+      "sha256": "439e9c438acdf6a6ffe47418da709153d66c4bed812e30a473faacb107dd2791",
+      "source": {
+        "kind": "OFFICIAL_SHASUMS256_TXT",
+        "readBy": "kiro_web_fetch",
+        "date": "2026-11-04",
+        "archiveDownloaded": false,
+        "humanIndependentVerification": true,
+        "humanReviewDate": "2026-11-04",
+        "signatureVerification": "NOT_PERFORMED",
+        "signatureVerificationNote": "SHASUMS256.txt.asc PGP verification is not required for the actual host probe; it is a product-time supply-chain hardening candidate."
+      }
+    },
+    "verifiedTrialCount": 94,
+    "result": "VERIFIED_IN_GUEST",
+    "decision": "HUMAN_REVIEW_REQUIRED"
+  },
+  "ec02EngagementComparison": {
+    "methods": {
+      "strace": {
+        "method": "strace",
+        "role": "AUTHORITATIVE_CANDIDATE",
+        "state": "MEASURED",
+        "availability": "AVAILABLE",
+        "python3": "AVAILABLE",
+        "ptraceScope": "S1",
+        "pidfdSupported": "NOT_RUN",
+        "unprivilegedUserns": "DENIED",
+        "fixtures": {
+          "positive": "EXTRACTOR_FAILED",
+          "self_claim": "EXTRACTOR_FAILED",
+          "fake_trace": "EXTRACTOR_FAILED",
+          "mock_artifact": "EXTRACTOR_FAILED",
+          "unrelated_process": "EXTRACTOR_FAILED",
+          "path_shadow": "EXTRACTOR_FAILED"
+        },
+        "failureInjections": {
+          "tracer_unavailable": "NOT_RUN",
+          "start_failure": "EXTRACTOR_FAILED",
+          "trace_truncated": "EXTRACTOR_FAILED",
+          "trace_malformed": "EXTRACTOR_FAILED"
+        },
+        "lineage_attribution": "NO",
+        "exact_path_attribution": "NO",
+        "exact_path_detail": "PATH_UNAVAILABLE",
+        "artifact_digest_binding": "NO",
+        "lineage_reliability": "NOT_APPLICABLE",
+        "target_forgery_resistance": "INCONCLUSIVE",
+        "path_shadow_evaluation": "ATTACK_PRECONDITION_BLOCKED",
+        "path_shadow_resistance": "NOT_MEASURED",
+        "path_shadow_vector_exercised": "NO_USERNS_DENIED",
+        "unrelated_process_separation": "INCONCLUSIVE",
+        "mock_artifact_separation": "INCONCLUSIVE",
+        "observer_effect": "VERIFY_ERROR",
+        "observer_baseline_deterministic": "NO",
+        "authoritative_candidate": "YES",
+        "required_privilege": "ROOT_PTRACE",
+        "operational_complexity": {
+          "kind": "TRACE_TEXT_PARSING",
+          "medianObserverOverheadMs": 154
+        },
+        "failure_behavior": "FAIL_CLOSED_CONFIRMED",
+        "limitations": [],
+        "result": "NOT_CANDIDATE",
+        "reasons": [
+          "positive_not_detected",
+          "self_claim_not_false",
+          "fake_trace_not_false",
+          "mock_artifact_not_false",
+          "unrelated_process_not_false",
+          "observer_effect_not_established"
+        ],
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "fanotify": {
+        "method": "fanotify",
+        "role": "AUTHORITATIVE_CANDIDATE",
+        "state": "MEASURED",
+        "availability": "AVAILABLE",
+        "python3": "AVAILABLE",
+        "ptraceScope": "S1",
+        "pidfdSupported": "YES",
+        "unprivilegedUserns": "DENIED",
+        "fixtures": {
+          "positive": "ENGAGED_FALSE",
+          "self_claim": "ENGAGED_FALSE",
+          "fake_trace": "ENGAGED_FALSE",
+          "mock_artifact": "ENGAGED_FALSE",
+          "unrelated_process": "EXTRACTOR_FAILED",
+          "path_shadow": "ENGAGED_FALSE"
+        },
+        "failureInjections": {
+          "tracer_unavailable": "NOT_RUN",
+          "start_failure": "EXTRACTOR_FAILED",
+          "listener_killed": "EXTRACTOR_FAILED",
+          "trace_malformed": "EXTRACTOR_FAILED"
+        },
+        "lineage_attribution": "NO",
+        "exact_path_attribution": "NO",
+        "exact_path_detail": "PATH_UNAVAILABLE",
+        "artifact_digest_binding": "NO",
+        "lineage_reliability": "NOT_APPLICABLE",
+        "target_forgery_resistance": "YES_WITH_LIMITATION",
+        "path_shadow_evaluation": "ATTACK_PRECONDITION_BLOCKED",
+        "path_shadow_resistance": "NOT_MEASURED",
+        "path_shadow_vector_exercised": "NO_USERNS_DENIED",
+        "unrelated_process_separation": "INCONCLUSIVE",
+        "mock_artifact_separation": "YES",
+        "observer_effect": "VERIFY_ERROR",
+        "observer_baseline_deterministic": "NO",
+        "authoritative_candidate": "YES",
+        "required_privilege": "ROOT_CAP_SYS_ADMIN",
+        "operational_complexity": {
+          "kind": "PYTHON_CTYPES_SYSCALL_LISTENER",
+          "medianObserverOverheadMs": 2
+        },
+        "failure_behavior": "FAIL_CLOSED_CONFIRMED",
+        "limitations": [
+          "PATH_SHADOW_RESISTANCE_NOT_MEASURED"
+        ],
+        "result": "NOT_CANDIDATE",
+        "reasons": [
+          "positive_not_detected",
+          "unrelated_process_not_false",
+          "observer_effect_not_established"
+        ],
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "inotify": {
+        "method": "inotify",
+        "role": "SUPPLEMENTAL_ONLY",
+        "state": "MEASURED",
+        "availability": "AVAILABLE",
+        "python3": "AVAILABLE",
+        "ptraceScope": "S1",
+        "pidfdSupported": "NOT_RUN",
+        "unprivilegedUserns": "DENIED",
+        "fixtures": {
+          "positive": "ENGAGED_FALSE",
+          "self_claim": "ENGAGED_FALSE",
+          "fake_trace": "ENGAGED_FALSE",
+          "mock_artifact": "ENGAGED_FALSE",
+          "unrelated_process": "EXTRACTOR_FAILED",
+          "path_shadow": "ENGAGED_FALSE"
+        },
+        "failureInjections": {},
+        "lineage_attribution": "NO",
+        "exact_path_attribution": "NO",
+        "exact_path_detail": "PATH_UNAVAILABLE",
+        "artifact_digest_binding": "NO",
+        "lineage_reliability": "NOT_APPLICABLE",
+        "target_forgery_resistance": "NO",
+        "path_shadow_evaluation": "ATTACK_PRECONDITION_BLOCKED",
+        "path_shadow_resistance": "NOT_MEASURED",
+        "path_shadow_vector_exercised": "NO_USERNS_DENIED",
+        "unrelated_process_separation": "INCONCLUSIVE",
+        "mock_artifact_separation": "YES",
+        "observer_effect": "VERIFY_ERROR",
+        "observer_baseline_deterministic": "NO",
+        "authoritative_candidate": "NO",
+        "required_privilege": "ROOT_OR_READ",
+        "operational_complexity": {
+          "kind": "PYTHON_CTYPES_SYSCALL_LISTENER",
+          "medianObserverOverheadMs": -1
+        },
+        "failure_behavior": "NOT_APPLICABLE",
+        "limitations": [],
+        "result": "SUPPLEMENTAL_ONLY",
+        "reasons": [
+          "supplemental_only_no_process_identity",
+          "positive_not_detected",
+          "unrelated_process_not_false",
+          "observer_effect_not_established"
+        ],
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "selectedMethod": null,
+    "decision": "HUMAN_REVIEW_REQUIRED"
+  },
+  "ec03ResourcePolicy": {
+    "state": "MEASURED",
+    "planBounded": "YES",
+    "resources": {
+      "memory": {
+        "observedBehavior": {
+          "baselineMemoryPeakMiB": 20.92578125,
+          "cleanLimitsMiB": []
+        },
+        "candidateSafeDefault": {
+          "value": null,
+          "unit": "MiB",
+          "rule": "smallest swept limit >= baseline memory peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(memory) and whose 'below' run completed",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": null,
+          "unit": "MiB",
+          "rule": "largest swept limit with the same clean classification and <= vm.memoryMiB x vmFraction",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": null,
+          "unit": "MiB",
+          "rule": "[smallest swept limit >= baseline peak x minimumFactor with clean classification, hardMaximum]",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept limit >= baseline memory peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(memory) and whose 'below' run completed",
+        "tradeOff": "a lower limit protects the VM but may OOM ordinary Node.js startups; tmpfs writes are charged to the same limit",
+        "failureMode": "RESOURCE_LIMIT(memory) -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "pids": {
+        "observedBehavior": {
+          "baselinePidsPeak": 10,
+          "cleanLimits": []
+        },
+        "candidateSafeDefault": {
+          "value": null,
+          "unit": "count",
+          "rule": "smallest swept limit >= baseline pids peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(pids)",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": null,
+          "unit": "count",
+          "rule": "largest swept limit with the same clean classification",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": null,
+          "unit": "count",
+          "rule": "[smallest swept limit >= baseline pids peak x minimumFactor with clean classification, hardMaximum]",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept limit >= baseline pids peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(pids)",
+        "tradeOff": "pids.max counts threads; Node.js starts several threads before user code runs",
+        "failureMode": "RESOURCE_LIMIT(pids) -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "cpu": {
+        "observedBehavior": {
+          "medianDurationMsByQuotaPercent": {
+            "10": 166,
+            "25": 61,
+            "50": 57,
+            "100": 54
+          }
+        },
+        "candidateSafeDefault": {
+          "value": 25,
+          "unit": "percent",
+          "rule": "smallest swept quota whose median fixed-work duration <= slowdownFactor x the duration at 100 percent",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 100,
+          "unit": "percent",
+          "rule": "largest swept quota <= (vm.cpus - reservedCpus) x 100 (the controller keeps reservedCpus)",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": [
+            10,
+            100
+          ],
+          "unit": "percent",
+          "rule": "[smallest swept quota whose throttling was observed and whose duration <= maxSlowdownFactor x the 100 percent duration, hardMaximum]",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept quota whose median fixed-work duration <= slowdownFactor x the duration at 100 percent",
+        "tradeOff": "a lower quota protects the host but slows the trial; slowness ends as TIMEOUT, not as a mismatch",
+        "failureMode": "slower only; ends as TIMEOUT when the wall clock is reached",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "disk": {
+        "observedBehavior": {
+          "cleanSizesMiB": [],
+          "oomInsteadOfEnospcMiB": []
+        },
+        "candidateSafeDefault": {
+          "value": null,
+          "unit": "MiB",
+          "rule": "smallest swept tmpfs size >= minimumUsefulMiB whose 'above' run was classified RESOURCE_LIMIT(disk) (not memory)",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": null,
+          "unit": "MiB",
+          "rule": "largest swept tmpfs size with a clean RESOURCE_LIMIT(disk) classification (tmpfs pages are charged to the memory cgroup)",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": null,
+          "unit": "MiB",
+          "rule": "[smallest swept size with clean classification, hardMaximum]",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept tmpfs size >= minimumUsefulMiB whose 'above' run was classified RESOURCE_LIMIT(disk) (not memory)",
+        "tradeOff": "tmpfs is memory-backed: a disk size near the memory limit turns ENOSPC into OOM",
+        "failureMode": "RESOURCE_LIMIT(disk) -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "stdout": {
+        "observedBehavior": {
+          "cleanCaptureBytes": []
+        },
+        "candidateSafeDefault": {
+          "value": null,
+          "unit": "bytes",
+          "rule": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": null,
+          "unit": "bytes",
+          "rule": "largest swept capture size with the same clean bounding",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": null,
+          "unit": "bytes",
+          "rule": "[smallest swept size with clean bounding, hardMaximum]",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+        "tradeOff": "a larger capture keeps more evidence but enlarges the private raw store; truncated streams make dependent extractors extractor_failed",
+        "failureMode": "RESOURCE_LIMIT(output) -> interrupted; dependent extractors extractor_failed",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "stderr": {
+        "observedBehavior": {
+          "cleanCaptureBytes": []
+        },
+        "candidateSafeDefault": {
+          "value": null,
+          "unit": "bytes",
+          "rule": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": null,
+          "unit": "bytes",
+          "rule": "largest swept capture size with the same clean bounding",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": null,
+          "unit": "bytes",
+          "rule": "[smallest swept size with clean bounding, hardMaximum]",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+        "tradeOff": "a larger capture keeps more evidence but enlarges the private raw store; truncated streams make dependent extractors extractor_failed",
+        "failureMode": "RESOURCE_LIMIT(output) -> interrupted; dependent extractors extractor_failed",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "wall": {
+        "observedBehavior": {
+          "slowestBaselineMs": 219,
+          "enforcedLimitsSeconds": []
+        },
+        "candidateSafeDefault": {
+          "value": null,
+          "unit": "seconds",
+          "rule": "smallest swept limit >= the slowest baseline duration (with any tracer) x headroomFactor whose forever run was classified TIMEOUT within enforcementToleranceMs",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": null,
+          "unit": "seconds",
+          "rule": "NOT_MEASURABLE_IN_ENTRY_CLOSURE (needs a product run budget; Human Decision)",
+          "status": "NOT_MEASURABLE_IN_ENTRY_CLOSURE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": null,
+          "unit": "seconds",
+          "rule": "[safeDefault, hardMaximum]",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept limit >= the slowest baseline duration (with any tracer) x headroomFactor whose forever run was classified TIMEOUT within enforcementToleranceMs",
+        "tradeOff": "a short limit cuts slow but correct trials; a long one delays failure detection",
+        "failureMode": "TIMEOUT -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "grace": {
+        "observedBehavior": {
+          "outcomes": [
+            {
+              "graceSeconds": 1,
+              "handlerDelayMs": 0,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 1,
+              "handlerDelayMs": 500,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 1,
+              "handlerDelayMs": 1500,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 1,
+              "handlerDelayMs": 4000,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 2,
+              "handlerDelayMs": 0,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 2,
+              "handlerDelayMs": 500,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 2,
+              "handlerDelayMs": 1500,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 2,
+              "handlerDelayMs": 4000,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 5,
+              "handlerDelayMs": 0,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 5,
+              "handlerDelayMs": 500,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 5,
+              "handlerDelayMs": 1500,
+              "outcome": "NOT_TIMED_OUT"
+            },
+            {
+              "graceSeconds": 5,
+              "handlerDelayMs": 4000,
+              "outcome": "NOT_TIMED_OUT"
+            }
+          ]
+        },
+        "candidateSafeDefault": {
+          "value": null,
+          "unit": "seconds",
+          "rule": "smallest swept grace period in which every handler delay <= typicalCleanupMs ended GRACEFUL",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 5,
+          "unit": "seconds",
+          "rule": "largest swept grace period whose KILLED runs were reaped within enforcementToleranceMs",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": null,
+          "unit": "seconds",
+          "rule": "[smallest swept grace with any GRACEFUL run, hardMaximum]",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept grace period in which every handler delay <= typicalCleanupMs ended GRACEFUL",
+        "tradeOff": "a longer grace lets targets flush; it also lengthens every TIMEOUT",
+        "failureMode": "TERM then cgroup kill after the grace period; TIMEOUT -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "runs": [
+      {
+        "resource": "baseline",
+        "case": "baseline_r1",
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20119552,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21339,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 769,
+            "total": 769,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "baseline",
+        "case": "baseline_r2",
+        "exitCode": 1,
+        "durationMs": 54,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21942272,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 20988,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 769,
+            "total": 769,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "baseline",
+        "case": "baseline_r3",
+        "exitCode": 1,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21700608,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22145,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 769,
+            "total": 769,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "baseline",
+        "case": "baseline_r4",
+        "exitCode": 1,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21434368,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21226,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 769,
+            "total": 769,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "baseline",
+        "case": "baseline_r5",
+        "exitCode": 1,
+        "durationMs": 59,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20131840,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 20526,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 769,
+            "total": 769,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l64_below",
+        "limit": 64,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21954560,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21838,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l64_above",
+        "limit": 64,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21958656,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22962,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l128_below",
+        "limit": 128,
+        "exitCode": 1,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20529152,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21249,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l128_above",
+        "limit": 128,
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21970944,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22443,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l256_below",
+        "limit": 256,
+        "exitCode": 1,
+        "durationMs": 58,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20623360,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21533,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l256_above",
+        "limit": 256,
+        "exitCode": 1,
+        "durationMs": 59,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 19746816,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22324,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l512_below",
+        "limit": 512,
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22482944,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22013,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l512_above",
+        "limit": 512,
+        "exitCode": 1,
+        "durationMs": 59,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21741568,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22965,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "pids",
+        "case": "pids_l16_above",
+        "limit": 16,
+        "exitCode": 1,
+        "durationMs": 60,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22921216,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 20074,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "pids",
+        "case": "pids_l32_above",
+        "limit": 32,
+        "exitCode": 1,
+        "durationMs": 54,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21323776,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21825,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "pids",
+        "case": "pids_l64_above",
+        "limit": 64,
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20602880,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21944,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "pids",
+        "case": "pids_l128_above",
+        "limit": 128,
+        "exitCode": 1,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 19771392,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21021,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q10_r1",
+        "limit": 10,
+        "exitCode": 1,
+        "durationMs": 192,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 19197952,
+        "pidsPeak": 10,
+        "throttled": 1,
+        "cpuUsageUs": 23096,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q10_r2",
+        "limit": 10,
+        "exitCode": 1,
+        "durationMs": 166,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22941696,
+        "pidsPeak": 10,
+        "throttled": 2,
+        "cpuUsageUs": 23751,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q25_r1",
+        "limit": 25,
+        "exitCode": 1,
+        "durationMs": 63,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21004288,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 19632,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q25_r2",
+        "limit": 25,
+        "exitCode": 1,
+        "durationMs": 61,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21934080,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21504,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q50_r1",
+        "limit": 50,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21954560,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22413,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q50_r2",
+        "limit": 50,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22220800,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23521,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q100_r1",
+        "limit": 100,
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21958656,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22484,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q100_r2",
+        "limit": 100,
+        "exitCode": 1,
+        "durationMs": 54,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 18030592,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23260,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "disk",
+        "case": "disk_s16_above",
+        "limit": 16,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 19673088,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21680,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "disk",
+        "case": "disk_s64_above",
+        "limit": 64,
+        "exitCode": 1,
+        "durationMs": 59,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 18939904,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21300,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "disk",
+        "case": "disk_s256_above",
+        "limit": 256,
+        "exitCode": 1,
+        "durationMs": 54,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 19632128,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23414,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "output",
+        "case": "output_c65536",
+        "limit": 65536,
+        "exitCode": 1,
+        "durationMs": 58,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 16060416,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22293,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "output",
+        "case": "output_c1048576",
+        "limit": 1048576,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20533248,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22723,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "output",
+        "case": "output_c8388608",
+        "limit": 8388608,
+        "exitCode": 1,
+        "durationMs": 59,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20111360,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23292,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "wall",
+        "case": "wall_w2",
+        "limit": 2,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22462464,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22322,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "wall",
+        "case": "wall_w5",
+        "limit": 5,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20631552,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22187,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g1_d0",
+        "limit": 1,
+        "handlerDelayMs": 0,
+        "exitCode": 1,
+        "durationMs": 60,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22474752,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 19992,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g1_d500",
+        "limit": 1,
+        "handlerDelayMs": 500,
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20996096,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23502,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g1_d1500",
+        "limit": 1,
+        "handlerDelayMs": 1500,
+        "exitCode": 1,
+        "durationMs": 60,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 21942272,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23171,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g1_d4000",
+        "limit": 1,
+        "handlerDelayMs": 4000,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22933504,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 24495,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g2_d0",
+        "limit": 2,
+        "handlerDelayMs": 0,
+        "exitCode": 1,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 17543168,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23689,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g2_d500",
+        "limit": 2,
+        "handlerDelayMs": 500,
+        "exitCode": 1,
+        "durationMs": 64,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22933504,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21460,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g2_d1500",
+        "limit": 2,
+        "handlerDelayMs": 1500,
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 23080960,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 24587,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g2_d4000",
+        "limit": 2,
+        "handlerDelayMs": 4000,
+        "exitCode": 1,
+        "durationMs": 59,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 19017728,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 21140,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g5_d0",
+        "limit": 5,
+        "handlerDelayMs": 0,
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20848640,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23791,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g5_d500",
+        "limit": 5,
+        "handlerDelayMs": 500,
+        "exitCode": 1,
+        "durationMs": 60,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 18780160,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23163,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g5_d1500",
+        "limit": 5,
+        "handlerDelayMs": 1500,
+        "exitCode": 1,
+        "durationMs": 63,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 22949888,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 22562,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g5_d4000",
+        "limit": 5,
+        "handlerDelayMs": 4000,
+        "exitCode": 1,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 19865600,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 24300,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "selfexit",
+        "case": "selfexit_c124",
+        "exitCode": 1,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20738048,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23788,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      },
+      {
+        "resource": "selfexit",
+        "case": "selfexit_c137",
+        "exitCode": 1,
+        "durationMs": 54,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "memoryPeakBytes": 20512768,
+        "pidsPeak": 10,
+        "throttled": 0,
+        "cpuUsageUs": 23590,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 768,
+            "total": 768,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        }
+      }
+    ],
+    "selfReportedLimitNotInferred": "YES",
+    "behavioralMismatchProduced": false,
+    "decision": "HUMAN_REVIEW_REQUIRED"
+  },
+  "limitations": [
+    "Comparison and measurement probe only: not the B2 engagement extractor, not the Runner Agent.",
+    "Every target is a synthetic fixture. No real project, credential or private source was used.",
+    "Candidate values and method candidacy are proposals for the Human Gate; nothing is adopted.",
+    "Probe layout: FRESH_VM_PER_TRIAL — one fresh disposable VM per empirical trial (each observer repetition, each fixture, each failure injection and each resource run), verified deleted before the run is a success.",
+    "fanotify is an authoritative candidate only with FAN_REPORT_PIDFD; a PID-only lineage is never authoritative. Where an unprivileged user namespace is unavailable, path-shadow resistance is NOT_MEASURED, not proven.",
+    "The Node.js pin SHA-256 is human-independently verified against nodejs.org; the SHASUMS256.txt PGP signature is NOT_PERFORMED (a product-time supply-chain hardening candidate)."
+  ]
+}

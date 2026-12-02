@@ -1,0 +1,160 @@
+{
+  "bugScenario": {
+    "expectedObservations": [
+      {
+        "dependencyVersion": "1.0.0",
+        "scenarioId": "scenario-wrapper-only-candy",
+        "values": {
+          "obs-count": 12,
+          "obs-status": "error",
+          "obs-threw": true
+        }
+      },
+      {
+        "dependencyVersion": "1.1.0",
+        "scenarioId": "scenario-wrapper-only-candy",
+        "values": {
+          "obs-count": 13,
+          "obs-status": "ok",
+          "obs-threw": false
+        }
+      },
+      {
+        "dependencyVersion": "1.0.0",
+        "scenarioId": "scenario-plain-bag",
+        "values": {
+          "obs-count": 7,
+          "obs-status": "ok",
+          "obs-threw": false
+        }
+      },
+      {
+        "dependencyVersion": "1.1.0",
+        "scenarioId": "scenario-plain-bag",
+        "values": {
+          "obs-count": 7,
+          "obs-status": "ok",
+          "obs-threw": false
+        }
+      }
+    ],
+    "expectedObservationsBasis": "Derived by reading the synthetic source by hand: 1.0.0 adds candies.length per item and throws a TypeError on an item without a candies list, keeping the count reached before it; 1.1.0 counts such an item as one candy. Never executed (reference_fixture_execution is denied). Not measured evidence.",
+    "fixedIn": "1.1.0",
+    "introducedIn": "1.0.0",
+    "scenarios": [
+      {
+        "description": "Two wrapped bags (5 and 7 candies), then one wrapper-only candy.",
+        "inputDigest": "sha256:c89d66602da4018a4671c406c1bf7dce93953923e1b426792524bd3e942517a8",
+        "itemCount": 3,
+        "scenarioId": "scenario-wrapper-only-candy"
+      },
+      {
+        "description": "Two wrapped bags (3 and 4 candies); no wrapper-only candy. Neutral control.",
+        "inputDigest": "sha256:98788efe815dcbfde00c0bc1ad240ccd3146afd81d7646c5e35d3c801a9fa68f",
+        "itemCount": 2,
+        "scenarioId": "scenario-plain-bag"
+      }
+    ],
+    "summary": [
+      "candy-counter 1.0.0: counter.add(item) throws a TypeError when the item is a wrapper-only candy (an item without a candies list).",
+      "candy-counter 1.1.0 fixes it: a wrapper-only candy counts as one candy.",
+      "The consumer tallyBag(bag) reports threw, count (total() after the loop stopped or finished) and status (ok / error)."
+    ],
+    "targetDependency": "candy-counter"
+  },
+  "consumer": {
+    "dependencies": [
+      {
+        "name": "candy-counter",
+        "version": "1.0.0"
+      }
+    ],
+    "directory": "consumer",
+    "entry": "trick-or-treat-tally.js",
+    "exports": [
+      "tallyBag"
+    ],
+    "files": [
+      {
+        "path": "package.json",
+        "sha256": "85b55c39dbd2fe7b5a126878334947f9f1be79bccb0ad54baddd045cbc38fa0f"
+      },
+      {
+        "path": "run-scenario.js",
+        "sha256": "ed544ab6c79bced7d13a8e5d87493ab4ad910bbcfe038966a99fe1f58fb28095"
+      },
+      {
+        "path": "trick-or-treat-tally.js",
+        "sha256": "a8c8ebe21660ad02dc3d4604c9bd5dc632d4d490ebf84c9b49ae0f6910f1f207"
+      }
+    ],
+    "name": "trick-or-treat-tally",
+    "runEntry": "run-scenario.js",
+    "version": "1.0.0"
+  },
+  "inputRef": "input-candy-counter-synthetic",
+  "notice": [
+    "SYNTHETIC REFERENCE FIXTURE. candy-counter and trick-or-treat-tally are invented for PHANTOM REPRO Stage 1. They are not real npm packages and the defect is not a reproduced production defect.",
+    "The reference is a static fixture: it is never executed, imported or evaluated, and it is never copied into a Candidate. Expected observations below are hand-derived, not measured.",
+    "Amended on 2026-11-09 under Human Decision H-12 (basis 80c6843): package.json files fixing \"type\": \"module\", the reference entry point consumer/run-scenario.js, and pins that use the TargetArtifactManifest digest. Still synthetic, still never executed here."
+  ],
+  "packages": [
+    {
+      "artifactDigest": "sha256:c1cc468eb8eb9155f9e8f34ba64eff3e1b027d22162d57c387fd584e2b504e08",
+      "directory": "lib/candy-counter-1.0.0",
+      "entry": "index.js",
+      "exports": [
+        "createCounter"
+      ],
+      "files": [
+        {
+          "path": "index.js",
+          "sha256": "f76e4da680ce3ae5f5164cb3c4506c377f28d1c907093d0e3e3978f0242a8aa1"
+        },
+        {
+          "path": "package.json",
+          "sha256": "3d1632d8c1a1e75eaed0422ff476bbc5db79b1c3f7cf975b7133ab501b7362c9"
+        }
+      ],
+      "fixturePackageDigest": "sha256:8407b140a331c0e4040f557d36384b802cf3d7a550b174b8bbd50df82d032379",
+      "name": "candy-counter",
+      "role": "target_before",
+      "version": "1.0.0"
+    },
+    {
+      "artifactDigest": "sha256:a0a52f9c57353859988124497518b57924cb59191b454494c1ec6b3de82bd746",
+      "directory": "lib/candy-counter-1.1.0",
+      "entry": "index.js",
+      "exports": [
+        "createCounter"
+      ],
+      "files": [
+        {
+          "path": "index.js",
+          "sha256": "e3f4ca3e99fb4da035ff8d859d300b39fc4869f2c14d275cf5de349d2a8aa141"
+        },
+        {
+          "path": "package.json",
+          "sha256": "b6d70748d877d08ca55daeb36ea3a8fa6658bf00ad69174c6a9c604645aee31c"
+        }
+      ],
+      "fixturePackageDigest": "sha256:92eca79eb025726af2b362a52b066d053b02f1a11188da61dc2e7318c9853b62",
+      "name": "candy-counter",
+      "role": "target_after",
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "authoredBy": "Kiro (AI agent) at the request of the human project owner",
+    "authorization": "Human Decision CORE_GENERATOR_CODE_ONLY_CONDITIONALLY_AUTHORIZED, D1: authoring an explicitly synthetic candy-counter reference",
+    "basisCommit": "9203039087e3af975669b3b23200adbd72d7feea",
+    "date": "2026-11-09",
+    "executed": false,
+    "isRealPackage": false,
+    "isReproducedProductionDefect": false,
+    "method": "hand-written synthetic fixture; digests computed with packages/candidate-generator/src (packageArtifactDigest, scenarioInputDigest)"
+  },
+  "referenceFormat": "phantom-repro/synthetic-reference/v1",
+  "referenceId": "candy-counter-synthetic",
+  "synthetic": true
+}

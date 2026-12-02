@@ -1,0 +1,86 @@
+{
+  "kind": "b2-entry-resource-plan",
+  "status": "PREP_PLAN_PENDING_HUMAN_REVIEW",
+  "note": "EC-03 measurement plan. The swept values are measurement points, not product defaults. B1 probe values are not reused as defaults. Candidate values are derived from measurements by the decision rules below and stay CANDIDATE / HUMAN_REVIEW_REQUIRED.",
+  "vm": {"cpus": 2, "memoryMiB": 2048, "source": "tools/b1/config/b1-isolation.yaml.tmpl (approved B1 backend, unchanged)"},
+  "workloadCaps": {
+    "memoryMiB": 1024,
+    "processes": 512,
+    "cpuWorkIterations": 2000000,
+    "diskMiB": 512,
+    "outputBytes": 67108864,
+    "sleepSeconds": 60,
+    "handlerDelayMs": 10000
+  },
+  "unitDefaults": {
+    "note": "generous measurement envelope for runs that do not sweep this resource; not a candidate",
+    "memoryMiB": 1024, "pids": 256, "cpuQuotaPercent": 100, "tmpfsMiB": 256, "captureBytes": 8388608, "wallSeconds": 30, "graceSeconds": 2
+  },
+  "baseline": {"repetitions": 5, "workload": "deterministic"},
+  "sweeps": {
+    "memory": {"limitsMiB": [64, 128, 256, 512], "workloads": ["below", "above"], "belowFactor": 0.25, "aboveFactor": 2.0},
+    "pids": {"limits": [16, 32, 64, 128], "workloads": ["above"], "aboveFactor": 2.0},
+    "cpu": {"quotaPercent": [10, 25, 50, 100], "workIterations": 300000, "repetitions": 2},
+    "disk": {"tmpfsMiB": [16, 64, 256], "workloads": ["above"], "aboveFactor": 2.0},
+    "output": {"captureBytes": [65536, 1048576, 8388608], "emitFactor": 2},
+    "wall": {"limitsSeconds": [2, 5]},
+    "grace": {"graceSeconds": [1, 2, 5], "handlerDelayMs": [0, 500, 1500, 4000], "wallSeconds": 1}
+  },
+  "decisionRules": {
+    "memory": {
+      "safeDefault": "smallest swept limit >= baseline memory peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(memory) and whose 'below' run completed",
+      "hardMaximum": "largest swept limit with the same clean classification and <= vm.memoryMiB x vmFraction",
+      "userRange": "[smallest swept limit >= baseline peak x minimumFactor with clean classification, hardMaximum]",
+      "headroomFactor": 4, "minimumFactor": 1.5, "vmFraction": 0.5
+    },
+    "pids": {
+      "safeDefault": "smallest swept limit >= baseline pids peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(pids)",
+      "hardMaximum": "largest swept limit with the same clean classification",
+      "userRange": "[smallest swept limit >= baseline pids peak x minimumFactor with clean classification, hardMaximum]",
+      "headroomFactor": 4, "minimumFactor": 1.5
+    },
+    "cpu": {
+      "safeDefault": "smallest swept quota whose median fixed-work duration <= slowdownFactor x the duration at 100 percent",
+      "hardMaximum": "largest swept quota <= (vm.cpus - reservedCpus) x 100 (the controller keeps reservedCpus)",
+      "userRange": "[smallest swept quota whose throttling was observed and whose duration <= maxSlowdownFactor x the 100 percent duration, hardMaximum]",
+      "slowdownFactor": 2, "maxSlowdownFactor": 8, "reservedCpus": 1
+    },
+    "disk": {
+      "safeDefault": "smallest swept tmpfs size >= minimumUsefulMiB whose 'above' run was classified RESOURCE_LIMIT(disk) (not memory)",
+      "hardMaximum": "largest swept tmpfs size with a clean RESOURCE_LIMIT(disk) classification (tmpfs pages are charged to the memory cgroup)",
+      "userRange": "[smallest swept size with clean classification, hardMaximum]",
+      "minimumUsefulMiB": 64
+    },
+    "output": {
+      "safeDefault": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+      "hardMaximum": "largest swept capture size with the same clean bounding",
+      "userRange": "[smallest swept size with clean bounding, hardMaximum]",
+      "minimumUsefulBytes": 1048576
+    },
+    "wall": {
+      "safeDefault": "smallest swept limit >= the slowest baseline duration (with any tracer) x headroomFactor whose forever run was classified TIMEOUT within enforcementToleranceMs",
+      "hardMaximum": "NOT_MEASURABLE_IN_ENTRY_CLOSURE (needs a product run budget; Human Decision)",
+      "userRange": "[safeDefault, hardMaximum]",
+      "headroomFactor": 10, "enforcementToleranceMs": 1500
+    },
+    "grace": {
+      "safeDefault": "smallest swept grace period in which every handler delay <= typicalCleanupMs ended GRACEFUL",
+      "hardMaximum": "largest swept grace period whose KILLED runs were reaped within enforcementToleranceMs",
+      "userRange": "[smallest swept grace with any GRACEFUL run, hardMaximum]",
+      "typicalCleanupMs": 500, "enforcementToleranceMs": 1500
+    }
+  },
+  "failureSemantics": {
+    "overLimit": "executionStatus=interrupted, terminationCause=RESOURCE_LIMIT (resourceKind) or TIMEOUT, Task A mapping run_interrupted; never behavioral_mismatch",
+    "selfReport": "a target exit code or text that only claims a limit or a timeout is not a cause (design.md §9.4: do not infer)"
+  },
+  "tradeOffs": {
+    "cpu": "a lower quota protects the host but slows the trial; slowness ends as TIMEOUT, not as a mismatch",
+    "memory": "a lower limit protects the VM but may OOM ordinary Node.js startups; tmpfs writes are charged to the same limit",
+    "pids": "pids.max counts threads; Node.js starts several threads before user code runs",
+    "disk": "tmpfs is memory-backed: a disk size near the memory limit turns ENOSPC into OOM",
+    "output": "a larger capture keeps more evidence but enlarges the private raw store; truncated streams make dependent extractors extractor_failed",
+    "wall": "a short limit cuts slow but correct trials; a long one delays failure detection",
+    "grace": "a longer grace lets targets flush; it also lengthens every TIMEOUT"
+  }
+}

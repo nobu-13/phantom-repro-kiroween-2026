@@ -1,0 +1,5 @@
+#!/bin/sh
+# Guest Runner Agent launcher (Stage 2A source only; never copied into a VM in this stage).
+# Fixed command: the pinned runtime runs the Agent. "$@" is the enumerated operation and the staged request path, both
+# validated again by main.ts.
+exec /opt/phantom/node/bin/node /opt/phantom/agent/main.ts "$@"

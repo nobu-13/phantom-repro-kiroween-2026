@@ -1,0 +1,80 @@
+/* Phantom Studio design tokens (baseline v1.0 §10.2). Text and code always sit on opaque surfaces. */
+:root {
+  --color-background: #160b26;
+  --color-panel: #2b1744;
+  --color-primary: #ff8a3d;
+  --color-accent: #b58cff;
+  --color-text: #fff4df;
+  --color-positive: #8ce0b4;
+  --color-negative: #ff708a;
+
+  /* Derived, all checked for contrast in test/shared/contrast.test.ts. */
+  --color-panel-raised: #351d53;
+  --color-panel-sunken: #1f1033;
+  --color-surface-code: #140a22;
+  --color-text-muted: #d8c8ea;
+  --color-text-on-primary: #160b26;
+  --color-caution: #ffd27a;
+  --color-border: #5b3a85;
+  --color-border-strong: #8a62c4;
+  --color-gold: #e9b25a;
+  --color-gold-soft: rgba(233, 178, 90, 0.55);
+  --color-focus: #ffd27a;
+  --color-disabled-text: #b9a8cc;
+  --color-disabled-surface: #2a1d3b;
+
+  --glow-accent: 0 0 24px rgba(181, 140, 255, 0.45);
+  --glow-primary: 0 0 22px rgba(255, 138, 61, 0.45);
+  --shadow-panel: 0 18px 40px rgba(6, 2, 14, 0.55);
+
+  --font-display: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --text-scale: 1;
+  --fs-xs: calc(0.78rem * var(--text-scale));
+  --fs-sm: calc(0.875rem * var(--text-scale));
+  --fs-md: calc(1rem * var(--text-scale));
+  --fs-lg: calc(1.2rem * var(--text-scale));
+  --fs-xl: calc(1.55rem * var(--text-scale));
+  --fs-display: calc(2.6rem * var(--text-scale));
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --sidebar-width: 248px;
+  --duration-fast: 140ms;
+  --duration-medium: 280ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-density='compact'] {
+  --space-3: 9px;
+  --space-4: 12px;
+  --space-5: 18px;
+  --space-6: 24px;
+}
+
+:root[data-contrast='high'] {
+  --color-text-muted: #fff4df;
+  --color-border: #b58cff;
+  --color-border-strong: #fff4df;
+  --color-panel: #1d0f30;
+  --color-panel-raised: #241339;
+}
+
+:root[data-motion='reduce'] {
+  --duration-fast: 0ms;
+  --duration-medium: 0ms;
+}

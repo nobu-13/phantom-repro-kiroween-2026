@@ -1,0 +1,31 @@
+# B2 limited OS process lifecycle harness: HS-01 real-OS job. INERT.
+# Authorization TASK_B_B2_LIMITED_OS_EXECUTION_PREPARATION_CODE_ONLY: prepared for the next Human Gate only.
+# - Manual dispatch only (no push / pull_request / schedule trigger), no inputs.
+# - The job is statically disabled (if: false). Even if it ran, its only step prints a refusal and fails:
+#   it checks out nothing, installs nothing and runs no harness entry.
+# - No permissions, no secrets, no cache, no checkout credentials.
+# Enabling it needs a Human Decision (B2_HS01_REAL_OS_EXECUTION_AUTHORIZED) and an independently audited commit.
+# The GitHub Environment protection (required reviewer) is a repository setting: NOT_PROVEN from code.
+name: os-lifecycle-harness
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: os-lifecycle-harness
+  cancel-in-progress: false
+
+jobs:
+  hs01-real-os:
+    if: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: phantom-os-lifecycle-hs01
+    permissions: {}
+    steps:
+      - name: Refuse (not authorized in this scope)
+        run: |
+          echo "B2 limited OS execution is not authorized (TASK_B_B2_LIMITED_OS_EXECUTION_PREPARATION_CODE_ONLY)."
+          exit 1

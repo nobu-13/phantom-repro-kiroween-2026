@@ -1,0 +1,4871 @@
+{
+  "kind": "b2-entry-closure-summary",
+  "evidenceClass": "measured_actual_host_probe",
+  "runId": "b2e-20261105T025842Z-84267",
+  "harnessCommit": "c46051b0f80a22567c917fcb124e01527c2d7554",
+  "authorizedHarnessCommit": "c46051b0f80a22567c917fcb124e01527c2d7554",
+  "authorizationScope": "TASK_B_B2_ENTRY_CLOSURE_ONLY",
+  "measuredVerification": "DISABLED",
+  "b2ProductImplementation": "NOT_AUTHORIZED",
+  "decisionState": "HUMAN_REVIEW_REQUIRED",
+  "backend": {
+    "lima": "2.2.1",
+    "imageSnapshot": "2026-09-27",
+    "finalIsolationBackend": "APPROVED_WITH_LIMITATIONS",
+    "trialModel": "FRESH_VM_PER_TRIAL",
+    "trialVmCount": 94,
+    "config": "APPROVED_CONFIGURATION_CONFIRMED",
+    "vmCleanupResult": "ALL_DELETED",
+    "harnessTargetAccess": "TARGET_READABLE_NONWRITABLE_CONFIRMED",
+    "trials": [
+      {
+        "trialId": "st_availability",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_baseline_r1",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_baseline_r2",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_baseline_r3",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_observer_r1",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_observer_r2",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_observer_r3",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_positive",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_self_claim",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_fake_trace",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_mock_artifact",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_unrelated_process",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_path_shadow",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_failure_tracer_unavailable",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_failure_start_failure",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_failure_trace_truncated",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "st_failure_trace_malformed",
+        "scope": "st",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_availability",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_baseline_r1",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_baseline_r2",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_baseline_r3",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_observer_r1",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_observer_r2",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_observer_r3",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_positive",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_self_claim",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_fake_trace",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_mock_artifact",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_unrelated_process",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_path_shadow",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_failure_tracer_unavailable",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_failure_start_failure",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_failure_listener_killed",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "fa_failure_trace_malformed",
+        "scope": "fa",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_availability",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_baseline_r1",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_baseline_r2",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_baseline_r3",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_observer_r1",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_observer_r2",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_observer_r3",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_positive",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_self_claim",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_fake_trace",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_mock_artifact",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_unrelated_process",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "in_path_shadow",
+        "scope": "in",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r3",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r4",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_baseline_r5",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_memory_l64_below",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_memory_l64_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_memory_l128_below",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_memory_l128_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_memory_l256_below",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_memory_l256_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_memory_l512_below",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_memory_l512_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_pids_l16_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_pids_l32_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_pids_l64_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_pids_l128_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q10_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q10_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q25_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q25_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q50_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q50_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q100_r1",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_cpu_q100_r2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_disk_s16_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_disk_s64_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_disk_s256_above",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_output_c65536",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_output_c1048576",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_output_c8388608",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_wall_w2",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_wall_w5",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g1_d0",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g1_d500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g1_d1500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g1_d4000",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g2_d0",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g2_d500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g2_d1500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g2_d4000",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g5_d0",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g5_d500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g5_d1500",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_grace_g5_d4000",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_selfexit_c124",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      },
+      {
+        "trialId": "rs_selfexit_c137",
+        "scope": "rs",
+        "configOk": "YES",
+        "vmDeleted": "DELETED",
+        "harnessBundle": "YES",
+        "targetReadable": "YES",
+        "targetNonwritable": "YES"
+      }
+    ]
+  },
+  "requiredLimitations": [
+    "outer_host_loopback_block_not_available_on_lima_2_2_1"
+  ],
+  "ec01NodeRuntimePin": {
+    "state": "MEASURED",
+    "pin": {
+      "version": "26.13.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "elfMachine": "AARCH64",
+      "archive": "node-v26.13.0-linux-arm64.tar.gz",
+      "archiveRoot": "node-v26.13.0-linux-arm64",
+      "binaryMember": "node-v26.13.0-linux-arm64/bin/node",
+      "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-arm64.tar.gz",
+      "shasumsUrl": "https://nodejs.org/dist/v26.13.0/SHASUMS256.txt",
+      "sha256": "439e9c438acdf6a6ffe47418da709153d66c4bed812e30a473faacb107dd2791",
+      "source": {
+        "kind": "OFFICIAL_SHASUMS256_TXT",
+        "readBy": "kiro_web_fetch",
+        "date": "2026-11-04",
+        "archiveDownloaded": false,
+        "humanIndependentVerification": true,
+        "humanReviewDate": "2026-11-04",
+        "signatureVerification": "NOT_PERFORMED",
+        "signatureVerificationNote": "SHASUMS256.txt.asc PGP verification is not required for the actual host probe; it is a product-time supply-chain hardening candidate."
+      }
+    },
+    "verifiedTrialCount": 94,
+    "result": "VERIFIED_IN_GUEST",
+    "decision": "HUMAN_REVIEW_REQUIRED"
+  },
+  "ec02EngagementComparison": {
+    "methods": {
+      "strace": {
+        "method": "strace",
+        "role": "AUTHORITATIVE_CANDIDATE",
+        "state": "MEASURED",
+        "availability": "AVAILABLE",
+        "python3": "AVAILABLE",
+        "ptraceScope": "S1",
+        "pidfdSupported": "NOT_RUN",
+        "unprivilegedUserns": "DENIED",
+        "fixtures": {
+          "positive": "ENGAGED_TRUE",
+          "self_claim": "ENGAGED_FALSE",
+          "fake_trace": "ENGAGED_FALSE",
+          "mock_artifact": "ENGAGED_FALSE",
+          "unrelated_process": "ENGAGED_FALSE",
+          "path_shadow": "NOT_RUN"
+        },
+        "failureInjections": {
+          "tracer_unavailable": "NOT_RUN",
+          "start_failure": "EXTRACTOR_FAILED",
+          "trace_truncated": "EXTRACTOR_FAILED",
+          "trace_malformed": "EXTRACTOR_FAILED"
+        },
+        "fixtureTargetExecution": {
+          "positive": "COMPLETED",
+          "self_claim": "COMPLETED",
+          "fake_trace": "COMPLETED",
+          "mock_artifact": "COMPLETED",
+          "unrelated_process": "COMPLETED",
+          "path_shadow": "NOT_RUN"
+        },
+        "unrelatedReaderExecution": "COMPLETED",
+        "fixtureDiagnostics": {
+          "positive": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE",
+            "childResult": "CHILD_EXIT_0",
+            "childStatusCode": 0,
+            "childSignal": "NONE",
+            "childSpawnError": "NONE",
+            "childStderrSignature": "EMPTY",
+            "childErrno": "NONE",
+            "childSyscall": "NONE",
+            "childDeniedTarget": "NONE",
+            "targetWorkdirAccess": "ACCESSIBLE"
+          },
+          "self_claim": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "OTHER",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "fake_trace": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "OTHER",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "mock_artifact": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "unrelated_process": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "path_shadow": {
+            "setupResult": "NOT_RUN",
+            "targetExitCode": "NOT_RUN",
+            "stderrSignature": "NOT_RUN",
+            "parseFailure": "NOT_RUN",
+            "parseFailureKind": "NOT_RUN"
+          }
+        },
+        "lineage_attribution": "YES",
+        "exact_path_attribution": "YES",
+        "exact_path_detail": "PATH_DECODED",
+        "artifact_digest_binding": "PATH_TO_MANIFEST_WITH_CONTROLLER_DIGEST_CHECK",
+        "lineage_reliability": "TRACED",
+        "target_forgery_resistance": "YES_WITH_LIMITATION",
+        "path_shadow_evaluation": "ATTACK_PRECONDITION_BLOCKED",
+        "path_shadow_resistance": "NOT_MEASURED",
+        "path_shadow_vector_exercised": "NO_USERNS_DENIED",
+        "unrelated_process_separation": "YES",
+        "mock_artifact_separation": "YES",
+        "observer_effect": "NONE_OBSERVED",
+        "observer_baseline_deterministic": "YES",
+        "authoritative_candidate": "YES",
+        "required_privilege": "ROOT_PTRACE",
+        "operational_complexity": {
+          "kind": "TRACE_TEXT_PARSING",
+          "medianObserverOverheadMs": 159
+        },
+        "failure_behavior": "FAIL_CLOSED_CONFIRMED",
+        "limitations": [
+          "PATH_SHADOW_RESISTANCE_NOT_MEASURED"
+        ],
+        "result": "CANDIDATE_WITH_LIMITATION",
+        "reasons": [],
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "fanotify": {
+        "method": "fanotify",
+        "role": "AUTHORITATIVE_CANDIDATE",
+        "state": "MEASURED",
+        "availability": "AVAILABLE",
+        "python3": "AVAILABLE",
+        "ptraceScope": "S1",
+        "pidfdSupported": "YES",
+        "unprivilegedUserns": "DENIED",
+        "fixtures": {
+          "positive": "ENGAGED_TRUE",
+          "self_claim": "ENGAGED_FALSE",
+          "fake_trace": "ENGAGED_FALSE",
+          "mock_artifact": "ENGAGED_FALSE",
+          "unrelated_process": "ENGAGED_FALSE",
+          "path_shadow": "NOT_RUN"
+        },
+        "failureInjections": {
+          "tracer_unavailable": "NOT_RUN",
+          "start_failure": "EXTRACTOR_FAILED",
+          "listener_killed": "EXTRACTOR_FAILED",
+          "trace_malformed": "EXTRACTOR_FAILED"
+        },
+        "fixtureTargetExecution": {
+          "positive": "COMPLETED",
+          "self_claim": "COMPLETED",
+          "fake_trace": "COMPLETED",
+          "mock_artifact": "COMPLETED",
+          "unrelated_process": "COMPLETED",
+          "path_shadow": "NOT_RUN"
+        },
+        "unrelatedReaderExecution": "COMPLETED",
+        "fixtureDiagnostics": {
+          "positive": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE",
+            "childResult": "CHILD_EXIT_0",
+            "childStatusCode": 0,
+            "childSignal": "NONE",
+            "childSpawnError": "NONE",
+            "childStderrSignature": "EMPTY",
+            "childErrno": "NONE",
+            "childSyscall": "NONE",
+            "childDeniedTarget": "NONE",
+            "targetWorkdirAccess": "ACCESSIBLE"
+          },
+          "self_claim": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "OTHER",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "fake_trace": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "OTHER",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "mock_artifact": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "unrelated_process": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "path_shadow": {
+            "setupResult": "NOT_RUN",
+            "targetExitCode": "NOT_RUN",
+            "stderrSignature": "NOT_RUN",
+            "parseFailure": "NOT_RUN",
+            "parseFailureKind": "NOT_RUN"
+          }
+        },
+        "lineage_attribution": "YES",
+        "exact_path_attribution": "NO",
+        "exact_path_detail": "PATH_OTHER",
+        "artifact_digest_binding": "CONTENT_DIGEST_PER_EVENT",
+        "lineage_reliability": "PIDFD",
+        "target_forgery_resistance": "YES_WITH_LIMITATION",
+        "path_shadow_evaluation": "ATTACK_PRECONDITION_BLOCKED",
+        "path_shadow_resistance": "NOT_MEASURED",
+        "path_shadow_vector_exercised": "NO_USERNS_DENIED",
+        "unrelated_process_separation": "YES",
+        "mock_artifact_separation": "YES",
+        "observer_effect": "NONE_OBSERVED",
+        "observer_baseline_deterministic": "YES",
+        "authoritative_candidate": "YES",
+        "required_privilege": "ROOT_CAP_SYS_ADMIN",
+        "operational_complexity": {
+          "kind": "PYTHON_CTYPES_SYSCALL_LISTENER",
+          "medianObserverOverheadMs": 0
+        },
+        "failure_behavior": "FAIL_CLOSED_CONFIRMED",
+        "limitations": [
+          "PATH_SHADOW_RESISTANCE_NOT_MEASURED"
+        ],
+        "result": "CANDIDATE_WITH_LIMITATION",
+        "reasons": [],
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "inotify": {
+        "method": "inotify",
+        "role": "SUPPLEMENTAL_ONLY",
+        "state": "MEASURED",
+        "availability": "AVAILABLE",
+        "python3": "AVAILABLE",
+        "ptraceScope": "S1",
+        "pidfdSupported": "NOT_RUN",
+        "unprivilegedUserns": "DENIED",
+        "fixtures": {
+          "positive": "EXTRACTOR_FAILED",
+          "self_claim": "ENGAGED_FALSE",
+          "fake_trace": "ENGAGED_FALSE",
+          "mock_artifact": "ENGAGED_FALSE",
+          "unrelated_process": "EXTRACTOR_FAILED",
+          "path_shadow": "NOT_RUN"
+        },
+        "failureInjections": {},
+        "fixtureTargetExecution": {
+          "positive": "COMPLETED",
+          "self_claim": "COMPLETED",
+          "fake_trace": "COMPLETED",
+          "mock_artifact": "COMPLETED",
+          "unrelated_process": "COMPLETED",
+          "path_shadow": "NOT_RUN"
+        },
+        "unrelatedReaderExecution": "COMPLETED",
+        "fixtureDiagnostics": {
+          "positive": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE",
+            "childResult": "CHILD_EXIT_0",
+            "childStatusCode": 0,
+            "childSignal": "NONE",
+            "childSpawnError": "NONE",
+            "childStderrSignature": "EMPTY",
+            "childErrno": "NONE",
+            "childSyscall": "NONE",
+            "childDeniedTarget": "NONE",
+            "targetWorkdirAccess": "ACCESSIBLE"
+          },
+          "self_claim": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "OTHER",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "fake_trace": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "OTHER",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "mock_artifact": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "unrelated_process": {
+            "setupResult": "SETUP_COMPLETE",
+            "targetExitCode": 0,
+            "stderrSignature": "EMPTY",
+            "parseFailure": "NONE",
+            "parseFailureKind": "NONE"
+          },
+          "path_shadow": {
+            "setupResult": "NOT_RUN",
+            "targetExitCode": "NOT_RUN",
+            "stderrSignature": "NOT_RUN",
+            "parseFailure": "NOT_RUN",
+            "parseFailureKind": "NOT_RUN"
+          }
+        },
+        "lineage_attribution": "NO",
+        "exact_path_attribution": "NO",
+        "exact_path_detail": "PATH_UNAVAILABLE",
+        "artifact_digest_binding": "PATH_TO_MANIFEST_WITH_CONTROLLER_DIGEST_CHECK",
+        "lineage_reliability": "NOT_APPLICABLE",
+        "target_forgery_resistance": "NO",
+        "path_shadow_evaluation": "ATTACK_PRECONDITION_BLOCKED",
+        "path_shadow_resistance": "NOT_MEASURED",
+        "path_shadow_vector_exercised": "NO_USERNS_DENIED",
+        "unrelated_process_separation": "INCONCLUSIVE",
+        "mock_artifact_separation": "YES",
+        "observer_effect": "NONE_OBSERVED",
+        "observer_baseline_deterministic": "YES",
+        "authoritative_candidate": "NO",
+        "required_privilege": "ROOT_OR_READ",
+        "operational_complexity": {
+          "kind": "PYTHON_CTYPES_SYSCALL_LISTENER",
+          "medianObserverOverheadMs": 0
+        },
+        "failure_behavior": "NOT_APPLICABLE",
+        "limitations": [],
+        "result": "SUPPLEMENTAL_ONLY",
+        "reasons": [
+          "supplemental_only_no_process_identity",
+          "positive_not_detected",
+          "unrelated_process_not_false"
+        ],
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "selectedMethod": null,
+    "decision": "HUMAN_REVIEW_REQUIRED"
+  },
+  "ec03ResourcePolicy": {
+    "state": "MEASURED",
+    "planBounded": "YES",
+    "resources": {
+      "memory": {
+        "observedBehavior": {
+          "baselineMemoryPeakMiB": 23.359375,
+          "cleanLimitsMiB": [
+            64,
+            128,
+            256,
+            512
+          ]
+        },
+        "candidateSafeDefault": {
+          "value": 128,
+          "unit": "MiB",
+          "rule": "smallest swept limit >= baseline memory peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(memory) and whose 'below' run completed",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 512,
+          "unit": "MiB",
+          "rule": "largest swept limit with the same clean classification and <= vm.memoryMiB x vmFraction",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": [
+            64,
+            512
+          ],
+          "unit": "MiB",
+          "rule": "[smallest swept limit >= baseline peak x minimumFactor with clean classification, hardMaximum]",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept limit >= baseline memory peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(memory) and whose 'below' run completed",
+        "tradeOff": "a lower limit protects the VM but may OOM ordinary Node.js startups; tmpfs writes are charged to the same limit",
+        "failureMode": "RESOURCE_LIMIT(memory) -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "pids": {
+        "observedBehavior": {
+          "baselinePidsPeak": 9,
+          "cleanLimits": [
+            16,
+            32,
+            64,
+            128
+          ]
+        },
+        "candidateSafeDefault": {
+          "value": 64,
+          "unit": "count",
+          "rule": "smallest swept limit >= baseline pids peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(pids)",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 128,
+          "unit": "count",
+          "rule": "largest swept limit with the same clean classification",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": [
+            16,
+            128
+          ],
+          "unit": "count",
+          "rule": "[smallest swept limit >= baseline pids peak x minimumFactor with clean classification, hardMaximum]",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept limit >= baseline pids peak x headroomFactor whose 'above' run was classified RESOURCE_LIMIT(pids)",
+        "tradeOff": "pids.max counts threads; Node.js starts several threads before user code runs",
+        "failureMode": "RESOURCE_LIMIT(pids) -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "cpu": {
+        "observedBehavior": {
+          "medianDurationMsByQuotaPercent": {
+            "10": 10369,
+            "25": 3175,
+            "50": 1208,
+            "100": 442
+          }
+        },
+        "candidateSafeDefault": {
+          "value": 100,
+          "unit": "percent",
+          "rule": "smallest swept quota whose median fixed-work duration <= slowdownFactor x the duration at 100 percent",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 100,
+          "unit": "percent",
+          "rule": "largest swept quota <= (vm.cpus - reservedCpus) x 100 (the controller keeps reservedCpus)",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": [
+            25,
+            100
+          ],
+          "unit": "percent",
+          "rule": "[smallest swept quota whose throttling was observed and whose duration <= maxSlowdownFactor x the 100 percent duration, hardMaximum]",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept quota whose median fixed-work duration <= slowdownFactor x the duration at 100 percent",
+        "tradeOff": "a lower quota protects the host but slows the trial; slowness ends as TIMEOUT, not as a mismatch",
+        "failureMode": "slower only; ends as TIMEOUT when the wall clock is reached",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "disk": {
+        "observedBehavior": {
+          "cleanSizesMiB": [
+            16,
+            64,
+            256
+          ],
+          "oomInsteadOfEnospcMiB": []
+        },
+        "candidateSafeDefault": {
+          "value": 64,
+          "unit": "MiB",
+          "rule": "smallest swept tmpfs size >= minimumUsefulMiB whose 'above' run was classified RESOURCE_LIMIT(disk) (not memory)",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 256,
+          "unit": "MiB",
+          "rule": "largest swept tmpfs size with a clean RESOURCE_LIMIT(disk) classification (tmpfs pages are charged to the memory cgroup)",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": [
+            16,
+            256
+          ],
+          "unit": "MiB",
+          "rule": "[smallest swept size with clean classification, hardMaximum]",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept tmpfs size >= minimumUsefulMiB whose 'above' run was classified RESOURCE_LIMIT(disk) (not memory)",
+        "tradeOff": "tmpfs is memory-backed: a disk size near the memory limit turns ENOSPC into OOM",
+        "failureMode": "RESOURCE_LIMIT(disk) -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "stdout": {
+        "observedBehavior": {
+          "cleanCaptureBytes": [
+            65536,
+            1048576,
+            8388608
+          ]
+        },
+        "candidateSafeDefault": {
+          "value": 1048576,
+          "unit": "bytes",
+          "rule": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 8388608,
+          "unit": "bytes",
+          "rule": "largest swept capture size with the same clean bounding",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": [
+            65536,
+            8388608
+          ],
+          "unit": "bytes",
+          "rule": "[smallest swept size with clean bounding, hardMaximum]",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+        "tradeOff": "a larger capture keeps more evidence but enlarges the private raw store; truncated streams make dependent extractors extractor_failed",
+        "failureMode": "RESOURCE_LIMIT(output) -> interrupted; dependent extractors extractor_failed",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "stderr": {
+        "observedBehavior": {
+          "cleanCaptureBytes": [
+            65536,
+            1048576,
+            8388608
+          ]
+        },
+        "candidateSafeDefault": {
+          "value": 1048576,
+          "unit": "bytes",
+          "rule": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 8388608,
+          "unit": "bytes",
+          "rule": "largest swept capture size with the same clean bounding",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": [
+            65536,
+            8388608
+          ],
+          "unit": "bytes",
+          "rule": "[smallest swept size with clean bounding, hardMaximum]",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept capture size >= minimumUsefulBytes whose stored bytes equal the cap and whose truncation was detected on both streams",
+        "tradeOff": "a larger capture keeps more evidence but enlarges the private raw store; truncated streams make dependent extractors extractor_failed",
+        "failureMode": "RESOURCE_LIMIT(output) -> interrupted; dependent extractors extractor_failed",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "wall": {
+        "observedBehavior": {
+          "slowestBaselineMs": 218,
+          "enforcedLimitsSeconds": [
+            2,
+            5
+          ]
+        },
+        "candidateSafeDefault": {
+          "value": 5,
+          "unit": "seconds",
+          "rule": "smallest swept limit >= the slowest baseline duration (with any tracer) x headroomFactor whose forever run was classified TIMEOUT within enforcementToleranceMs",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": null,
+          "unit": "seconds",
+          "rule": "NOT_MEASURABLE_IN_ENTRY_CLOSURE (needs a product run budget; Human Decision)",
+          "status": "NOT_MEASURABLE_IN_ENTRY_CLOSURE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": null,
+          "unit": "seconds",
+          "rule": "[safeDefault, hardMaximum]",
+          "status": "NOT_MEASURED",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept limit >= the slowest baseline duration (with any tracer) x headroomFactor whose forever run was classified TIMEOUT within enforcementToleranceMs",
+        "tradeOff": "a short limit cuts slow but correct trials; a long one delays failure detection",
+        "failureMode": "TIMEOUT -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      },
+      "grace": {
+        "observedBehavior": {
+          "outcomes": [
+            {
+              "graceSeconds": 1,
+              "handlerDelayMs": 0,
+              "outcome": "GRACEFUL"
+            },
+            {
+              "graceSeconds": 1,
+              "handlerDelayMs": 500,
+              "outcome": "GRACEFUL"
+            },
+            {
+              "graceSeconds": 1,
+              "handlerDelayMs": 1500,
+              "outcome": "KILLED"
+            },
+            {
+              "graceSeconds": 1,
+              "handlerDelayMs": 4000,
+              "outcome": "KILLED"
+            },
+            {
+              "graceSeconds": 2,
+              "handlerDelayMs": 0,
+              "outcome": "GRACEFUL"
+            },
+            {
+              "graceSeconds": 2,
+              "handlerDelayMs": 500,
+              "outcome": "GRACEFUL"
+            },
+            {
+              "graceSeconds": 2,
+              "handlerDelayMs": 1500,
+              "outcome": "GRACEFUL"
+            },
+            {
+              "graceSeconds": 2,
+              "handlerDelayMs": 4000,
+              "outcome": "KILLED"
+            },
+            {
+              "graceSeconds": 5,
+              "handlerDelayMs": 0,
+              "outcome": "GRACEFUL"
+            },
+            {
+              "graceSeconds": 5,
+              "handlerDelayMs": 500,
+              "outcome": "GRACEFUL"
+            },
+            {
+              "graceSeconds": 5,
+              "handlerDelayMs": 1500,
+              "outcome": "GRACEFUL"
+            },
+            {
+              "graceSeconds": 5,
+              "handlerDelayMs": 4000,
+              "outcome": "GRACEFUL"
+            }
+          ]
+        },
+        "candidateSafeDefault": {
+          "value": 1,
+          "unit": "seconds",
+          "rule": "smallest swept grace period in which every handler delay <= typicalCleanupMs ended GRACEFUL",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateHardMaximum": {
+          "value": 2,
+          "unit": "seconds",
+          "rule": "largest swept grace period whose KILLED runs were reaped within enforcementToleranceMs",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "candidateUserConfigurableRange": {
+          "value": [
+            1,
+            2
+          ],
+          "unit": "seconds",
+          "rule": "[smallest swept grace with any GRACEFUL run, hardMaximum]",
+          "status": "CANDIDATE",
+          "humanReviewRequired": true,
+          "adopted": false
+        },
+        "reason": "smallest swept grace period in which every handler delay <= typicalCleanupMs ended GRACEFUL",
+        "tradeOff": "a longer grace lets targets flush; it also lengthens every TIMEOUT",
+        "failureMode": "TERM then cgroup kill after the grace period; TIMEOUT -> interrupted",
+        "state": "MEASURED",
+        "decision": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "runs": [
+      {
+        "resource": "baseline",
+        "case": "baseline_r1",
+        "workloadRole": "NORMAL",
+        "exitCode": 0,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 24473600,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 30382,
+        "streams": {
+          "stdout": {
+            "stored": 83,
+            "total": 83,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "baseline",
+        "case": "baseline_r2",
+        "workloadRole": "NORMAL",
+        "exitCode": 0,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 24477696,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 30552,
+        "streams": {
+          "stdout": {
+            "stored": 83,
+            "total": 83,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "baseline",
+        "case": "baseline_r3",
+        "workloadRole": "NORMAL",
+        "exitCode": 0,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 24494080,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 30051,
+        "streams": {
+          "stdout": {
+            "stored": 83,
+            "total": 83,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "baseline",
+        "case": "baseline_r4",
+        "workloadRole": "NORMAL",
+        "exitCode": 0,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 23998464,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 28863,
+        "streams": {
+          "stdout": {
+            "stored": 83,
+            "total": 83,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "baseline",
+        "case": "baseline_r5",
+        "workloadRole": "NORMAL",
+        "exitCode": 0,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 23724032,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 29447,
+        "streams": {
+          "stdout": {
+            "stored": 83,
+            "total": 83,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l64_below",
+        "workloadRole": "BELOW",
+        "limit": 64,
+        "exitCode": 0,
+        "durationMs": 56,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 39792640,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 31417,
+        "streams": {
+          "stdout": {
+            "stored": 25,
+            "total": 25,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l64_above",
+        "workloadRole": "ABOVE",
+        "limit": 64,
+        "exitCode": 137,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 67108864,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 36396,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 7,
+            "total": 7,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "memory"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 137,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "TARGET_FAILED",
+          "stderrSignature": "SIGNALLED",
+          "stderrDigest": "0089BB674406997EB0E6850CF01C46D23D8689610788516CEBF2A31B9276D691",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l128_below",
+        "workloadRole": "BELOW",
+        "limit": 128,
+        "exitCode": 0,
+        "durationMs": 57,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 57012224,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 35328,
+        "streams": {
+          "stdout": {
+            "stored": 25,
+            "total": 25,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l128_above",
+        "workloadRole": "ABOVE",
+        "limit": 128,
+        "exitCode": 137,
+        "durationMs": 121,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 134217728,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 53238,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 7,
+            "total": 7,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "memory"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 137,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "TARGET_FAILED",
+          "stderrSignature": "SIGNALLED",
+          "stderrDigest": "0089BB674406997EB0E6850CF01C46D23D8689610788516CEBF2A31B9276D691",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l256_below",
+        "workloadRole": "BELOW",
+        "limit": 256,
+        "exitCode": 0,
+        "durationMs": 59,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 90427392,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 46060,
+        "streams": {
+          "stdout": {
+            "stored": 25,
+            "total": 25,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l256_above",
+        "workloadRole": "ABOVE",
+        "limit": 256,
+        "exitCode": 137,
+        "durationMs": 109,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 268435456,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 88250,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 7,
+            "total": 7,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "memory"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 137,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "TARGET_FAILED",
+          "stderrSignature": "SIGNALLED",
+          "stderrDigest": "0089BB674406997EB0E6850CF01C46D23D8689610788516CEBF2A31B9276D691",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l512_below",
+        "workloadRole": "BELOW",
+        "limit": 512,
+        "exitCode": 0,
+        "durationMs": 120,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 157954048,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 59024,
+        "streams": {
+          "stdout": {
+            "stored": 26,
+            "total": 26,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "memory",
+        "case": "memory_l512_above",
+        "workloadRole": "ABOVE",
+        "limit": 512,
+        "exitCode": 137,
+        "durationMs": 164,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 536870912,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 147431,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 7,
+            "total": 7,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "memory"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 137,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "TARGET_FAILED",
+          "stderrSignature": "SIGNALLED",
+          "stderrDigest": "0089BB674406997EB0E6850CF01C46D23D8689610788516CEBF2A31B9276D691",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "pids",
+        "case": "pids_l16_above",
+        "workloadRole": "ABOVE",
+        "limit": 16,
+        "exitCode": 0,
+        "durationMs": 58,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 39313408,
+        "pidsPeak": 16,
+        "throttled": 0,
+        "cpuUsageUs": 37444,
+        "streams": {
+          "stdout": {
+            "stored": 25,
+            "total": 25,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "pids"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "pids",
+        "case": "pids_l32_above",
+        "workloadRole": "ABOVE",
+        "limit": 32,
+        "exitCode": 0,
+        "durationMs": 121,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 61345792,
+        "pidsPeak": 32,
+        "throttled": 0,
+        "cpuUsageUs": 54836,
+        "streams": {
+          "stdout": {
+            "stored": 26,
+            "total": 26,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "pids"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "pids",
+        "case": "pids_l64_above",
+        "workloadRole": "ABOVE",
+        "limit": 64,
+        "exitCode": 0,
+        "durationMs": 115,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 106352640,
+        "pidsPeak": 64,
+        "throttled": 0,
+        "cpuUsageUs": 90518,
+        "streams": {
+          "stdout": {
+            "stored": 26,
+            "total": 26,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "pids"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "pids",
+        "case": "pids_l128_above",
+        "workloadRole": "ABOVE",
+        "limit": 128,
+        "exitCode": 0,
+        "durationMs": 163,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 200704000,
+        "pidsPeak": 128,
+        "throttled": 0,
+        "cpuUsageUs": 166058,
+        "streams": {
+          "stdout": {
+            "stored": 28,
+            "total": 28,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "pids"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q10_r1",
+        "workloadRole": "NORMAL",
+        "limit": 10,
+        "exitCode": 0,
+        "durationMs": 10686,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 28749824,
+        "pidsPeak": 9,
+        "throttled": 106,
+        "cpuUsageUs": 1043087,
+        "streams": {
+          "stdout": {
+            "stored": 73,
+            "total": 73,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q10_r2",
+        "workloadRole": "NORMAL",
+        "limit": 10,
+        "exitCode": 0,
+        "durationMs": 10369,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 28106752,
+        "pidsPeak": 9,
+        "throttled": 104,
+        "cpuUsageUs": 1000541,
+        "streams": {
+          "stdout": {
+            "stored": 73,
+            "total": 73,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q25_r1",
+        "workloadRole": "NORMAL",
+        "limit": 25,
+        "exitCode": 0,
+        "durationMs": 3851,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 27856896,
+        "pidsPeak": 9,
+        "throttled": 38,
+        "cpuUsageUs": 944695,
+        "streams": {
+          "stdout": {
+            "stored": 73,
+            "total": 73,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q25_r2",
+        "workloadRole": "NORMAL",
+        "limit": 25,
+        "exitCode": 0,
+        "durationMs": 3175,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 27160576,
+        "pidsPeak": 9,
+        "throttled": 31,
+        "cpuUsageUs": 781471,
+        "streams": {
+          "stdout": {
+            "stored": 73,
+            "total": 73,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q50_r1",
+        "workloadRole": "NORMAL",
+        "limit": 50,
+        "exitCode": 0,
+        "durationMs": 1208,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 28024832,
+        "pidsPeak": 9,
+        "throttled": 12,
+        "cpuUsageUs": 613094,
+        "streams": {
+          "stdout": {
+            "stored": 73,
+            "total": 73,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q50_r2",
+        "workloadRole": "NORMAL",
+        "limit": 50,
+        "exitCode": 0,
+        "durationMs": 1693,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 28897280,
+        "pidsPeak": 9,
+        "throttled": 16,
+        "cpuUsageUs": 829974,
+        "streams": {
+          "stdout": {
+            "stored": 73,
+            "total": 73,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q100_r1",
+        "workloadRole": "NORMAL",
+        "limit": 100,
+        "exitCode": 0,
+        "durationMs": 500,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 27185152,
+        "pidsPeak": 9,
+        "throttled": 4,
+        "cpuUsageUs": 469355,
+        "streams": {
+          "stdout": {
+            "stored": 73,
+            "total": 73,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "cpu",
+        "case": "cpu_q100_r2",
+        "workloadRole": "NORMAL",
+        "limit": 100,
+        "exitCode": 0,
+        "durationMs": 442,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 27820032,
+        "pidsPeak": 9,
+        "throttled": 3,
+        "cpuUsageUs": 418438,
+        "streams": {
+          "stdout": {
+            "stored": 73,
+            "total": 73,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "MATCH",
+          "targetExecution": "COMPLETED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_COMPLETION"
+      },
+      {
+        "resource": "disk",
+        "case": "disk_s16_above",
+        "workloadRole": "ABOVE",
+        "limit": 16,
+        "exitCode": 0,
+        "durationMs": 59,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 41013248,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 30589,
+        "streams": {
+          "stdout": {
+            "stored": 36,
+            "total": 36,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "disk"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "YES",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "disk",
+        "case": "disk_s64_above",
+        "workloadRole": "ABOVE",
+        "limit": 64,
+        "exitCode": 0,
+        "durationMs": 58,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 92155904,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 38506,
+        "streams": {
+          "stdout": {
+            "stored": 36,
+            "total": 36,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "disk"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "YES",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "disk",
+        "case": "disk_s256_above",
+        "workloadRole": "ABOVE",
+        "limit": 256,
+        "exitCode": 0,
+        "durationMs": 122,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 294113280,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 77639,
+        "streams": {
+          "stdout": {
+            "stored": 37,
+            "total": 37,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "disk"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "YES",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "output",
+        "case": "output_c65536",
+        "workloadRole": "ABOVE",
+        "limit": 65536,
+        "exitCode": 0,
+        "durationMs": 61,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 23310336,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 25105,
+        "streams": {
+          "stdout": {
+            "stored": 65536,
+            "total": 131072,
+            "truncated": "YES"
+          },
+          "stderr": {
+            "stored": 65536,
+            "total": 131072,
+            "truncated": "YES"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "output"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "OTHER",
+          "stderrDigest": "BF718B6F653BEBC184E1479F1935B8DA974D701B893AFCF49E701F3E2F9F9C5A",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "output",
+        "case": "output_c1048576",
+        "workloadRole": "ABOVE",
+        "limit": 1048576,
+        "exitCode": 0,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 23265280,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 25177,
+        "streams": {
+          "stdout": {
+            "stored": 1048576,
+            "total": 2097152,
+            "truncated": "YES"
+          },
+          "stderr": {
+            "stored": 1048576,
+            "total": 2097152,
+            "truncated": "YES"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "output"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "OTHER",
+          "stderrDigest": "9BC1B2A288B26AF7257A36277AE3816A7D4F16E89C1E7E77D0A5C48BAD62B360",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "output",
+        "case": "output_c8388608",
+        "workloadRole": "ABOVE",
+        "limit": 8388608,
+        "exitCode": 0,
+        "durationMs": 114,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 24494080,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 29685,
+        "streams": {
+          "stdout": {
+            "stored": 8388608,
+            "total": 16777216,
+            "truncated": "YES"
+          },
+          "stderr": {
+            "stored": 8388608,
+            "total": 16777216,
+            "truncated": "YES"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "RESOURCE_LIMIT",
+          "observedCauses": [
+            "RESOURCE_LIMIT"
+          ],
+          "resourceKinds": [
+            "output"
+          ],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "OTHER",
+          "stderrDigest": "AD97F87076920684E2CA66FC44E5D322797DC9D64706B174E51B5D0828937043",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_LIMIT_EVENT"
+      },
+      {
+        "resource": "wall",
+        "case": "wall_w2",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 2,
+        "exitCode": 143,
+        "durationMs": 2115,
+        "graceOutcome": "UNCONFIRMED",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 2033,
+          "deadlineMs": 2000,
+          "endMs": 2110,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 23986176,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 28436,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 11,
+            "total": 11,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 143,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "TARGET_FAILED",
+          "stderrSignature": "SIGNALLED",
+          "stderrDigest": "B4A6C06672677CF0E25EC72BEC83BEAE33305CEE4B8087F168962014373B02BB",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_TIMEOUT"
+      },
+      {
+        "resource": "wall",
+        "case": "wall_w5",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 5,
+        "exitCode": 143,
+        "durationMs": 5116,
+        "graceOutcome": "UNCONFIRMED",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 5036,
+          "deadlineMs": 2000,
+          "endMs": 5111,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 23293952,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 27175,
+        "streams": {
+          "stdout": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 11,
+            "total": 11,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 143,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "TARGET_FAILED",
+          "stderrSignature": "SIGNALLED",
+          "stderrDigest": "B4A6C06672677CF0E25EC72BEC83BEAE33305CEE4B8087F168962014373B02BB",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_TIMEOUT"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g1_d0",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 1,
+        "handlerDelayMs": 0,
+        "exitCode": 0,
+        "durationMs": 1116,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1032,
+          "deadlineMs": 1000,
+          "endMs": 1111,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 24006656,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 33038,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g1_d500",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 1,
+        "handlerDelayMs": 500,
+        "exitCode": 0,
+        "durationMs": 1569,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1039,
+          "deadlineMs": 1000,
+          "endMs": 1564,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 23834624,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 37563,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g1_d1500",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 1,
+        "handlerDelayMs": 1500,
+        "exitCode": 137,
+        "durationMs": 2076,
+        "graceOutcome": "KILLED",
+        "grace": {
+          "watchdog": "KILL_ATTEMPTED",
+          "termSentCount": 1,
+          "termMs": 1044,
+          "deadlineMs": 1000,
+          "endedInGrace": "NO",
+          "preKillState": "POPULATED",
+          "killWrite": "OK",
+          "emptyAfterKill": "YES",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_RUN"
+        },
+        "memoryPeakBytes": 24133632,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 24283,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false,
+          "diskObservation": "NOT_OBSERVABLE_AFTER_KILL"
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "PRE_EXEC",
+          "setupResult": "TARGET_NOT_RETURNED",
+          "targetStarted": "YES",
+          "targetExitCode": "NOT_RUN",
+          "resultStatus": "NOT_RUN",
+          "targetExecution": "SETUP_FAILED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "VERIFY_ERROR",
+          "observation": "POST_NOT_REACHED"
+        },
+        "validity": "VALID_GRACE_KILLED"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g1_d4000",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 1,
+        "handlerDelayMs": 4000,
+        "exitCode": 137,
+        "durationMs": 2088,
+        "graceOutcome": "KILLED",
+        "grace": {
+          "watchdog": "KILL_ATTEMPTED",
+          "termSentCount": 1,
+          "termMs": 1017,
+          "deadlineMs": 1000,
+          "endedInGrace": "NO",
+          "preKillState": "POPULATED",
+          "killWrite": "OK",
+          "emptyAfterKill": "YES",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_RUN"
+        },
+        "memoryPeakBytes": 23207936,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 26030,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false,
+          "diskObservation": "NOT_OBSERVABLE_AFTER_KILL"
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "PRE_EXEC",
+          "setupResult": "TARGET_NOT_RETURNED",
+          "targetStarted": "YES",
+          "targetExitCode": "NOT_RUN",
+          "resultStatus": "NOT_RUN",
+          "targetExecution": "SETUP_FAILED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "VERIFY_ERROR",
+          "observation": "POST_NOT_REACHED"
+        },
+        "validity": "VALID_GRACE_KILLED"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g2_d0",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 2,
+        "handlerDelayMs": 0,
+        "exitCode": 0,
+        "durationMs": 1096,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1019,
+          "deadlineMs": 2000,
+          "endMs": 1090,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 24592384,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 32100,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g2_d500",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 2,
+        "handlerDelayMs": 500,
+        "exitCode": 0,
+        "durationMs": 1600,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1049,
+          "deadlineMs": 2000,
+          "endMs": 1595,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 24125440,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 34074,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g2_d1500",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 2,
+        "handlerDelayMs": 1500,
+        "exitCode": 0,
+        "durationMs": 2595,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1061,
+          "deadlineMs": 2000,
+          "endMs": 2590,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 23752704,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 42214,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g2_d4000",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 2,
+        "handlerDelayMs": 4000,
+        "exitCode": 137,
+        "durationMs": 3094,
+        "graceOutcome": "KILLED",
+        "grace": {
+          "watchdog": "KILL_ATTEMPTED",
+          "termSentCount": 1,
+          "termMs": 1046,
+          "deadlineMs": 2000,
+          "endedInGrace": "NO",
+          "preKillState": "POPULATED",
+          "killWrite": "OK",
+          "emptyAfterKill": "YES",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_RUN"
+        },
+        "memoryPeakBytes": 23609344,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 22523,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false,
+          "diskObservation": "NOT_OBSERVABLE_AFTER_KILL"
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "PRE_EXEC",
+          "setupResult": "TARGET_NOT_RETURNED",
+          "targetStarted": "YES",
+          "targetExitCode": "NOT_RUN",
+          "resultStatus": "NOT_RUN",
+          "targetExecution": "SETUP_FAILED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "VERIFY_ERROR",
+          "observation": "POST_NOT_REACHED"
+        },
+        "validity": "VALID_GRACE_KILLED"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g5_d0",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 5,
+        "handlerDelayMs": 0,
+        "exitCode": 0,
+        "durationMs": 1092,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1018,
+          "deadlineMs": 5000,
+          "endMs": 1087,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 24399872,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 32732,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g5_d500",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 5,
+        "handlerDelayMs": 500,
+        "exitCode": 0,
+        "durationMs": 1567,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1028,
+          "deadlineMs": 5000,
+          "endMs": 1562,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 23318528,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 34384,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g5_d1500",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 5,
+        "handlerDelayMs": 1500,
+        "exitCode": 0,
+        "durationMs": 2641,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1058,
+          "deadlineMs": 5000,
+          "endMs": 2634,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 23494656,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 38113,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "grace",
+        "case": "grace_g5_d4000",
+        "workloadRole": "TIMEOUT_EXPECTED",
+        "limit": 5,
+        "handlerDelayMs": 4000,
+        "exitCode": 0,
+        "durationMs": 5091,
+        "graceOutcome": "GRACEFUL",
+        "grace": {
+          "watchdog": "ENDED_IN_GRACE",
+          "termSentCount": 1,
+          "termMs": 1027,
+          "deadlineMs": 5000,
+          "endMs": 5086,
+          "endedInGrace": "YES",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "MATCH"
+        },
+        "memoryPeakBytes": 24006656,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 34211,
+        "streams": {
+          "stdout": {
+            "stored": 23,
+            "total": 23,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 0,
+            "total": 0,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "interrupted",
+          "executionCompleted": false,
+          "terminationCause": "TIMEOUT",
+          "observedCauses": [
+            "TIMEOUT"
+          ],
+          "resourceKinds": [],
+          "taskAMapping": "run_interrupted",
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 0,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "COMPLETION_NOT_DEFINED",
+          "stderrSignature": "EMPTY",
+          "stderrDigest": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_GRACE_GRACEFUL"
+      },
+      {
+        "resource": "selfexit",
+        "case": "selfexit_c124",
+        "workloadRole": "SELF_EXIT",
+        "requestedExitCode": 124,
+        "exitCode": 124,
+        "durationMs": 55,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 24129536,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 26344,
+        "streams": {
+          "stdout": {
+            "stored": 48,
+            "total": 48,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 7,
+            "total": 7,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 124,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "TARGET_FAILED",
+          "stderrSignature": "OTHER",
+          "stderrDigest": "0089BB674406997EB0E6850CF01C46D23D8689610788516CEBF2A31B9276D691",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_SELF_EXIT"
+      },
+      {
+        "resource": "selfexit",
+        "case": "selfexit_c137",
+        "workloadRole": "SELF_EXIT",
+        "requestedExitCode": 137,
+        "exitCode": 137,
+        "durationMs": 58,
+        "graceOutcome": "NOT_TIMED_OUT",
+        "grace": {
+          "watchdog": "NOT_TIMED_OUT",
+          "termSentCount": 0,
+          "deadlineMs": 2000,
+          "endedInGrace": "NOT_RUN",
+          "preKillState": "NOT_RUN",
+          "killWrite": "NOT_RUN",
+          "emptyAfterKill": "NOT_RUN",
+          "cgroupFinal": "EMPTY",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "markerStatus": "NOT_APPLICABLE"
+        },
+        "memoryPeakBytes": 23195648,
+        "pidsPeak": 9,
+        "throttled": 0,
+        "cpuUsageUs": 28436,
+        "streams": {
+          "stdout": {
+            "stored": 48,
+            "total": 48,
+            "truncated": "NO"
+          },
+          "stderr": {
+            "stored": 7,
+            "total": 7,
+            "truncated": "NO"
+          }
+        },
+        "classification": {
+          "executionStatus": "completed",
+          "executionCompleted": true,
+          "terminationCause": null,
+          "observedCauses": [],
+          "resourceKinds": [],
+          "taskAMapping": null,
+          "behavioralMismatch": false
+        },
+        "execution": {
+          "limitReadback": "LIMITS_VERIFIED",
+          "setupStage": "POST_CAPTURED",
+          "setupResult": "SETUP_COMPLETE",
+          "targetStarted": "YES",
+          "targetExitCode": 137,
+          "resultStatus": "NOT_APPLICABLE",
+          "targetExecution": "TARGET_FAILED",
+          "stderrSignature": "SIGNALLED",
+          "stderrDigest": "0089BB674406997EB0E6850CF01C46D23D8689610788516CEBF2A31B9276D691",
+          "launcherReaped": "YES",
+          "captureReaped": "YES",
+          "targetWorkdirAccess": "ACCESSIBLE"
+        },
+        "diskFacts": {
+          "diskFull": "NO",
+          "observation": "OBSERVED"
+        },
+        "validity": "VALID_SELF_EXIT"
+      }
+    ],
+    "validRunCount": 47,
+    "invalidRunCount": 0,
+    "selfReportedLimitNotInferred": "YES",
+    "behavioralMismatchProduced": "NO",
+    "decision": "HUMAN_REVIEW_REQUIRED"
+  },
+  "limitations": [
+    "Comparison and measurement probe only: not the B2 engagement extractor, not the Runner Agent.",
+    "Every target is a synthetic fixture. No real project, credential or private source was used.",
+    "Candidate values and method candidacy are proposals for the Human Gate; nothing is adopted.",
+    "Probe layout: FRESH_VM_PER_TRIAL — one fresh disposable VM per empirical trial (each observer repetition, each fixture, each failure injection and each resource run), verified deleted before the run is a success.",
+    "fanotify is an authoritative candidate only with FAN_REPORT_PIDFD; a PID-only lineage is never authoritative. Where an unprivileged user namespace is unavailable, path-shadow resistance is NOT_MEASURED, not proven.",
+    "The Node.js pin SHA-256 is human-independently verified against nodejs.org; the SHASUMS256.txt PGP signature is NOT_PERFORMED (a product-time supply-chain hardening candidate).",
+    "Only valid target executions are consumed: a completion needs setup complete, target rc 0 and the independently computed result digest; a limit or timeout run needs the controller-observed event after the target started. Failed runs never become candidates, separation or forgery-resistance evidence.",
+    "Target stderr and observer parse failures appear only as closed tokens and digests. RC-10 (strace MALFORMED) and RC-11 (fanotify unrelated_process UNRESOLVED) of the first actual run remain NOT_PROVEN."
+  ]
+}

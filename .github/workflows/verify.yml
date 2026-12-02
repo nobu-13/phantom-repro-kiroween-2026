@@ -1,0 +1,70 @@
+# Verifier integrity checks (Task A 0.5.0 amendment). Read-only: no secrets, no writes to the repository.
+name: verify
+
+on:
+  push:
+    branches:
+      - main
+      - 'fix/**'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.13.0
+          package-manager-cache: false
+
+      - name: Install dependencies (lockfile, no lifecycle scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Product tests
+        run: npm test
+
+      - name: B1 harness static tests (no network, no VM)
+        run: npm run test:b1
+
+      - name: B1 shell syntax (no network, no VM)
+        run: |
+          bash -n tools/b1/bootstrap-assets.sh
+          bash -n tools/b1/run-b1-probes.sh
+          bash -n tools/b1/guest/probe-guest.sh
+          bash -n tools/b1/lib/common.sh
+          bash -n tools/b1/lib/pins.sh
+          bash -n tools/b1/lib/host.sh
+
+      # Runs the b2_entry_acceptance_tests already authorized in prep-policy.json. Static only: no network, no Lima,
+      # no VM, no Node.js download. The actual host probe stays a separate Human Authorization.
+      - name: B2 Entry Closure static tests (no network, no VM)
+        run: npm run test:b2-entry
+
+      - name: B2 Entry shell syntax (no network, no VM)
+        run: |
+          bash -n tools/b2-entry/bootstrap-node.sh
+          bash -n tools/b2-entry/run-entry-probes.sh
+          bash -n tools/b2-entry/lib/host.sh
+          bash -n tools/b2-entry/guest/entry-guest.sh
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Preparation static checks
+        run: node tools/prep/check.mjs
+
+      - name: Preparation checker self-tests
+        run: node --test tools/prep/check.test.mjs
+
+      - name: Preparation CI entry
+        run: node tools/prep/ci.mjs

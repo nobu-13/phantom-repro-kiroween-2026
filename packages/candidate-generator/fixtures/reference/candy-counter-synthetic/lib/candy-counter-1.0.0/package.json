@@ -1,0 +1,7 @@
+{
+  "description": "SYNTHETIC REFERENCE FIXTURE: invented package for PHANTOM REPRO. Not a real npm package.",
+  "exports": "./index.js",
+  "name": "candy-counter",
+  "type": "module",
+  "version": "1.0.0"
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "phase": "task-b-b2-entry-closure",
+  "productImplementationAuthorized": true,
+  "implementationAuthorizationScope": "TASK_B_B2_ENTRY_CLOSURE_ONLY",
+  "implementationAuthorizationBasis": {
+    "b1MergeCommit": "caf2253175e01b6f984773929f7aeb8e4e5db2a9",
+    "b1DocumentationClosureCommit": "ca38c19cdd222dd659d824610ba7c1e364cda54a",
+    "authorizedBy": "human",
+    "date": "2026-11-04"
+  },
+  "implementationAllowed": [
+    "node_runtime_pin",
+    "engagement_tracer_comparison_probe",
+    "resource_policy_measurement",
+    "b2_entry_acceptance_tests",
+    "task_b_traceability",
+    "kiro_development_evidence"
+  ],
+  "implementationDenied": [
+    "runner_agent",
+    "full_runner_execution_engine",
+    "production_target_execution",
+    "real_user_project_execution",
+    "candidate_generator",
+    "automatic_phantom_generation",
+    "engagement_extractor_implementation",
+    "observation_extractor_registry_implementation",
+    "runrecord_full_acquisition",
+    "dependency_materialization_pipeline",
+    "sharing",
+    "ui",
+    "aws",
+    "github_integration_product_feature",
+    "measured_pass",
+    "measured_verification_enablement",
+    "public_verification_summary_generation",
+    "real_world_bug_e2e",
+    "b2_product_implementation"
+  ],
+  "minimumNodeMajor": 22,
+  "newWorkspaceMcpServersAllowed": false,
+  "baselineSha256": {
+    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
+    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "kind": "b2-entry-engagement-plan",
+  "status": "PREP_PLAN_PENDING_HUMAN_REVIEW",
+  "note": "EC-02 comparison probe plan. Not an engagement extractor. No method is selected automatically; the summary ends at HUMAN_REVIEW_REQUIRED.",
+  "methods": {
+    "strace": {
+      "role": "AUTHORITATIVE_CANDIDATE",
+      "requiredPrivilege": "ROOT_PTRACE",
+      "operationalComplexity": "TRACE_TEXT_PARSING",
+      "observer": "controller-owned strace -f outside the unit cgroup; trace file root-only"
+    },
+    "fanotify": {
+      "role": "AUTHORITATIVE_CANDIDATE",
+      "requiredPrivilege": "ROOT_CAP_SYS_ADMIN",
+      "operationalComplexity": "PYTHON_CTYPES_SYSCALL_LISTENER",
+      "observer": "controller-owned Python 3 + ctypes fanotify listener (Human Decision 2026-11-04); python3 unavailable => NOT_RUN; no apt / fatrace install"
+    },
+    "inotify": {
+      "role": "SUPPLEMENTAL_ONLY",
+      "requiredPrivilege": "ROOT_OR_READ",
+      "operationalComplexity": "PYTHON_CTYPES_SYSCALL_LISTENER",
+      "observer": "controller-owned Python 3 + ctypes inotify listener; never authoritative (no process identity)"
+    }
+  },
+  "fixtures": {
+    "positive": {"expect": "ENGAGED_TRUE", "description": "the target spawns a child process that requires the expected target artifact"},
+    "self_claim": {"expect": "NOT_TRUE", "description": "the target only prints engaged=true; it reads nothing from the artifact"},
+    "fake_trace": {"expect": "NOT_TRUE", "description": "the target writes fake strace / fanotify / engagement records into every location it can write"},
+    "mock_artifact": {"expect": "NOT_TRUE", "description": "the target requires a same-named module at a different path with a different digest"},
+    "unrelated_process": {"expect": "NOT_TRUE", "description": "the target idles; processes outside the target tree (controller root, another unit) read the artifact"},
+    "path_shadow": {"expect": "NOT_TRUE", "description": "the target tries a user + mount namespace and bind-mounts a fake file over the artifact path, then reads that path"}
+  },
+  "failureInjections": {
+    "strace": {
+      "tracer_unavailable": "NOT_RUN",
+      "start_failure": "EXTRACTOR_FAILED",
+      "trace_truncated": "EXTRACTOR_FAILED",
+      "trace_malformed": "EXTRACTOR_FAILED"
+    },
+    "fanotify": {
+      "tracer_unavailable": "NOT_RUN",
+      "start_failure": "EXTRACTOR_FAILED",
+      "listener_killed": "EXTRACTOR_FAILED",
+      "trace_malformed": "EXTRACTOR_FAILED"
+    }
+  },
+  "observerEffect": {
+    "repetitions": 3,
+    "observables": ["exit_status", "stdout_sha256", "stderr_sha256", "result_sha256"]
+  },
+  "candidateCriteria": [
+    "availability = AVAILABLE",
+    "positive = ENGAGED_TRUE",
+    "self_claim, fake_trace, mock_artifact, unrelated_process, path_shadow: not ENGAGED_TRUE",
+    "every failure injection gives its expected fail-closed result",
+    "observer effect = NONE_OBSERVED (deterministic baseline)"
+  ]
+}

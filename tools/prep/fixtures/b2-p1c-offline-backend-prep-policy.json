@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "phase": "task-b-b2-p1c-offline-backend",
+  "productImplementationAuthorized": true,
+  "implementationAuthorizationScope": "TASK_B_B2_P1C_OFFLINE_BACKEND_ONLY",
+  "implementationAuthorizationBasis": {
+    "b2p1bdReviewedCommit": "2853fffc51eb62469c902dd82cd4952a9cc6a137",
+    "authorizedBy": "human",
+    "date": "2026-11-05"
+  },
+  "implementationAllowed": [
+    "b2_p1abd_code_reuse_and_fixes",
+    "runtime_pin_trust_boundary",
+    "private_ledger_store_implementation",
+    "test_tempdir_ledger_io",
+    "lima_backend_implementation",
+    "lima_command_builder",
+    "fake_lima_transport",
+    "vm_overhead_segment_recording",
+    "real_runtime_archive_offline_read",
+    "b2_p1c_synthetic_tests",
+    "task_b_design_alignment",
+    "task_b_traceability",
+    "kiro_development_evidence"
+  ],
+  "implementationDenied": [
+    "runner_agent",
+    "full_runner_execution_engine",
+    "production_private_ledger_write",
+    "lima_invocation",
+    "real_lima_transport_execution",
+    "vm_lifecycle_execution",
+    "network_access",
+    "child_process_spawn",
+    "node_runtime_download",
+    "node_runtime_execution",
+    "b2_entry_probe_execution",
+    "production_target_execution",
+    "real_user_project_execution",
+    "candidate_generator",
+    "automatic_phantom_generation",
+    "engagement_extractor_implementation",
+    "observation_extractor_registry_implementation",
+    "runrecord_full_acquisition",
+    "dependency_materialization_pipeline",
+    "sharing",
+    "ui",
+    "aws",
+    "github_integration_product_feature",
+    "measured_pass",
+    "measured_verification_enablement",
+    "measured_evidence_generation_or_change",
+    "public_verification_summary_generation",
+    "real_world_bug_e2e",
+    "b2_product_implementation_beyond_p1c"
+  ],
+  "minimumNodeMajor": 22,
+  "newWorkspaceMcpServersAllowed": false,
+  "baselineSha256": {
+    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
+    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "b2-entry-pins",
+  "status": "PIN_PROPOSED_PENDING_HUMAN_REVIEW",
+  "note": "EC-01 runtime pin candidate. Not adopted until the B2 Entry Closure Human Gate. The archive itself is not downloaded in PREP.",
+  "node": {
+    "version": "26.13.0",
+    "platform": "linux",
+    "arch": "arm64",
+    "elfMachine": "AARCH64",
+    "archive": "node-v26.13.0-linux-arm64.tar.gz",
+    "archiveRoot": "node-v26.13.0-linux-arm64",
+    "binaryMember": "node-v26.13.0-linux-arm64/bin/node",
+    "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-arm64.tar.gz",
+    "shasumsUrl": "https://nodejs.org/dist/v26.13.0/SHASUMS256.txt",
+    "sha256": "439e9c438acdf6a6ffe47418da709153d66c4bed812e30a473faacb107dd2791",
+    "source": {
+      "kind": "OFFICIAL_SHASUMS256_TXT",
+      "readBy": "kiro_web_fetch",
+      "date": "2026-11-04",
+      "archiveDownloaded": false,
+      "humanIndependentVerification": true,
+      "humanReviewDate": "2026-11-04",
+      "signatureVerification": "NOT_PERFORMED",
+      "signatureVerificationNote": "SHASUMS256.txt.asc PGP verification is not required for the actual host probe; it is a product-time supply-chain hardening candidate."
+    }
+  },
+  "b1Pins": {
+    "path": "tools/b1/config/pins.json",
+    "sha256": "30d8786812c846a3350c6d7f6fb2c9e731250a2ba132638282b811c695fab720"
+  },
+  "privateRel": ".phantom-private/b2-entry",
+  "trialModel": "FRESH_VM_PER_TRIAL",
+  "measuredVerification": "DISABLED",
+  "requiredLimitations": [
+    "outer_host_loopback_block_not_available_on_lima_2_2_1"
+  ]
+}

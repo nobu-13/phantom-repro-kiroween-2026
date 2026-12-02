@@ -1,0 +1,954 @@
+diff --git a/prep-policy.json b/prep-policy.json
+index f99bddd..400ab6f 100644
+--- a/prep-policy.json
++++ b/prep-policy.json
+@@ -1,40 +1,32 @@
+ {
+   "schemaVersion": 1,
+-  "phase": "phantom-studio-client-ui-code-only",
++  "phase": "core-generator-code-only",
+   "productImplementationAuthorized": true,
+-  "implementationAuthorizationScope": "PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY",
++  "implementationAuthorizationScope": "CORE_GENERATOR_CODE_ONLY",
+   "implementationAuthorizationBasis": {
+-    "syntheticCliCiVerifiedCommit": "f52cad0dfe863fa520cb6dd9b0e60703529ffb31",
++    "coreDesignProposalCommit": "568fb59957d94d6686fcb1e757d6bffbbea9cdb0",
+     "authorizedBy": "human",
+-    "date": "2026-11-07"
++    "date": "2026-11-08"
+   },
+   "implementationAllowed": [
+     "authorization_policy_migration",
+     "previous_policy_freezing",
+-    "studio_electron_main_process",
+-    "studio_preload_typed_ipc",
+-    "studio_react_renderer",
+-    "studio_design_system",
+-    "studio_screens",
+-    "studio_approved_assets",
+-    "studio_state_driven_animation",
+-    "studio_local_settings_persistence",
+-    "synthetic_bundle_read_adapter",
+-    "runner_adapter_interface_only",
+-    "studio_unit_component_ipc_tests",
+-    "studio_accessibility_tests",
+-    "studio_electron_launch_tests",
+-    "studio_visual_review_screenshots",
+-    "studio_macos_packaging_local",
+-    "root_workspace_registration_apps_studio",
+-    "approved_dependency_installation_by_human",
+-    "root_test_script_studio_inclusion",
+-    "root_typecheck_script_studio_inclusion",
+-    "studio_documentation",
++    "candidate_generator_interface",
++    "candidate_generator_input_validation",
++    "candidate_generator_deterministic_transformation",
++    "candidate_generator_artifact_manifest",
++    "candidate_generator_provenance",
++    "candidate_generator_independence_checks",
++    "candidate_generator_admission_decision",
++    "candidate_reference_fixture_authoring",
++    "verifier_core_public_api_consumption",
++    "candidate_generator_unit_tests",
++    "generator_test_tempdir_io",
++    "root_test_script_generator_inclusion",
++    "root_typecheck_script_generator_inclusion",
++    "candidate_generator_documentation",
+     "next_human_gate_proposal_documentation",
+-    "kiro_development_evidence",
+-    "test_tempdir_ledger_io",
+-    "studio_target_conditions_explicit_save"
++    "kiro_development_evidence"
+   ],
+   "implementationDenied": [
+     "runner_agent",
+@@ -117,110 +109,61 @@
+     "developer_id_signing_or_notarization",
+     "installer_publication_or_release_upload",
+     "dependency_outside_approved_list",
+-    "studio_ci_electron_e2e_without_workflow_gate"
++    "studio_ci_electron_e2e_without_workflow_gate",
++    "generated_candidate_execution",
++    "generated_candidate_import_or_evaluation",
++    "reference_fixture_execution",
++    "generator_model_or_api_connectivity",
++    "reference_source_copy_as_generated_candidate",
++    "independence_claim_from_digest_only",
++    "generator_input_outside_declared_fixtures",
++    "generator_write_outside_test_tempdir",
++    "candidate_admission_as_execution_permission",
++    "generated_candidate_promotion_to_verified_or_shareable",
++    "apps_studio_change",
++    "packaging_or_distribution",
++    "protected_or_ignored_path_access"
+   ],
+   "implementationDeniedExceptions": [
+     {
+-      "denied": "ui",
+-      "deniedScope": "Any user interface.",
++      "denied": "candidate_generator",
++      "deniedScope": "Any Candidate Generator.",
+       "exceptionAllowed": [
+-        "studio_electron_main_process",
+-        "studio_preload_typed_ipc",
+-        "studio_react_renderer",
+-        "studio_design_system",
+-        "studio_screens",
+-        "studio_approved_assets",
+-        "studio_state_driven_animation",
+-        "studio_local_settings_persistence",
+-        "studio_visual_review_screenshots",
+-        "studio_macos_packaging_local",
+-        "studio_target_conditions_explicit_save"
++        "candidate_generator_interface",
++        "candidate_generator_input_validation",
++        "candidate_generator_deterministic_transformation",
++        "candidate_generator_artifact_manifest",
++        "candidate_generator_provenance",
++        "candidate_generator_independence_checks",
++        "candidate_generator_admission_decision",
++        "candidate_reference_fixture_authoring",
++        "candidate_generator_unit_tests",
++        "generator_test_tempdir_io"
+       ],
+-      "exceptionScope": "The Phantom Studio Electron client under apps/studio only. The renderer never decides a verdict; unavailable backend operations stay disabled with their reason.",
++      "exceptionScope": "Deterministic Candidate Generator code under packages/candidate-generator only. Inputs are the hand-written synthetic fixtures under packages/candidate-generator/fixtures; outputs are written only to test temporary directories. Generated files and reference fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM. Admission is a data decision and never a permission to execute.",
+       "paths": [
+-        "apps/studio/**"
+-      ]
+-    },
+-    {
+-      "denied": "dependency_addition",
+-      "deniedScope": "Any new dependency.",
+-      "exceptionAllowed": [
+-        "approved_dependency_installation_by_human"
+-      ],
+-      "exceptionScope": "Only these exact direct dependencies of apps/studio, installed by the human. Root dependencies are unchanged.",
+-      "file": "apps/studio/package.json",
+-      "dependencies": {
+-        "react": "19.3.1",
+-        "react-dom": "19.3.1",
+-        "@fontsource/cinzel-decorative": "5.3.0",
+-        "@fontsource/cormorant-garamond": "5.3.0",
+-        "@fontsource/inter": "5.3.0",
+-        "@fontsource/jetbrains-mono": "5.3.0"
+-      },
+-      "devDependencies": {
+-        "electron": "45.2.3",
+-        "@types/react": "19.3.0",
+-        "@types/react-dom": "19.3.0",
+-        "vite": "8.3.6",
+-        "@vitejs/plugin-react": "6.2.1",
+-        "vitest": "5.1.0",
+-        "happy-dom": "21.0.4",
+-        "@testing-library/react": "16.3.3",
+-        "@testing-library/dom": "10.4.2",
+-        "@testing-library/user-event": "14.6.8",
+-        "@playwright/test": "1.65.0",
+-        "axe-core": "4.14.0",
+-        "electron-builder": "26.18.0"
+-      }
+-    },
+-    {
+-      "denied": "package_lock_change",
+-      "deniedScope": "Any change to package-lock.json.",
+-      "exceptionAllowed": [
+-        "approved_dependency_installation_by_human"
+-      ],
+-      "exceptionScope": "Only the change produced by installing the approved apps/studio dependencies. Every installed entry is resolved from the registry with an integrity hash.",
+-      "file": "package-lock.json",
+-      "registry": "https://registry.npmjs.org/"
+-    },
+-    {
+-      "denied": "package_json_non_script_change",
+-      "deniedScope": "Any change to root package.json outside its scripts.",
+-      "exceptionAllowed": [
+-        "root_workspace_registration_apps_studio"
+-      ],
+-      "exceptionScope": "Only appending apps/studio to the root workspaces.",
+-      "file": "package.json",
+-      "field": "workspaces",
+-      "before": [
+-        "packages/verifier-core",
+-        "packages/runner-controller"
+-      ],
+-      "after": [
+-        "packages/verifier-core",
+-        "packages/runner-controller",
+-        "apps/studio"
++        "packages/candidate-generator/**"
+       ]
+     },
+     {
+       "denied": "ci_workflow_or_root_test_script_integration",
+       "deniedScope": "Any CI workflow change and any root npm script change that adds tests or type checks to CI.",
+       "exceptionAllowed": [
+-        "root_test_script_studio_inclusion",
+-        "root_typecheck_script_studio_inclusion"
++        "root_test_script_generator_inclusion",
++        "root_typecheck_script_generator_inclusion"
+       ],
+-      "exceptionScope": "Only these two script value changes in package.json. Workflows stay unchanged.",
++      "exceptionScope": "Only these two script value changes in package.json (append only). Workflows stay unchanged.",
+       "file": "package.json",
+       "scriptChanges": [
+         {
+           "script": "test",
+-          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\"",
+-          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio"
++          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio",
++          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio && node --test \"packages/candidate-generator/test/**/*.test.ts\""
+         },
+         {
+           "script": "typecheck",
+-          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json",
+-          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json"
++          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json",
++          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json && tsc -p packages/candidate-generator/tsconfig.json"
+         }
+       ]
+     },
+@@ -228,34 +171,23 @@
+       "denied": "root_npm_script_change_beyond_synthetic_cli_inclusion",
+       "deniedScope": "Any root npm script change other than the synthetic CLI inclusion.",
+       "exceptionAllowed": [
+-        "root_test_script_studio_inclusion",
+-        "root_typecheck_script_studio_inclusion"
++        "root_test_script_generator_inclusion",
++        "root_typecheck_script_generator_inclusion"
+       ],
+-      "exceptionScope": "Only these two script value changes in package.json. The script set is unchanged.",
++      "exceptionScope": "Only these two script value changes in package.json (append only). The script set is unchanged.",
+       "file": "package.json",
+       "scriptChanges": [
+         {
+           "script": "test",
+-          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\"",
+-          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio"
++          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio",
++          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio && node --test \"packages/candidate-generator/test/**/*.test.ts\""
+         },
+         {
+           "script": "typecheck",
+-          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json",
+-          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json"
++          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json",
++          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json && tsc -p packages/candidate-generator/tsconfig.json"
+         }
+       ]
+-    },
+-    {
+-      "denied": "child_process_spawn",
+-      "deniedScope": "Starting any child process.",
+-      "exceptionAllowed": [
+-        "studio_electron_launch_tests"
+-      ],
+-      "exceptionScope": "Only Playwright under apps/studio/test/e2e launching Phantom Studio (unpackaged Electron or the locally packaged app), run by the human. Product code never starts a process.",
+-      "paths": [
+-        "apps/studio/test/e2e/**"
+-      ]
+     }
+   ],
+   "minimumNodeMajor": 22,
+diff --git a/tools/b2-entry/test/authorization-migration.test.mjs b/tools/b2-entry/test/authorization-migration.test.mjs
+index 9ff7bb3..699cbf0 100644
+--- a/tools/b2-entry/test/authorization-migration.test.mjs
++++ b/tools/b2-entry/test/authorization-migration.test.mjs
+@@ -27,11 +27,11 @@ test('the frozen B2 Entry Closure authorization is the exact, unchanged B2 Entry
+ // Updated by the B2-P1b + P1d, B2-P1c, B2 real readiness, B2 pre-smoke hardening, B2 async boundary hardening, B2 OS
+ // binding safety closure, B2 process ownership closure, B2 durable ownership final safety (2026-11-05), B2 limited OS
+ // harness preparation, B2 limited OS execution preparation, B2 HS-01 real OS safety closure, B2 HS-01 real OS wiring
+-// source-only, B2 HS-01 execution entry code-only, B2 HS-01 CWD preflight code-only, synthetic product E2E CLI code-only (2026-11-06), synthetic CLI CI integration code-only and Phantom Studio client UI code-only (2026-11-07) migrations: the live policy is now the Phantom Studio client UI code-only scope. The B2 Entry harness still refuses it exactly as it refused the earlier scopes.
+-test('the live policy is the Phantom Studio client UI code-only scope and is not accepted by the B2 Entry harness (no fallback, no union)', () => {
++// source-only, B2 HS-01 execution entry code-only, B2 HS-01 CWD preflight code-only, synthetic product E2E CLI code-only (2026-11-06), synthetic CLI CI integration code-only and Phantom Studio client UI code-only (2026-11-07) and Core Generator code-only (2026-11-08) migrations: the live policy is now the Core Generator code-only scope. The B2 Entry harness still refuses it exactly as it refused the earlier scopes.
++test('the live policy is the Core Generator code-only scope and is not accepted by the B2 Entry harness (no fallback, no union)', () => {
+   const l = live();
+-  assert.equal(l.phase, 'phantom-studio-client-ui-code-only'); assert.equal(l.implementationAuthorizationScope, 'PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY');
+-  assert.deepEqual(l.implementationAuthorizationBasis, { syntheticCliCiVerifiedCommit: 'f52cad0dfe863fa520cb6dd9b0e60703529ffb31', authorizedBy: 'human', date: '2026-11-07' });
++  assert.equal(l.phase, 'core-generator-code-only'); assert.equal(l.implementationAuthorizationScope, 'CORE_GENERATOR_CODE_ONLY');
++  assert.deepEqual(l.implementationAuthorizationBasis, { coreDesignProposalCommit: '568fb59957d94d6686fcb1e757d6bffbbea9cdb0', authorizedBy: 'human', date: '2026-11-08' });
+   assert.equal(checkScope(l), 'PHASE_NOT_B2_ENTRY_CLOSURE');
+   // Combining the two scopes, or relabelling one with the other's phase / scope, is never SCOPE_OK.
+   const f = frozen();
+diff --git a/tools/prep/check.mjs b/tools/prep/check.mjs
+index 20e7da4..5884590 100644
+--- a/tools/prep/check.mjs
++++ b/tools/prep/check.mjs
+@@ -347,6 +347,7 @@ const SYNTHETIC_CLI_CI_INTEGRATION_CODE_ONLY_AUTHORIZATION = {
+   denied: [...SYNTHETIC_PRODUCT_E2E_CLI_CODE_ONLY_AUTHORIZATION.denied, 'ci_workflow_change', 'root_npm_script_set_change', 'root_npm_script_change_beyond_synthetic_cli_inclusion', 'package_json_non_script_change', 'dependency_addition', 'package_lock_change'],
+   deniedExceptions: SYNTHETIC_CLI_CI_INTEGRATION_DENIED_EXCEPTIONS,
+ };
++// RETIRED on 2026-11-08 by the Core Generator code-only migration: kept only in RETIRED_AUTHORIZATIONS_BY_PHASE.
+ // Phantom Studio client UI, CODE ONLY (Human Decision ACCEPTED_WITH_CONDITIONS, 2026-11-07 JST, basis = CI-verified
+ // commit f52cad0, Policy v2). The Electron + React client under apps/studio over the existing Verifier and the
+ // Synthetic Bundle format. All 65 earlier denied items stay in the same order and 16 are appended. Seven denied items
+@@ -362,13 +363,60 @@ const PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY_AUTHORIZATION = {
+   denied: [...SYNTHETIC_CLI_CI_INTEGRATION_CODE_ONLY_AUTHORIZATION.denied, ...["renderer_verdict_generation","renderer_evidence_mutation","renderer_node_integration","renderer_arbitrary_command_execution","ipc_unlisted_or_unvalidated_channel","external_navigation_or_remote_content","file_access_outside_user_selected_bundle_settings_or_saved_draft","runner_adapter_execution","ui_backend_operation_simulation","unapproved_or_generated_asset_substitution","auto_update","telemetry_or_crash_report_upload","developer_id_signing_or_notarization","installer_publication_or_release_upload","dependency_outside_approved_list","studio_ci_electron_e2e_without_workflow_gate"]],
+   deniedExceptions: PHANTOM_STUDIO_CLIENT_UI_DENIED_EXCEPTIONS,
+ };
++// Core Generator, CODE ONLY (Stage 1 of docs/design/core/policy-migration-proposal.md, basis = reviewed design commit
++// 568fb59). A deterministic Candidate Generator under packages/candidate-generator: interface, input validation,
++// deterministic transformation, artifact manifest, provenance, independence checks, admission decision, a hand-written
++// synthetic reference fixture, unit tests and test temporary directories. All 81 earlier denied items stay in the same
++// order and 13 are appended. Three denied items get a narrow exception recorded exactly in deniedExceptions
++// (candidate_generator for packages/candidate-generator/** only, and the two root script items for one append each).
++// The Phantom Studio exceptions are not carried over: apps/studio, dependencies, the lockfile, workspaces and every child
++// process (including the Studio e2e launch) stay denied. Generated code is never executed, imported or evaluated.
++const CORE_GENERATOR_TEST_BEFORE = 'node --test "packages/verifier-core/test/**/*.test.ts" "packages/runner-controller/test/**/*.test.ts" "packages/synthetic-cli/test/**/*.test.ts" && vitest run --root apps/studio';
++const CORE_GENERATOR_TYPECHECK_BEFORE = 'tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json';
++const CORE_GENERATOR_SCRIPT_CHANGES = [
++  {script: 'test', before: CORE_GENERATOR_TEST_BEFORE, after: `${CORE_GENERATOR_TEST_BEFORE} && node --test "packages/candidate-generator/test/**/*.test.ts"`},
++  {script: 'typecheck', before: CORE_GENERATOR_TYPECHECK_BEFORE, after: `${CORE_GENERATOR_TYPECHECK_BEFORE} && tsc -p packages/candidate-generator/tsconfig.json`},
++];
++const CORE_GENERATOR_EXCEPTION_ITEMS = ['candidate_generator_interface', 'candidate_generator_input_validation',
++  'candidate_generator_deterministic_transformation', 'candidate_generator_artifact_manifest',
++  'candidate_generator_provenance', 'candidate_generator_independence_checks', 'candidate_generator_admission_decision',
++  'candidate_reference_fixture_authoring', 'candidate_generator_unit_tests', 'generator_test_tempdir_io'];
++const CORE_GENERATOR_DENIED_EXCEPTIONS = [
++  {denied: 'candidate_generator', deniedScope: 'Any Candidate Generator.',
++    exceptionAllowed: CORE_GENERATOR_EXCEPTION_ITEMS,
++    exceptionScope: 'Deterministic Candidate Generator code under packages/candidate-generator only. Inputs are the hand-written synthetic fixtures under packages/candidate-generator/fixtures; outputs are written only to test temporary directories. Generated files and reference fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM. Admission is a data decision and never a permission to execute.',
++    paths: ['packages/candidate-generator/**']},
++  {denied: 'ci_workflow_or_root_test_script_integration', deniedScope: 'Any CI workflow change and any root npm script change that adds tests or type checks to CI.',
++    exceptionAllowed: ['root_test_script_generator_inclusion', 'root_typecheck_script_generator_inclusion'],
++    exceptionScope: 'Only these two script value changes in package.json (append only). Workflows stay unchanged.',
++    file: 'package.json', scriptChanges: CORE_GENERATOR_SCRIPT_CHANGES},
++  {denied: 'root_npm_script_change_beyond_synthetic_cli_inclusion', deniedScope: 'Any root npm script change other than the synthetic CLI inclusion.',
++    exceptionAllowed: ['root_test_script_generator_inclusion', 'root_typecheck_script_generator_inclusion'],
++    exceptionScope: 'Only these two script value changes in package.json (append only). The script set is unchanged.',
++    file: 'package.json', scriptChanges: CORE_GENERATOR_SCRIPT_CHANGES},
++];
++const CORE_GENERATOR_CODE_ONLY_AUTHORIZATION = {
++  scope: 'CORE_GENERATOR_CODE_ONLY',
++  basis: {coreDesignProposalCommit: '568fb59957d94d6686fcb1e757d6bffbbea9cdb0', authorizedBy: 'human', date: '2026-11-08'},
++  allowed: ['authorization_policy_migration', 'previous_policy_freezing', ...CORE_GENERATOR_EXCEPTION_ITEMS.slice(0, 8),
++    'verifier_core_public_api_consumption', ...CORE_GENERATOR_EXCEPTION_ITEMS.slice(8),
++    'root_test_script_generator_inclusion', 'root_typecheck_script_generator_inclusion',
++    'candidate_generator_documentation', 'next_human_gate_proposal_documentation', 'kiro_development_evidence'],
++  denied: [...PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY_AUTHORIZATION.denied, 'generated_candidate_execution',
++    'generated_candidate_import_or_evaluation', 'reference_fixture_execution', 'generator_model_or_api_connectivity',
++    'reference_source_copy_as_generated_candidate', 'independence_claim_from_digest_only',
++    'generator_input_outside_declared_fixtures', 'generator_write_outside_test_tempdir',
++    'candidate_admission_as_execution_permission', 'generated_candidate_promotion_to_verified_or_shareable',
++    'apps_studio_change', 'packaging_or_distribution', 'protected_or_ignored_path_access'],
++  deniedExceptions: CORE_GENERATOR_DENIED_EXCEPTIONS,
++};
+ const AUTHORIZATIONS_BY_PHASE = {'task-a-core-1': CORE_1_AUTHORIZATION, 'task-a-core-2-gates': CORE_2_GATES_AUTHORIZATION,
+   'task-a-core-2-correspondence': CORE_2_A1_A2_AUTHORIZATION, 'task-a-core-2-delta-control': CORE_2_A3_A4_AUTHORIZATION,
+   'task-a-finalization': TASK_A_FINALIZATION_AUTHORIZATION,
+   'task-a-integrity-amendment': TASK_A_INTEGRITY_AMENDMENT_AUTHORIZATION,
+   'task-b-b1-isolation': TASK_B_B1_ISOLATION_AUTHORIZATION,
+   'task-b-b2-entry-closure': TASK_B_B2_ENTRY_CLOSURE_AUTHORIZATION,
+-  'phantom-studio-client-ui-code-only': PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY_AUTHORIZATION};
++  'core-generator-code-only': CORE_GENERATOR_CODE_ONLY_AUTHORIZATION};
+ // Retired authorizations: recorded exactly (frozen fixture tools/prep/fixtures/b2-p1a-runner-policy-prep-policy.json) but
+ // never accepted again as a live policy. B2-P1a was superseded by the P1b + P1d offline scope; re-enabling it, falling back
+ // to it or combining it with the current scope is rejected.
+@@ -406,7 +454,9 @@ const RETIRED_AUTHORIZATIONS_BY_PHASE = {'task-b-b2-p1a-runner-policy': TASK_B_B
+   // Retired by the synthetic CLI CI integration code-only migration (frozen fixture tools/prep/fixtures/synthetic-product-e2e-cli-code-only-prep-policy.json).
+   'synthetic-product-e2e-cli-code-only': SYNTHETIC_PRODUCT_E2E_CLI_CODE_ONLY_AUTHORIZATION,
+   // Retired by the Phantom Studio client UI code-only migration (frozen fixture tools/prep/fixtures/synthetic-cli-ci-integration-code-only-prep-policy.json).
+-  'synthetic-cli-ci-integration-code-only': SYNTHETIC_CLI_CI_INTEGRATION_CODE_ONLY_AUTHORIZATION};
++  'synthetic-cli-ci-integration-code-only': SYNTHETIC_CLI_CI_INTEGRATION_CODE_ONLY_AUTHORIZATION,
++  // Retired by the Core Generator code-only migration (frozen fixture tools/prep/fixtures/phantom-studio-client-ui-code-only-prep-policy.json).
++  'phantom-studio-client-ui-code-only': PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY_AUTHORIZATION};
+
+ // True only for an exact copy of a retired authorization. Used to verify frozen fixtures; never grants anything.
+ export function retiredAuthorizationMatches(policy) {
+diff --git a/tools/prep/check.test.mjs b/tools/prep/check.test.mjs
+index bf627f6..b2557ba 100644
+--- a/tools/prep/check.test.mjs
++++ b/tools/prep/check.test.mjs
+@@ -466,6 +466,57 @@ const UI_WORKSPACES_BEFORE=["packages/verifier-core","packages/runner-controller
+ const UI_WORKSPACES_AFTER=["packages/verifier-core","packages/runner-controller","apps/studio"];
+ const UI_EXCEPTIONS=[{"denied":"ui","deniedScope":"Any user interface.","exceptionAllowed":["studio_electron_main_process","studio_preload_typed_ipc","studio_react_renderer","studio_design_system","studio_screens","studio_approved_assets","studio_state_driven_animation","studio_local_settings_persistence","studio_visual_review_screenshots","studio_macos_packaging_local","studio_target_conditions_explicit_save"],"exceptionScope":"The Phantom Studio Electron client under apps/studio only. The renderer never decides a verdict; unavailable backend operations stay disabled with their reason.","paths":["apps/studio/**"]},{"denied":"dependency_addition","deniedScope":"Any new dependency.","exceptionAllowed":["approved_dependency_installation_by_human"],"exceptionScope":"Only these exact direct dependencies of apps/studio, installed by the human. Root dependencies are unchanged.","file":"apps/studio/package.json","dependencies":{"react":"19.3.1","react-dom":"19.3.1","@fontsource/cinzel-decorative":"5.3.0","@fontsource/cormorant-garamond":"5.3.0","@fontsource/inter":"5.3.0","@fontsource/jetbrains-mono":"5.3.0"},"devDependencies":{"electron":"45.2.3","@types/react":"19.3.0","@types/react-dom":"19.3.0","vite":"8.3.6","@vitejs/plugin-react":"6.2.1","vitest":"5.1.0","happy-dom":"21.0.4","@testing-library/react":"16.3.3","@testing-library/dom":"10.4.2","@testing-library/user-event":"14.6.8","@playwright/test":"1.65.0","axe-core":"4.14.0","electron-builder":"26.18.0"}},{"denied":"package_lock_change","deniedScope":"Any change to package-lock.json.","exceptionAllowed":["approved_dependency_installation_by_human"],"exceptionScope":"Only the change produced by installing the approved apps/studio dependencies. Every installed entry is resolved from the registry with an integrity hash.","file":"package-lock.json","registry":"https://registry.npmjs.org/"},{"denied":"package_json_non_script_change","deniedScope":"Any change to root package.json outside its scripts.","exceptionAllowed":["root_workspace_registration_apps_studio"],"exceptionScope":"Only appending apps/studio to the root workspaces.","file":"package.json","field":"workspaces","before":["packages/verifier-core","packages/runner-controller"],"after":["packages/verifier-core","packages/runner-controller","apps/studio"]},{"denied":"ci_workflow_or_root_test_script_integration","deniedScope":"Any CI workflow change and any root npm script change that adds tests or type checks to CI.","exceptionAllowed":["root_test_script_studio_inclusion","root_typecheck_script_studio_inclusion"],"exceptionScope":"Only these two script value changes in package.json. Workflows stay unchanged.","file":"package.json","scriptChanges":[{"script":"test","before":"node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\"","after":"node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio"},{"script":"typecheck","before":"tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json","after":"tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json"}]},{"denied":"root_npm_script_change_beyond_synthetic_cli_inclusion","deniedScope":"Any root npm script change other than the synthetic CLI inclusion.","exceptionAllowed":["root_test_script_studio_inclusion","root_typecheck_script_studio_inclusion"],"exceptionScope":"Only these two script value changes in package.json. The script set is unchanged.","file":"package.json","scriptChanges":[{"script":"test","before":"node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\"","after":"node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio"},{"script":"typecheck","before":"tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json","after":"tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json"}]},{"denied":"child_process_spawn","deniedScope":"Starting any child process.","exceptionAllowed":["studio_electron_launch_tests"],"exceptionScope":"Only Playwright under apps/studio/test/e2e launching Phantom Studio (unpackaged Electron or the locally packaged app), run by the human. Product code never starts a process.","paths":["apps/studio/test/e2e/**"]}];
+ const UI_EXCEPTION_DENIED=['ui','dependency_addition','package_lock_change','package_json_non_script_change','ci_workflow_or_root_test_script_integration','root_npm_script_change_beyond_synthetic_cli_inclusion','child_process_spawn'];
++// The Phantom Studio client UI code-only authorization was RETIRED by the Core Generator code-only migration
++// (Stage 1, 2026-11-08): byte-identical fixture with a fixed SHA-256. Its seven exceptions stay only in this frozen record.
++const FROZEN_UI_POLICY=path.join(ROOT,'tools/prep/fixtures/phantom-studio-client-ui-code-only-prep-policy.json');
++const FROZEN_UI_POLICY_SHA256='ac73b5386675c997fe46aca38f5e0d56784b8b433ce028b9b1a87a33f35ab98c';
++const frozenUi=()=>JSON.parse(fs.readFileSync(FROZEN_UI_POLICY,'utf8'));
++function uib(p){
++  p.phase='phantom-studio-client-ui-code-only';p.productImplementationAuthorized=true;p.implementationAuthorizationScope='PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY';
++  p.implementationAuthorizationBasis=structuredClone(UI_BASIS);p.implementationAllowed=[...UI_ALLOWED];p.implementationDenied=[...UI_DENIED];p.implementationDeniedExceptions=structuredClone(UI_EXCEPTIONS);
++}
++const fromUi=fn=>p=>{uib(p);fn(p);};
++// In-memory probe with the checker's own matchers: a policy is accepted only if it is the live scope exactly
++// (authorizationMatchesPolicy). retiredAuthorizationMatches only recognises frozen records and never grants anything.
++const asPolicy=fn=>{const p=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));fn(p);return p;};
++const matchesAny=p=>authorizationMatchesPolicy(p)||retiredAuthorizationMatches(p);
++// Current state: CORE_GENERATOR_CODE_ONLY (Stage 1, basis = reviewed design commit 568fb59). 18 Allowed, 81 + 13 Denied,
++// 3 phase-bound exceptions. Generated code is data only: never executed, imported or evaluated.
++const CG_EXCEPTION_ITEMS=['candidate_generator_interface','candidate_generator_input_validation','candidate_generator_deterministic_transformation','candidate_generator_artifact_manifest','candidate_generator_provenance','candidate_generator_independence_checks','candidate_generator_admission_decision','candidate_reference_fixture_authoring','candidate_generator_unit_tests','generator_test_tempdir_io'];
++const CG_ALLOWED=['authorization_policy_migration','previous_policy_freezing',...CG_EXCEPTION_ITEMS.slice(0,8),'verifier_core_public_api_consumption',...CG_EXCEPTION_ITEMS.slice(8),'root_test_script_generator_inclusion','root_typecheck_script_generator_inclusion','candidate_generator_documentation','next_human_gate_proposal_documentation','kiro_development_evidence'];
++const CG_ADDED_DENIED=['generated_candidate_execution','generated_candidate_import_or_evaluation','reference_fixture_execution','generator_model_or_api_connectivity','reference_source_copy_as_generated_candidate','independence_claim_from_digest_only','generator_input_outside_declared_fixtures','generator_write_outside_test_tempdir','candidate_admission_as_execution_permission','generated_candidate_promotion_to_verified_or_shareable','apps_studio_change','packaging_or_distribution','protected_or_ignored_path_access'];
++const CG_DENIED=[...UI_DENIED,...CG_ADDED_DENIED];
++const CG_BASIS={coreDesignProposalCommit:'568fb59957d94d6686fcb1e757d6bffbbea9cdb0',authorizedBy:'human',date:'2026-11-08'};
++const CG_TEST_BEFORE=UI_SCRIPT_CHANGES[0].after,CG_TYPECHECK_BEFORE=UI_SCRIPT_CHANGES[1].after;
++const CG_SCRIPT_CHANGES=[
++  {script:'test',before:CG_TEST_BEFORE,after:CG_TEST_BEFORE+' && node --test "packages/candidate-generator/test/**/*.test.ts"'},
++  {script:'typecheck',before:CG_TYPECHECK_BEFORE,after:CG_TYPECHECK_BEFORE+' && tsc -p packages/candidate-generator/tsconfig.json'},
++];
++const CG_EXCEPTIONS=[
++  {denied:'candidate_generator',deniedScope:'Any Candidate Generator.',exceptionAllowed:CG_EXCEPTION_ITEMS,
++    exceptionScope:'Deterministic Candidate Generator code under packages/candidate-generator only. Inputs are the hand-written synthetic fixtures under packages/candidate-generator/fixtures; outputs are written only to test temporary directories. Generated files and reference fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM. Admission is a data decision and never a permission to execute.',
++    paths:['packages/candidate-generator/**']},
++  {denied:'ci_workflow_or_root_test_script_integration',deniedScope:'Any CI workflow change and any root npm script change that adds tests or type checks to CI.',
++    exceptionAllowed:['root_test_script_generator_inclusion','root_typecheck_script_generator_inclusion'],
++    exceptionScope:'Only these two script value changes in package.json (append only). Workflows stay unchanged.',file:'package.json',scriptChanges:CG_SCRIPT_CHANGES},
++  {denied:'root_npm_script_change_beyond_synthetic_cli_inclusion',deniedScope:'Any root npm script change other than the synthetic CLI inclusion.',
++    exceptionAllowed:['root_test_script_generator_inclusion','root_typecheck_script_generator_inclusion'],
++    exceptionScope:'Only these two script value changes in package.json (append only). The script set is unchanged.',file:'package.json',scriptChanges:CG_SCRIPT_CHANGES},
++];
++const CG_PACKAGE_LOCK_SHA256='1a7a0066a19f5701aa89e779ef7444a9cb8e956579762d5132799932682f0795';
++// Static boundary for the newly opened path: generator source and tests may not start processes, open the network, load
++// or evaluate code at run time, read the environment or the home directory, or name protected / ignored locations.
++const CG_FORBIDDEN=[/\bchild_process\b/,/node:(net|http|https|http2|dgram|dns|tls|vm|worker_threads|cluster|inspector)\b/,/\bfetch\s*\(/,/\bXMLHttpRequest\b/,/\bWebSocket\b/,/\beval\s*\(/,/\bnew\s+Function\b/,/\bimport\s*\(/,/\brequire\s*\(/,/\bprocess\.(env|binding|dlopen|kill)\b/,/\bhomedir\s*\(/,/\.phantom-private|\.prep-private|candy-bundle|\.ssh\b|\.aws\b/,/\blimactl\b/];
++function generatorBoundaryViolations(source){return CG_FORBIDDEN.filter(r=>r.test(source)).map(String);}
++function generatorFiles(dir){
++  const out=[];if(!fs.existsSync(dir))return out;
++  for(const e of fs.readdirSync(dir,{withFileTypes:true})){
++    const p=path.join(dir,e.name);
++    assert.ok(!e.isSymbolicLink(),`symlink under packages/candidate-generator: ${e.name}`);
++    if(e.isDirectory())out.push(...generatorFiles(p));else out.push(p);
++  }
++  return out;
++}
+ test('B2 real readiness keeps every spawn, limactl / VM / smoke execution, gate enablement, guest execution, network, production ledger writes, P2+ and Measured Verification denied',()=>{
+   for(const item of ['child_process_spawn','lima_invocation','real_lima_transport_execution','vm_lifecycle_execution','real_execution_gate_enablement','one_vm_smoke_execution','full_probe_execution','guest_execution','network_access','production_private_ledger_write','node_runtime_execution','node_runtime_download','runner_agent','measured_pass','measured_verification_enablement','measured_evidence_generation_or_change','b2_product_implementation_beyond_real_readiness'])
+     assert.ok(RR_DENIED.includes(item),item);
+@@ -475,17 +526,17 @@ test('B2 real readiness keeps every spawn, limactl / VM / smoke execution, gate
+   for(const item of [...P1A_ALLOWED,...P1BD_ALLOWED,...P1C_ALLOWED].filter(x=>!['task_b_traceability','kiro_development_evidence','task_b_design_alignment','test_tempdir_ledger_io','real_runtime_archive_offline_read'].includes(x)))
+     assert.ok(!RR_ALLOWED.includes(item),item);
+ });
+-test('current state: the Phantom Studio client UI code-only authorization (Policy v2) is recognised exactly',()=>{
++test('current state: the Core Generator code-only authorization (Stage 1) is recognised exactly',()=>{
+   const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
+-  assert.equal(policy.phase,'phantom-studio-client-ui-code-only');assert.equal(policy.productImplementationAuthorized,true);
+-  assert.equal(policy.implementationAuthorizationScope,'PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY');
+-  assert.deepEqual(policy.implementationAuthorizationBasis,UI_BASIS);
+-  assert.deepEqual(policy.implementationAllowed,UI_ALLOWED);
+-  assert.deepEqual(policy.implementationDenied,UI_DENIED);
+-  assert.deepEqual(policy.implementationDeniedExceptions,UI_EXCEPTIONS);
++  assert.equal(policy.phase,'core-generator-code-only');assert.equal(policy.productImplementationAuthorized,true);
++  assert.equal(policy.implementationAuthorizationScope,'CORE_GENERATOR_CODE_ONLY');
++  assert.deepEqual(policy.implementationAuthorizationBasis,CG_BASIS);
++  assert.deepEqual(policy.implementationAllowed,CG_ALLOWED);
++  assert.deepEqual(policy.implementationDenied,CG_DENIED);
++  assert.deepEqual(policy.implementationDeniedExceptions,CG_EXCEPTIONS);
+   assert.equal(policy.schemaVersion,1);assert.equal(policy.minimumNodeMajor,22);assert.equal(policy.newWorkspaceMcpServersAllowed,false);
+   assert.deepEqual(policy.baselineSha256,{'docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md':'8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05','docs/baseline/phantom-repro-product-quality-baseline-v1.md':'ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605'});
+-  for(const f of [frozenP1a(),frozenP1bd(),frozenP1c(),frozenRr(),frozenPs(),frozenAb(),frozenOs(),frozenPo(),frozenDo(),frozenLh(),frozenEp(),frozenSc(),frozenSw(),frozenEe(),frozenCp(),frozenSp(),frozenCi()])for(const k of ['schemaVersion','minimumNodeMajor','newWorkspaceMcpServersAllowed','baselineSha256'])assert.deepEqual(policy[k],f[k],k);
++  for(const f of [frozenP1a(),frozenP1bd(),frozenP1c(),frozenRr(),frozenPs(),frozenAb(),frozenOs(),frozenPo(),frozenDo(),frozenLh(),frozenEp(),frozenSc(),frozenSw(),frozenEe(),frozenCp(),frozenSp(),frozenCi(),frozenUi()])for(const k of ['schemaVersion','minimumNodeMajor','newWorkspaceMcpServersAllowed','baselineSha256'])assert.deepEqual(policy[k],f[k],k);
+   assert.equal(checkPreparation().ok,true);
+ });
+ test('synthetic CLI CI integration: the 59 earlier denied items are kept in order; the single exception is exact and leaves no Allowed / Denied contradiction',()=>{
+@@ -634,53 +685,54 @@ test('Phantom Studio client UI: package.json, apps/studio/package.json, the lock
+   }
+   assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'.github/workflows/verify.yml'))).digest('hex'),CI_VERIFY_WORKFLOW_SHA256);
+ });
+-test('Phantom Studio client UI authorization is accepted only as an exact match: every exception removed, widened, re-targeted, duplicated or moved is rejected',t=>{
++test('Phantom Studio client UI authorization (retired) stays rejected with every injection, including its seven exceptions (no widening, no carry-over, no fallback)',t=>{
++  rejects(t,d=>update(d,'prep-policy.json',uib),'preparation_scope_changed');
+   for(const item of ['network_access','child_process_spawn','runner_agent','runner_adapter_execution','candidate_generator','measured_pass','sharing','git_push','ci_workflow_change','dependency_outside_approved_list','synthetic_cli_tests','root_npm_test_script_synthetic_cli_inclusion'])
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAllowed.push(item);}),'preparation_scope_changed');
+-  for(const item of UI_DENIED)
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);}),'preparation_scope_changed');
+-  for(const item of UI_ALLOWED)
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{delete p.implementationDeniedExceptions;}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions=[];}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions=structuredClone(CI_EXCEPTIONS);}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions.push(...structuredClone(CI_EXCEPTIONS));}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions.reverse();}),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAllowed.push(item);})),'preparation_scope_changed');
++  for(const item of UI_DENIED)assert.equal(matchesAny(asPolicy(fromUi(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);}))),false,item);
++  for(const item of UI_ALLOWED)assert.equal(matchesAny(asPolicy(fromUi(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);}))),false,item);
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!=='network_access');})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!=='studio_react_renderer');})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{delete p.implementationDeniedExceptions;})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions=[];})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions=structuredClone(CI_EXCEPTIONS);})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions.push(...structuredClone(CI_EXCEPTIONS));})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions.reverse();})),'preparation_scope_changed');
+   // Each of the seven exceptions: removed, duplicated, re-targeted, widened.
+   for(let i=0;i<UI_EXCEPTIONS.length;i++){
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions.splice(i,1);}),'preparation_scope_changed');
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));}),'preparation_scope_changed');
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[i].denied='network_access';}),'preparation_scope_changed');
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('runner_adapter_execution');}),'preparation_scope_changed');
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';}),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions.splice(i,1);})),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));})),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[i].denied='network_access';})),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('runner_adapter_execution');})),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';})),'preparation_scope_changed');
+   }
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[0].paths=['**'];}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[1].devDependencies.jsdom='31.0.0';}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[1].devDependencies.electron='46.0.0';}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[2].registry='https://example.invalid/';}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[3].after.push('tools/anything');}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[4].scriptChanges[0].after+=' && node tools/anything.mjs';}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[5].scriptChanges.push({script:'test:b1',before:'node --test tools/b1/test/',after:'node --test tools/'});}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDeniedExceptions[6].paths=['apps/studio/**'];}),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[0].paths=['**'];})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[1].devDependencies.jsdom='31.0.0';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[1].devDependencies.electron='46.0.0';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[2].registry='https://example.invalid/';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[3].after.push('tools/anything');})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[4].scriptChanges[0].after+=' && node tools/anything.mjs';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[5].scriptChanges.push({script:'test:b1',before:'node --test tools/b1/test/',after:'node --test tools/'});})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions[6].paths=['apps/studio/**'];})),'preparation_scope_changed');
+   // The exceptions cannot be carried into, or added to, any other authorization.
+   for(const build of [cib,spb,cpb,finalization])
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{const e=p.implementationDeniedExceptions;build(p);p.implementationDeniedExceptions=e;}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{const e=p.implementationDeniedExceptions;CLOSED(p);p.phase='task-b-design';p.implementationDeniedExceptions=e;}),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{const e=p.implementationDeniedExceptions;build(p);p.implementationDeniedExceptions=e;})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{const e=p.implementationDeniedExceptions;CLOSED(p);p.phase='task-b-design';p.implementationDeniedExceptions=e;})),'preparation_scope_changed');
+   for(const scope of ['PHANTOM_STUDIO_CLIENT_UI','PHANTOM_STUDIO_CLIENT_UI_ONLY','SYNTHETIC_CLI_CI_INTEGRATION_CODE_ONLY','WORKING_APPLICATION_INTEGRATION_PLANNING_ONLY'])
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAuthorizationScope=scope;}),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAuthorizationScope=scope;})),'preparation_scope_changed');
+   for(const phase of ['phantom-studio-client-ui','synthetic-cli-ci-integration-code-only','task-b-unknown'])
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.phase=phase;}),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.phase=phase;})),'preparation_scope_changed');
+   for(const basis of [CI_BASIS,SP_BASIS,{...UI_BASIS,...CI_BASIS}])
+-    rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAuthorizationBasis={...basis};}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAuthorizationBasis.syntheticCliCiVerifiedCommit='545097c490f54d5f56b3a82a7cd7b08e429663fb';}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAuthorizationBasis.date='2026-11-08';}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAllowed=[...p.implementationAllowed].reverse();}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDenied=[...p.implementationDenied].reverse();}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationDenied.push('extra_denied_item');}),'preparation_scope_changed');
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.productImplementationAuthorized=false;}),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAuthorizationBasis={...basis};})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAuthorizationBasis.syntheticCliCiVerifiedCommit='545097c490f54d5f56b3a82a7cd7b08e429663fb';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAuthorizationBasis.date='2026-11-08';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAllowed=[...p.implementationAllowed].reverse();})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDenied=[...p.implementationDenied].reverse();})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDenied.push('extra_denied_item');})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.productImplementationAuthorized=false;})),'preparation_scope_changed');
+   // Union with the previous scope is rejected.
+-  rejects(t,d=>update(d,'prep-policy.json',p=>{p.implementationAllowed=[...new Set([...UI_ALLOWED,...CI_ALLOWED])];}),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAllowed=[...new Set([...UI_ALLOWED,...CI_ALLOWED])];})),'preparation_scope_changed');
+ });
+ test('the synthetic CLI CI integration code-only authorization is frozen with a fixed SHA-256 and recorded exactly as retired (with its own exception only)',()=>{
+   assert.equal(createHash('sha256').update(fs.readFileSync(FROZEN_CI_POLICY)).digest('hex'),FROZEN_CI_POLICY_SHA256);
+@@ -1342,3 +1394,143 @@ test('concurrent checks are read-only and repeatable',async t=>{
+   })));
+   assert.deepEqual(results,[0,0,0,0]);assert.deepEqual(fs.readFileSync(target),before);
+ });
++
++test('Core Generator: 81 earlier denied items kept in order, 13 appended; 18 allowed; 3 exact exceptions; no execution, model, network, Runner, Studio or measured permission',()=>{
++  assert.equal(UI_DENIED.length,81);assert.equal(CG_DENIED.length,94);
++  assert.deepEqual(CG_DENIED.slice(0,81),UI_DENIED);assert.deepEqual(CG_DENIED.slice(81),CG_ADDED_DENIED);
++  assert.equal(new Set(CG_DENIED).size,94);
++  assert.equal(CG_ALLOWED.length,18);assert.equal(new Set(CG_ALLOWED).size,18);
++  for(const item of CG_ALLOWED)assert.ok(!CG_DENIED.includes(item),item);
++  // Only three exceptions; candidate_generator stays denied outside packages/candidate-generator/**.
++  assert.deepEqual(CG_EXCEPTIONS.map(e=>e.denied),['candidate_generator','ci_workflow_or_root_test_script_integration','root_npm_script_change_beyond_synthetic_cli_inclusion']);
++  for(const e of CG_EXCEPTIONS){assert.ok(CG_DENIED.includes(e.denied),e.denied);for(const a of e.exceptionAllowed)assert.ok(CG_ALLOWED.includes(a),a);}
++  assert.deepEqual(CG_EXCEPTIONS[0].paths,['packages/candidate-generator/**']);
++  // Every allowed item that touches a denied area is named by exactly one exception group.
++  assert.deepEqual(CG_ALLOWED.filter(x=>/generator|reference|script/.test(x)&&x!=='candidate_generator_documentation').sort(),[...CG_EXCEPTION_ITEMS,'root_test_script_generator_inclusion','root_typecheck_script_generator_inclusion'].sort());
++  // No Studio exception is carried over.
++  for(const e of UI_EXCEPTIONS)for(const a of e.exceptionAllowed)assert.ok(!CG_ALLOWED.includes(a),a);
++  for(const name of ['ui','dependency_addition','package_lock_change','package_json_non_script_change','child_process_spawn'])assert.ok(!CG_EXCEPTIONS.some(e=>e.denied===name),name);
++  // Script changes: one append each to the current values; nothing removed, no other script.
++  assert.deepEqual(CG_SCRIPT_CHANGES.map(c=>c.script),['test','typecheck']);
++  assert.equal(CG_SCRIPT_CHANGES[0].after.slice(CG_TEST_BEFORE.length),' && node --test "packages/candidate-generator/test/**/*.test.ts"');
++  assert.equal(CG_SCRIPT_CHANGES[1].after.slice(CG_TYPECHECK_BEFORE.length),' && tsc -p packages/candidate-generator/tsconfig.json');
++  for(const c of CG_SCRIPT_CHANGES)assert.ok(c.after.startsWith(c.before),c.script);
++  // No allowed item names an execution, process, network, model, Runner, VM, measured, share, packaging or push capability.
++  for(const item of CG_ALLOWED)assert.ok(!/execution|_spawn|process|invocation|enablement|network|model|api_conn|runner|lima|vm_|measured|shar|publish|packag|push|merge|studio|ui_/.test(item),item);
++  for(const item of ['candidate_generator','automatic_phantom_generation','generated_candidate_execution','generated_candidate_import_or_evaluation','reference_fixture_execution','generator_model_or_api_connectivity','reference_source_copy_as_generated_candidate','independence_claim_from_digest_only','child_process_spawn','network_access','runner_agent','runner_controller_integration','runner_adapter_execution','in_process_candidate_or_target_execution','lima_invocation','vm_lifecycle_execution','measured_pass','real_os_verified_evidence_generation','task_a_verifier_or_contract_change','sharing','dependency_addition','package_lock_change','ui','apps_studio_change','packaging_or_distribution','git_push','pr_merge','protected_or_ignored_path_access','ci_workflow_change'])
++    assert.ok(CG_DENIED.includes(item),item);
++});
++test('Core Generator: package.json, the lockfile, verify.yml and apps/studio/package.json stay unchanged except the two recorded script appends; the generator has no package.json',()=>{
++  const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
++  if(policy.phase!=='core-generator-code-only')return; // only while this scope is live
++  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
++  const {scripts,workspaces,...rest}=pkg;const {workspaces:_w,...baseRest}=CI_PACKAGE_JSON_NON_SCRIPT;
++  assert.deepEqual(rest,baseRest);assert.deepEqual(workspaces,UI_WORKSPACES_AFTER);
++  assert.deepEqual(Object.keys(scripts).sort(),['test','test:b1','test:b2-entry','typecheck']);
++  for(const c of CG_SCRIPT_CHANGES)assert.ok([c.before,c.after].includes(scripts[c.script]),c.script);
++  for(const [name,value] of Object.entries(CI_OTHER_SCRIPTS))assert.equal(scripts[name],value,name);
++  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'package-lock.json'))).digest('hex'),CG_PACKAGE_LOCK_SHA256);
++  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'.github/workflows/verify.yml'))).digest('hex'),CI_VERIFY_WORKFLOW_SHA256);
++  const sp=JSON.parse(fs.readFileSync(path.join(ROOT,'apps/studio/package.json'),'utf8'));
++  assert.deepEqual(sp.dependencies,UI_DEPENDENCIES);assert.deepEqual(sp.devDependencies,UI_DEV_DEPENDENCIES);
++  assert.equal(fs.existsSync(path.join(ROOT,'packages/candidate-generator/package.json')),false);
++  assert.equal(fs.existsSync(path.join(ROOT,'packages/candidate-generator/node_modules')),false);
++});
++test('Core Generator: the static boundary scanner rejects processes, network, run-time code loading, environment, home and protected paths',()=>{
++  for(const bad of ["import { spawn } from 'node:child_process';","import net from 'node:net';","await fetch('https://example.invalid/');",
++    "eval(code);","const f=new Function('return 1');","await import(candidatePath);","const m=require('./generated.js');",
++    "const k=process.env.SECRET;","os.homedir()","fs.readFileSync('.phantom-private/x')","fs.readdirSync('candy-bundle')",
++    "path.join(home,'.ssh','id_ed25519')","run('limactl')","import vm from 'node:vm';","new Worker(x); import 'node:worker_threads';"])
++    assert.ok(generatorBoundaryViolations(bad).length>0,bad);
++  for(const ok of ["import { createHash } from 'node:crypto';","import fs from 'node:fs';","import { validateCandidate } from '../../verifier-core/src/index.ts';",
++    "fs.mkdtempSync(path.join(os.tmpdir(),'phantom-generator-test-'));","const text=JSON.stringify(manifest);"])
++    assert.deepEqual(generatorBoundaryViolations(ok),[],ok);
++});
++test('Core Generator: every file under packages/candidate-generator passes the static boundary and no symlink exists there',()=>{
++  const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
++  if(policy.phase!=='core-generator-code-only')return; // only while this scope is live
++  for(const file of generatorFiles(path.join(ROOT,'packages/candidate-generator'))){
++    const rel=path.relative(ROOT,file);
++    if(!/\.(ts|mts|cts|js|mjs|cjs)$/.test(file))continue;
++    assert.deepEqual(generatorBoundaryViolations(fs.readFileSync(file,'utf8')),[],rel);
++  }
++});
++test('Core Generator authorization is accepted only as an exact match: every exception removed, widened, re-targeted, duplicated or moved is rejected',t=>{
++  for(const item of ['generated_candidate_execution','child_process_spawn','network_access','runner_agent','runner_adapter_execution','automatic_phantom_generation','generator_model_or_api_connectivity','measured_pass','sharing','git_push','dependency_addition','studio_react_renderer','studio_electron_launch_tests','studio_macos_packaging_local','ui'])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed.push(item);})),false);
++  // Every single removal, checked in memory with the checker's own matcher (CI gives this file 60 s).
++  for(const item of CG_DENIED)assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false,item);
++  for(const item of CG_ALLOWED)assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false,item);
++  // Representative removals through the full file-based check.
++  for(const item of ['candidate_generator','generated_candidate_execution','child_process_spawn','network_access','apps_studio_change','protected_or_ignored_path_access'])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false);
++  for(const item of ['candidate_generator_independence_checks','generator_test_tempdir_io'])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false);
++  assert.equal(matchesAny(asPolicy(p=>{delete p.implementationDeniedExceptions;})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=[];})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=structuredClone(UI_EXCEPTIONS);})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(...structuredClone(UI_EXCEPTIONS));})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.reverse();})),false);
++  for(let i=0;i<CG_EXCEPTIONS.length;i++){
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.splice(i,1);})),false);
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));})),false);
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].denied='child_process_spawn';})),false);
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('generated_candidate_execution');})),false);
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';})),false);
++  }
++  for(const paths of [['**'],['packages/**'],['packages/candidate-generator/**','apps/studio/**'],['packages/verifier-core/**'],['packages/candidate-generator/../runner-controller/**']])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[0].paths=paths;})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[0].exceptionAllowed.push('automatic_phantom_generation');})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[1].scriptChanges[0].after+=' && node tools/anything.mjs';})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[2].scriptChanges.push({script:'test:b1',before:'node --test tools/b1/test/',after:'node --test tools/'});})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[1].file='.github/workflows/verify.yml';})),false);
++  for(const build of [uib,cib,spb,cpb,finalization])
++    assert.equal(matchesAny(asPolicy(p=>{const e=p.implementationDeniedExceptions;build(p);p.implementationDeniedExceptions=e;})),false);
++  assert.equal(matchesAny(asPolicy(p=>{const e=p.implementationDeniedExceptions;CLOSED(p);p.phase='task-b-design';p.implementationDeniedExceptions=e;})),false);
++  for(const scope of ['CORE_GENERATOR','CORE_GENERATOR_ONLY','CORE_GENERATOR_EXECUTION','CORE_SHARE_RECEIVE_CODE_ONLY','PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY'])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationScope=scope;})),false);
++  for(const phase of ['core-generator','core-share-receive-code-only','phantom-studio-client-ui-code-only'])
++    assert.equal(matchesAny(asPolicy(p=>{p.phase=phase;})),false);
++  for(const basis of [UI_BASIS,CI_BASIS,{...CG_BASIS,...UI_BASIS}])
++    assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis={...basis};})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis.coreDesignProposalCommit='9cb9a77000000000000000000000000000000000';})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis.date='2026-11-09';})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=[...p.implementationAllowed].reverse();})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied=[...p.implementationDenied].reverse();})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied.push('extra_denied_item');})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.productImplementationAuthorized=false;})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=[...new Set([...CG_ALLOWED,...UI_ALLOWED])];})),false);
++  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=[...p.implementationDeniedExceptions,...structuredClone(UI_EXCEPTIONS)];p.implementationAllowed=[...new Set([...CG_ALLOWED,...UI_ALLOWED])];})),false);
++  // Representative cases through the full file-based check.
++  for(const fn of [p=>{p.implementationAllowed.push('generated_candidate_execution');},p=>{p.implementationAllowed.push('studio_electron_launch_tests');},
++    p=>{delete p.implementationDeniedExceptions;},p=>{p.implementationDeniedExceptions[0].paths=['**'];},
++    p=>{p.implementationDeniedExceptions[0].exceptionAllowed.push('automatic_phantom_generation');},
++    p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));},
++    p=>{p.implementationDeniedExceptions[1].scriptChanges[0].after+=' && node tools/anything.mjs';},
++    p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';},p=>{p.productImplementationAuthorized=false;},
++    p=>{const e=p.implementationDeniedExceptions;uib(p);p.implementationDeniedExceptions=e;}])
++    rejects(t,d=>update(d,'prep-policy.json',fn),'preparation_scope_changed');
++});
++test('the Phantom Studio client UI code-only authorization is frozen with a fixed SHA-256 and recorded exactly as retired (with its own exceptions only)',()=>{
++  assert.equal(createHash('sha256').update(fs.readFileSync(FROZEN_UI_POLICY)).digest('hex'),FROZEN_UI_POLICY_SHA256);
++  const f=frozenUi();
++  assert.equal(f.phase,'phantom-studio-client-ui-code-only');assert.equal(f.implementationAuthorizationScope,'PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY');
++  assert.deepEqual(f.implementationAuthorizationBasis,UI_BASIS);assert.deepEqual(f.implementationAllowed,UI_ALLOWED);assert.deepEqual(f.implementationDenied,UI_DENIED);
++  assert.deepEqual(f.implementationDeniedExceptions,UI_EXCEPTIONS);
++  assert.equal(retiredAuthorizationMatches(f),true);assert.equal(authorizationMatchesPolicy(f),false);
++  assert.equal(retiredAuthorizationMatches({...f,implementationDeniedExceptions:CG_EXCEPTIONS}),false);
++  const {implementationDeniedExceptions:_e,...noException}=f;assert.equal(retiredAuthorizationMatches(noException),false);
++});
++test('re-enabling the Phantom Studio client UI code-only authorization is rejected (exact copy, byte-identical fixture, widened or unioned)',t=>{
++  rejects(t,d=>update(d,'prep-policy.json',uib),'preparation_scope_changed');
++  rejects(t,d=>fs.copyFileSync(FROZEN_UI_POLICY,path.join(d,'prep-policy.json')),'preparation_scope_changed');
++  for(const item of CG_ALLOWED.filter(x=>!UI_ALLOWED.includes(x)))assert.equal(matchesAny(asPolicy(fromUi(p=>{p.implementationAllowed.push(item);}))),false,item);
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAllowed.push('candidate_generator_interface');})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationAuthorizationScope='CORE_GENERATOR_CODE_ONLY';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions=structuredClone(CG_EXCEPTIONS);})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromUi(p=>{p.implementationDeniedExceptions.push(...structuredClone(CG_EXCEPTIONS));})),'preparation_scope_changed');
++  for(const from of [fromUi,fromCi,fromSp])
++    rejects(t,d=>update(d,'prep-policy.json',from(p=>{p.implementationAllowed=[...CG_ALLOWED];p.implementationDenied=[...CG_DENIED];p.implementationDeniedExceptions=structuredClone(CG_EXCEPTIONS);})),'preparation_scope_changed');
++});
+diff --git a/tools/prep/fixtures/phantom-studio-client-ui-code-only-prep-policy.json b/tools/prep/fixtures/phantom-studio-client-ui-code-only-prep-policy.json
+new file mode 100644
+index 0000000..f99bddd
+--- /dev/null
++++ b/tools/prep/fixtures/phantom-studio-client-ui-code-only-prep-policy.json
+@@ -0,0 +1,267 @@
++{
++  "schemaVersion": 1,
++  "phase": "phantom-studio-client-ui-code-only",
++  "productImplementationAuthorized": true,
++  "implementationAuthorizationScope": "PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY",
++  "implementationAuthorizationBasis": {
++    "syntheticCliCiVerifiedCommit": "f52cad0dfe863fa520cb6dd9b0e60703529ffb31",
++    "authorizedBy": "human",
++    "date": "2026-11-07"
++  },
++  "implementationAllowed": [
++    "authorization_policy_migration",
++    "previous_policy_freezing",
++    "studio_electron_main_process",
++    "studio_preload_typed_ipc",
++    "studio_react_renderer",
++    "studio_design_system",
++    "studio_screens",
++    "studio_approved_assets",
++    "studio_state_driven_animation",
++    "studio_local_settings_persistence",
++    "synthetic_bundle_read_adapter",
++    "runner_adapter_interface_only",
++    "studio_unit_component_ipc_tests",
++    "studio_accessibility_tests",
++    "studio_electron_launch_tests",
++    "studio_visual_review_screenshots",
++    "studio_macos_packaging_local",
++    "root_workspace_registration_apps_studio",
++    "approved_dependency_installation_by_human",
++    "root_test_script_studio_inclusion",
++    "root_typecheck_script_studio_inclusion",
++    "studio_documentation",
++    "next_human_gate_proposal_documentation",
++    "kiro_development_evidence",
++    "test_tempdir_ledger_io",
++    "studio_target_conditions_explicit_save"
++  ],
++  "implementationDenied": [
++    "runner_agent",
++    "full_runner_execution_engine",
++    "child_process_spawn",
++    "lima_invocation",
++    "real_lima_transport_execution",
++    "vm_lifecycle_execution",
++    "network_access",
++    "guest_execution",
++    "node_runtime_download",
++    "node_runtime_execution",
++    "production_target_execution",
++    "real_user_project_execution",
++    "production_private_ledger_write",
++    "real_execution_gate_enablement",
++    "one_vm_smoke_execution",
++    "full_probe_execution",
++    "b2_entry_probe_execution",
++    "measured_pass",
++    "measured_verification_enablement",
++    "measured_evidence_generation_or_change",
++    "aws",
++    "git_push",
++    "pr_merge",
++    "candidate_generator",
++    "automatic_phantom_generation",
++    "engagement_extractor_implementation",
++    "observation_extractor_registry_implementation",
++    "runrecord_full_acquisition",
++    "dependency_materialization_pipeline",
++    "sharing",
++    "ui",
++    "github_integration_product_feature",
++    "public_verification_summary_generation",
++    "real_world_bug_e2e",
++    "b2_p2_and_later_execution_features",
++    "os_process_binding_execution",
++    "trust_anchor_or_signing_key_generation",
++    "actual_process_signal_delivery",
++    "actual_os_process_lifecycle_testing",
++    "approved_os_adapter_registration",
++    "production_capability_enablement",
++    "production_vm_config_write",
++    "trusted_wall_clock_enablement",
++    "production_ownership_journal_write",
++    "os_lifecycle_harness_execution_enablement",
++    "real_os_verified_evidence_generation",
++    "real_os_verified_evidence_issuance",
++    "ci_real_os_job_execution",
++    "trusted_human_key_enablement",
++    "actual_signal_zero_probe",
++    "real_os_binding_execution_enablement",
++    "real_os_primitive_release",
++    "repository_settings_change",
++    "cli_runner_recorded_minting",
++    "in_process_candidate_or_target_execution",
++    "task_a_verifier_or_contract_change",
++    "synthetic_evidence_promotion_to_measured",
++    "runner_controller_integration",
++    "ci_workflow_or_root_test_script_integration",
++    "ci_workflow_change",
++    "root_npm_script_set_change",
++    "root_npm_script_change_beyond_synthetic_cli_inclusion",
++    "package_json_non_script_change",
++    "dependency_addition",
++    "package_lock_change",
++    "renderer_verdict_generation",
++    "renderer_evidence_mutation",
++    "renderer_node_integration",
++    "renderer_arbitrary_command_execution",
++    "ipc_unlisted_or_unvalidated_channel",
++    "external_navigation_or_remote_content",
++    "file_access_outside_user_selected_bundle_settings_or_saved_draft",
++    "runner_adapter_execution",
++    "ui_backend_operation_simulation",
++    "unapproved_or_generated_asset_substitution",
++    "auto_update",
++    "telemetry_or_crash_report_upload",
++    "developer_id_signing_or_notarization",
++    "installer_publication_or_release_upload",
++    "dependency_outside_approved_list",
++    "studio_ci_electron_e2e_without_workflow_gate"
++  ],
++  "implementationDeniedExceptions": [
++    {
++      "denied": "ui",
++      "deniedScope": "Any user interface.",
++      "exceptionAllowed": [
++        "studio_electron_main_process",
++        "studio_preload_typed_ipc",
++        "studio_react_renderer",
++        "studio_design_system",
++        "studio_screens",
++        "studio_approved_assets",
++        "studio_state_driven_animation",
++        "studio_local_settings_persistence",
++        "studio_visual_review_screenshots",
++        "studio_macos_packaging_local",
++        "studio_target_conditions_explicit_save"
++      ],
++      "exceptionScope": "The Phantom Studio Electron client under apps/studio only. The renderer never decides a verdict; unavailable backend operations stay disabled with their reason.",
++      "paths": [
++        "apps/studio/**"
++      ]
++    },
++    {
++      "denied": "dependency_addition",
++      "deniedScope": "Any new dependency.",
++      "exceptionAllowed": [
++        "approved_dependency_installation_by_human"
++      ],
++      "exceptionScope": "Only these exact direct dependencies of apps/studio, installed by the human. Root dependencies are unchanged.",
++      "file": "apps/studio/package.json",
++      "dependencies": {
++        "react": "19.3.1",
++        "react-dom": "19.3.1",
++        "@fontsource/cinzel-decorative": "5.3.0",
++        "@fontsource/cormorant-garamond": "5.3.0",
++        "@fontsource/inter": "5.3.0",
++        "@fontsource/jetbrains-mono": "5.3.0"
++      },
++      "devDependencies": {
++        "electron": "45.2.3",
++        "@types/react": "19.3.0",
++        "@types/react-dom": "19.3.0",
++        "vite": "8.3.6",
++        "@vitejs/plugin-react": "6.2.1",
++        "vitest": "5.1.0",
++        "happy-dom": "21.0.4",
++        "@testing-library/react": "16.3.3",
++        "@testing-library/dom": "10.4.2",
++        "@testing-library/user-event": "14.6.8",
++        "@playwright/test": "1.65.0",
++        "axe-core": "4.14.0",
++        "electron-builder": "26.18.0"
++      }
++    },
++    {
++      "denied": "package_lock_change",
++      "deniedScope": "Any change to package-lock.json.",
++      "exceptionAllowed": [
++        "approved_dependency_installation_by_human"
++      ],
++      "exceptionScope": "Only the change produced by installing the approved apps/studio dependencies. Every installed entry is resolved from the registry with an integrity hash.",
++      "file": "package-lock.json",
++      "registry": "https://registry.npmjs.org/"
++    },
++    {
++      "denied": "package_json_non_script_change",
++      "deniedScope": "Any change to root package.json outside its scripts.",
++      "exceptionAllowed": [
++        "root_workspace_registration_apps_studio"
++      ],
++      "exceptionScope": "Only appending apps/studio to the root workspaces.",
++      "file": "package.json",
++      "field": "workspaces",
++      "before": [
++        "packages/verifier-core",
++        "packages/runner-controller"
++      ],
++      "after": [
++        "packages/verifier-core",
++        "packages/runner-controller",
++        "apps/studio"
++      ]
++    },
++    {
++      "denied": "ci_workflow_or_root_test_script_integration",
++      "deniedScope": "Any CI workflow change and any root npm script change that adds tests or type checks to CI.",
++      "exceptionAllowed": [
++        "root_test_script_studio_inclusion",
++        "root_typecheck_script_studio_inclusion"
++      ],
++      "exceptionScope": "Only these two script value changes in package.json. Workflows stay unchanged.",
++      "file": "package.json",
++      "scriptChanges": [
++        {
++          "script": "test",
++          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\"",
++          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio"
++        },
++        {
++          "script": "typecheck",
++          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json",
++          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json"
++        }
++      ]
++    },
++    {
++      "denied": "root_npm_script_change_beyond_synthetic_cli_inclusion",
++      "deniedScope": "Any root npm script change other than the synthetic CLI inclusion.",
++      "exceptionAllowed": [
++        "root_test_script_studio_inclusion",
++        "root_typecheck_script_studio_inclusion"
++      ],
++      "exceptionScope": "Only these two script value changes in package.json. The script set is unchanged.",
++      "file": "package.json",
++      "scriptChanges": [
++        {
++          "script": "test",
++          "before": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\"",
++          "after": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio"
++        },
++        {
++          "script": "typecheck",
++          "before": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json",
++          "after": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json"
++        }
++      ]
++    },
++    {
++      "denied": "child_process_spawn",
++      "deniedScope": "Starting any child process.",
++      "exceptionAllowed": [
++        "studio_electron_launch_tests"
++      ],
++      "exceptionScope": "Only Playwright under apps/studio/test/e2e launching Phantom Studio (unpackaged Electron or the locally packaged app), run by the human. Product code never starts a process.",
++      "paths": [
++        "apps/studio/test/e2e/**"
++      ]
++    }
++  ],
++  "minimumNodeMajor": 22,
++  "newWorkspaceMcpServersAllowed": false,
++  "baselineSha256": {
++    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
++    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
++  }
++}

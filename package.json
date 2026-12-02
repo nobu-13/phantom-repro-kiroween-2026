@@ -1,0 +1,25 @@
+{
+  "name": "phantom-repro",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "workspaces": [
+    "packages/verifier-core",
+    "packages/runner-controller",
+    "apps/studio"
+  ],
+  "scripts": {
+    "test": "node --test \"packages/verifier-core/test/**/*.test.ts\" \"packages/runner-controller/test/**/*.test.ts\" \"packages/synthetic-cli/test/**/*.test.ts\" && vitest run --root apps/studio && node --test \"packages/candidate-generator/test/**/*.test.ts\"",
+    "typecheck": "tsc -p packages/verifier-core/tsconfig.json && tsc -p packages/runner-controller/tsconfig.json && tsc -p packages/synthetic-cli/tsconfig.json && tsc -p apps/studio/tsconfig.electron.json && tsc -p apps/studio/tsconfig.renderer.json && tsc -p packages/candidate-generator/tsconfig.json",
+    "test:b1": "node --test tools/b1/test/",
+    "test:b2-entry": "node --test tools/b2-entry/test/"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "5.9.3"
+  }
+}

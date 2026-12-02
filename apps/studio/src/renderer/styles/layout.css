@@ -1,0 +1,285 @@
+/* ---------- App shell ---------- */
+.app {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  height: 100vh;
+  isolation: isolate;
+}
+
+.app__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app__main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  /* WP-5 round 4: the scroll bar's space is always reserved, so a state whose content is taller (FAIL with three
+     reason codes) does not move the columns sideways when the bar appears. */
+  scrollbar-gutter: stable;
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  outline: none;
+  /* Focused or scrolled-to elements stay clear of sticky bars. */
+  scroll-padding-top: var(--space-4);
+  scroll-padding-bottom: var(--space-5);
+}
+
+/* Screens with a sticky action bar: keep focused fields above it. */
+/* With the sticky draft bar: a focused field stops above the bar (bar height at 130 % text plus a margin) and,
+   when scrolled from below, keeps its label above it on screen. */
+.app__main:has(.form-actions) {
+  scroll-padding-top: 72px;
+  scroll-padding-bottom: 136px;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+/* ---------- Scenery ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+.backdrop__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop__web {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+}
+
+.backdrop__web--tr {
+  top: 0;
+  right: 0;
+}
+
+.backdrop__tree {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 300px;
+  height: 60vh;
+  opacity: 0.6;
+}
+
+.backdrop__lantern {
+  position: absolute;
+  left: 24px;
+  bottom: 12px;
+  width: 210px;
+  height: 210px;
+  /* Dimmed: with the collapsed sidebar the candles sit next to the content's left edge. */
+  opacity: 0.55;
+}
+
+.backdrop--plain {
+  background: radial-gradient(1200px 600px at 60% 0%, #24103d, var(--color-background));
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-3);
+  background: linear-gradient(180deg, rgba(36, 18, 58, 0.97), rgba(26, 12, 43, 0.97));
+  border-right: 1px solid var(--color-border);
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2) var(--space-3);
+}
+
+.brand__logo {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 0 10px rgba(181, 140, 255, 0.5));
+}
+
+.brand__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: calc(1.45rem * var(--text-scale));
+  color: var(--color-gold);
+  line-height: 1.1;
+}
+
+.sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.sidebar__list li + li {
+  border-top: 1px solid rgba(91, 58, 133, 0.45);
+}
+
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--fs-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease);
+}
+
+.sidebar__item .icon {
+  color: var(--color-text-muted);
+}
+
+.sidebar__item:hover {
+  background: rgba(141, 91, 224, 0.18);
+}
+
+.sidebar__item.is-active {
+  background: linear-gradient(180deg, #8456d6, #6a3cc0);
+  border-color: var(--color-accent);
+  box-shadow: var(--glow-accent);
+  font-weight: 600;
+}
+
+.sidebar__item.is-active .icon {
+  color: var(--color-text);
+}
+
+.sidebar__footnote {
+  margin-top: auto;
+  padding: 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- Screen headers ---------- */
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.screen-header__text {
+  min-width: 0;
+  /* Headings stay left of the moon (centre column) and never run under the labels. */
+  max-width: min(64ch, 52%);
+}
+
+.screen-header__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  flex: none;
+}
+
+.screen-header__status {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(clamp(1.8rem, 1.1rem + 1.4vw, 2.6rem) * var(--text-scale));
+  line-height: 1.05;
+  background: linear-gradient(180deg, #ffe0b0 0%, #f2a85a 55%, #d27a35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 1px rgba(255, 200, 140, 0.2);
+  filter: drop-shadow(0 2px 8px rgba(255, 138, 61, 0.25));
+  outline: none;
+}
+
+.screen-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: calc(clamp(1.7rem, 1.2rem + 0.9vw, 2.1rem) * var(--text-scale));
+  color: var(--color-text);
+  outline: none;
+}
+
+.display-title:focus-visible,
+.screen-title:focus-visible {
+  outline: 3px solid var(--color-focus);
+}
+
+.screen-subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-text);
+  font-size: var(--fs-md);
+  text-shadow: 0 1px 6px rgba(10, 4, 20, 0.9);
+}
+
+:root[data-contrast='high'] .display-title {
+  background: none;
+  color: var(--color-primary);
+  filter: none;
+}
+
+/* ---------- Responsive shell ---------- */
+@media (max-width: 1180px) {
+  :root {
+    --sidebar-width: 76px;
+  }
+
+  .brand__name,
+  .sidebar__item span,
+  .sidebar__footnote {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .sidebar__item {
+    justify-content: center;
+  }
+
+  .app__main {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+
+  .screen-header__text {
+    max-width: 58%;
+  }
+}

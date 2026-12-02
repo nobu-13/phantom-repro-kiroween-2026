@@ -1,0 +1,305 @@
+{
+  "format": "phantom-repro/case-package/v1",
+  "caseId": "candy-counter",
+  "profile": "node-local-process/v1",
+  "source": {
+    "kind": "synthetic_fixture",
+    "synthetic": true,
+    "referenceId": "candy-counter-synthetic",
+    "license": {
+      "spdx": "Apache-2.0"
+    }
+  },
+  "application": {
+    "runEntry": "run-scenario.js",
+    "files": [
+      {
+        "path": "package.json",
+        "sha256": "85b55c39dbd2fe7b5a126878334947f9f1be79bccb0ad54baddd045cbc38fa0f",
+        "size": 317
+      },
+      {
+        "path": "run-scenario.js",
+        "sha256": "ed544ab6c79bced7d13a8e5d87493ab4ad910bbcfe038966a99fe1f58fb28095",
+        "size": 1027
+      },
+      {
+        "path": "trick-or-treat-tally.js",
+        "sha256": "a8c8ebe21660ad02dc3d4604c9bd5dc632d4d490ebf84c9b49ae0f6910f1f207",
+        "size": 762
+      }
+    ]
+  },
+  "dependencies": {
+    "before": {
+      "name": "candy-counter",
+      "version": "1.0.0",
+      "fixturePackageDigest": "sha256:8407b140a331c0e4040f557d36384b802cf3d7a550b174b8bbd50df82d032379",
+      "files": [
+        {
+          "path": "index.js",
+          "sha256": "f76e4da680ce3ae5f5164cb3c4506c377f28d1c907093d0e3e3978f0242a8aa1",
+          "size": 695
+        },
+        {
+          "path": "package.json",
+          "sha256": "3d1632d8c1a1e75eaed0422ff476bbc5db79b1c3f7cf975b7133ab501b7362c9",
+          "size": 208
+        }
+      ]
+    },
+    "after": {
+      "name": "candy-counter",
+      "version": "1.1.0",
+      "fixturePackageDigest": "sha256:92eca79eb025726af2b362a52b066d053b02f1a11188da61dc2e7318c9853b62",
+      "files": [
+        {
+          "path": "index.js",
+          "sha256": "e3f4ca3e99fb4da035ff8d859d300b39fc4869f2c14d275cf5de349d2a8aa141",
+          "size": 639
+        },
+        {
+          "path": "package.json",
+          "sha256": "b6d70748d877d08ca55daeb36ea3a8fa6658bf00ad69174c6a9c604645aee31c",
+          "size": 208
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "scenarioId": "scenario-wrapper-only-candy",
+      "inputDigest": "sha256:c89d66602da4018a4671c406c1bf7dce93953923e1b426792524bd3e942517a8",
+      "items": [
+        {
+          "wrapper": "orange",
+          "candies": [
+            "pumpkin-chew",
+            "bat-caramel",
+            "ghost-mint",
+            "moon-toffee",
+            "owl-cocoa"
+          ]
+        },
+        {
+          "wrapper": "purple",
+          "candies": [
+            "spider-gum",
+            "witch-taffy",
+            "cauldron-fizz",
+            "lantern-drop",
+            "raven-licorice",
+            "comet-crunch",
+            "fog-marshmallow"
+          ]
+        },
+        {
+          "wrapper": "foil"
+        }
+      ]
+    },
+    {
+      "scenarioId": "scenario-plain-bag",
+      "inputDigest": "sha256:98788efe815dcbfde00c0bc1ad240ccd3146afd81d7646c5e35d3c801a9fa68f",
+      "items": [
+        {
+          "wrapper": "orange",
+          "candies": [
+            "pumpkin-chew",
+            "ghost-mint",
+            "owl-cocoa"
+          ]
+        },
+        {
+          "wrapper": "purple",
+          "candies": [
+            "bat-caramel",
+            "spider-gum",
+            "witch-taffy",
+            "moon-toffee"
+          ]
+        }
+      ]
+    }
+  ],
+  "reproContract": {
+    "artifactType": "ReproContract",
+    "schemaVersion": "1",
+    "contractId": "contract-candy-counter-synthetic-reference",
+    "contractVersion": "1.0.0",
+    "mode": {
+      "entry": "bug_reproduction",
+      "requiredAxes": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "notApplicableAxes": []
+    },
+    "scenarios": [
+      {
+        "scenarioId": "scenario-wrapper-only-candy",
+        "trials": {
+          "R0": 3,
+          "R1": 3,
+          "P0": 3,
+          "P1": 3
+        }
+      },
+      {
+        "scenarioId": "scenario-plain-bag",
+        "trials": {
+          "R0": 3,
+          "R1": 3,
+          "P0": 3,
+          "P1": 3
+        }
+      }
+    ],
+    "observables": [
+      {
+        "observableId": "obs-threw",
+        "observableType": "presence",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": {
+          "relation": "EXACT"
+        },
+        "delta": {
+          "policy": "EXACT_CHANGE"
+        },
+        "domain": {
+          "kind": "boolean"
+        },
+        "extractorId": "stdout-json/v1",
+        "disclosure": "safe"
+      },
+      {
+        "observableId": "obs-count",
+        "observableType": "numeric",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": {
+          "relation": "NUMERIC_TOLERANCE",
+          "absTol": 0
+        },
+        "delta": {
+          "policy": "NUMERIC_DELTA_TOLERANCE",
+          "deltaAbsTol": 0
+        },
+        "domain": {
+          "kind": "safe_integer",
+          "min": 0,
+          "max": 1000
+        },
+        "extractorId": "stdout-json/v1",
+        "disclosure": "safe"
+      },
+      {
+        "observableId": "obs-status",
+        "observableType": "categorical",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": {
+          "relation": "ENUM_EQUIVALENCE",
+          "classes": [
+            {
+              "classId": "class-ok",
+              "members": [
+                "ok",
+                "OK"
+              ]
+            },
+            {
+              "classId": "class-error",
+              "members": [
+                "error"
+              ]
+            }
+          ]
+        },
+        "delta": {
+          "policy": "EQUIVALENCE_CLASS_CHANGE",
+          "classes": [
+            {
+              "classId": "delta-ok",
+              "members": [
+                "ok",
+                "OK"
+              ]
+            },
+            {
+              "classId": "delta-error",
+              "members": [
+                "error"
+              ]
+            }
+          ]
+        },
+        "domain": {
+          "kind": "string"
+        },
+        "extractorId": "stdout-json/v1",
+        "disclosure": "safe"
+      }
+    ],
+    "normalizationRules": [],
+    "controls": [
+      {
+        "controlId": "control-counterfactual",
+        "kind": "counterfactual",
+        "scenarioId": "scenario-wrapper-only-candy",
+        "evaluationPairs": [
+          "BEFORE"
+        ]
+      },
+      {
+        "controlId": "control-neutral",
+        "kind": "neutral",
+        "scenarioId": "scenario-plain-bag",
+        "evaluationPairs": [
+          "BEFORE",
+          "AFTER"
+        ]
+      }
+    ],
+    "engagementObservations": [
+      {
+        "engagementId": "engagement-candy-counter",
+        "required": true,
+        "methodId": "node-external-file-access-trace/v1"
+      }
+    ],
+    "targetDependencies": [
+      {
+        "name": "candy-counter",
+        "version": "1.0.0",
+        "artifactDigest": "sha256:c1cc468eb8eb9155f9e8f34ba64eff3e1b027d22162d57c387fd584e2b504e08"
+      }
+    ],
+    "limitations": [
+      "Synthetic contract for the Stage 1 generator fixture. Not measured. Does not represent a real application or library.",
+      "The contract approval referenced by approvalRef is a fixture state, not a verified human approval."
+    ],
+    "approvalRef": "approval-contract-candy-counter-synthetic-reference",
+    "digest": "sha256:9b98923f4ab58ea9171123ef0cfff99619cce292763c59535ca9da05953b2bd5"
+  },
+  "changeSet": {
+    "artifactType": "ChangeSet",
+    "schemaVersion": "1",
+    "changeSetId": "changeset-candy-counter-synthetic-1.1.0",
+    "targetDependency": {
+      "name": "candy-counter"
+    },
+    "beforeVersion": "1.0.0",
+    "beforeArtifactDigest": "sha256:c1cc468eb8eb9155f9e8f34ba64eff3e1b027d22162d57c387fd584e2b504e08",
+    "afterVersion": "1.1.0",
+    "afterArtifactDigest": "sha256:a0a52f9c57353859988124497518b57924cb59191b454494c1ec6b3de82bd746",
+    "applicationScope": [
+      "node_modules/candy-counter"
+    ],
+    "derivationRule": "apply_same_change_set_to_p0",
+    "digest": "sha256:048bb04b3dfe131de633f6ce47f17a0eede542e98fbd7392decfeb9db0cf6d41"
+  }
+}

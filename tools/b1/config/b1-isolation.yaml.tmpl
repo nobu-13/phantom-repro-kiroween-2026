@@ -1,0 +1,29 @@
+# B1 isolation VM (Task B design §5.4). Rendered by run-b1-probes.sh into the private directory;
+# @IMAGE_PATH@ and @IMAGE_SHA256@ are replaced with the locally verified image (no network image fetch).
+# plain mode is defense-in-depth only, never the runtime network isolation itself.
+vmType: vz
+arch: aarch64
+plain: true
+cpus: 2
+memory: "2GiB"
+disk: "8GiB"
+images:
+  - location: "@IMAGE_PATH@"
+    arch: aarch64
+    digest: "sha256:@IMAGE_SHA256@"
+mounts: []
+containerd:
+  system: false
+  user: false
+portForwards: []
+ssh:
+  forwardAgent: false
+  forwardX11: false
+  loadDotSSHPubKeys: false
+propagateProxyEnv: false
+networks: []
+hostResolver:
+  enabled: false
+# OUTER_VM_HOST_LOOPBACK_BLOCK: NOT_AVAILABLE_ON_LIMA_2_2_1 (networkOpts.hostLoopback exists only in Lima v2.3+).
+# The security boundary is: untrusted target -> execution network namespace -> controller-owned default deny.
+# The outer Lima guest is not the untrusted-target boundary.

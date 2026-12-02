@@ -1,0 +1,284 @@
+{
+  "evidenceFormat": "phantom-repro/real-oss-declared-input/v1",
+  "evidenceClass": "declared_input",
+  "notice": [
+    "Declared input of an offline case. Not a measured result: nothing here was executed. The R0 / R1 values are predictions from static reading of the two index.js files, never measured.",
+    "Public source files copied without change from the human-audited input (T5-B2). They are MIT-licensed code of the public repository below, held as data; they are never executed, imported or evaluated here.",
+    "Storage: a TypeScript declaration file is stored as \"<name>.data\" (after/index.d.ts -> after/index.d.ts.data) so that no tool treats third-party text as a source module of this repository; the bytes are unchanged and the case uses the logical path."
+  ],
+  "decision": "HD-0025",
+  "authorization": "REAL_OSS_OFFLINE_CASE_CODE_ONLY",
+  "publicSource": {
+    "repositoryUrl": "https://github.com/sindresorhus/strip-final-newline",
+    "packageName": "strip-final-newline",
+    "before": {
+      "version": "3.0.0",
+      "commit": "5383387eec921ba4e201879dd03d278c2a43c2f1",
+      "files": [
+        {
+          "path": "index.js",
+          "class": "runtime",
+          "sha256": "af1960f260549bb3c14f965afe0c1819a6d88d3f6328641ea4ca8fc9ac48e3a6",
+          "size": 347,
+          "gitBlobId": "034b56f865571f743c180ac70e10f0a93d13d422",
+          "storedAs": "index.js"
+        },
+        {
+          "path": "license",
+          "class": "attachment",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "size": 1117,
+          "gitBlobId": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+          "storedAs": "license"
+        },
+        {
+          "path": "package.json",
+          "class": "runtime",
+          "sha256": "090b5dd0e31fd9277baf0e629aff42c0d45110137fe66b35551c65b11568fb15",
+          "size": 756,
+          "gitBlobId": "cc1a0141fe06c0657796ea60a47b8a605230ef99",
+          "storedAs": "package.json"
+        },
+        {
+          "path": "readme.md",
+          "class": "attachment",
+          "sha256": "971525d3f7879ee5606c1827e93452de2c16db358b1e0c632968b8c0bff31355",
+          "size": 1141,
+          "gitBlobId": "8d9090b64fd16e7b51ab78ce9ab7db2beb478ad1",
+          "storedAs": "readme.md"
+        }
+      ],
+      "license": {
+        "spdx": "MIT",
+        "file": "license"
+      }
+    },
+    "after": {
+      "version": "4.0.0",
+      "commit": "a20b4f27fdbc96d7418a723269905340e3605276",
+      "files": [
+        {
+          "path": "index.d.ts",
+          "class": "attachment",
+          "sha256": "41c4ee30a3d335183c4c7ac663202c10e5969a3272f47653cedf96ea7eaa365f",
+          "size": 506,
+          "gitBlobId": "e8fa1d341d0dab211bf278b0e310186115bbefae",
+          "storedAs": "index.d.ts.data"
+        },
+        {
+          "path": "index.js",
+          "class": "runtime",
+          "sha256": "7c6799d8d36654105c7b067ed02efee7ff31c4fb844c0868c79af499fbd5eee2",
+          "size": 681,
+          "gitBlobId": "a63ed26bbc6c3c5e67d7f73f5cafab297194dcfa",
+          "storedAs": "index.js"
+        },
+        {
+          "path": "license",
+          "class": "attachment",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "size": 1117,
+          "gitBlobId": "fa7ceba3eb4a9657a9db7f3ffca4e4e97a9019de",
+          "storedAs": "license"
+        },
+        {
+          "path": "package.json",
+          "class": "runtime",
+          "sha256": "6a8ffdcafdc3762871d5107cbf065346373a4a9cd5df4dfcc8db8da88e6f58c7",
+          "size": 877,
+          "gitBlobId": "f6b25f13ca2e1f3a7cb695198bdac1b9eaf08669",
+          "storedAs": "package.json"
+        },
+        {
+          "path": "readme.md",
+          "class": "attachment",
+          "sha256": "51a9ec627fb51b93050c5d7979388c16a1160ab2c4ccb5764d58dc04815b2ba4",
+          "size": 1201,
+          "gitBlobId": "f0454d5ac35a44e2e7a5b558cf76e6e2c34e9699",
+          "storedAs": "readme.md"
+        }
+      ],
+      "license": {
+        "spdx": "MIT",
+        "file": "license"
+      }
+    }
+  },
+  "assurance": {
+    "productContract": "DECLARED_NOT_VERIFIED_OFFLINE",
+    "localGitObjectMatch": {
+      "state": "LOCAL_GIT_OBJECT_MATCH",
+      "checkedFiles": 9,
+      "checks": [
+        "sha256 equals the expected value",
+        "git rev-parse <commit>:<path> equals the expected blob id",
+        "git hash-object <file> equals the expected blob id",
+        "git show <commit>:<path> is byte-identical to the file"
+      ],
+      "auditedBy": "Kiro (T5-B2, read-only, on the human-supplied local repository; the expected values were computed and confirmed by the human)",
+      "repeatedForCopies": "Kiro (T5-B3: copies byte-identical to the audited input and to the commit objects)"
+    },
+    "notVerified": [
+      "commit signature",
+      "publisher authenticity",
+      "identity of the local repository with the GitHub repository beyond the matching blob ids",
+      "equality with the npm published package"
+    ]
+  },
+  "diff": {
+    "changedRuntimeFiles": [
+      "index.js",
+      "package.json"
+    ],
+    "addedAttachments": [
+      "index.d.ts"
+    ],
+    "changedAttachments": [
+      "readme.md"
+    ],
+    "unchanged": [
+      "license"
+    ],
+    "summary": "v3 strips one final LF and then, independently, one final CR. v4 strips a final LF only, together with a CR right before it; a lone final CR is kept. v4 also accepts Uint8Array and throws for other input types. package.json: exports from \"./index.js\" to {\"types\":\"./index.d.ts\",\"default\":\"./index.js\"}, engines.node from >=12 to >=18."
+  },
+  "harness": {
+    "kind": "authored_harness",
+    "authoredBy": "agent",
+    "authoredByDetail": "written by Kiro under the human HD-0025 instruction",
+    "notFromPublicRepository": true,
+    "license": {
+      "spdx": "Apache-2.0",
+      "note": "the harness licence is declared separately and is not the dependency MIT licence"
+    },
+    "files": [
+      {
+        "path": "package.json",
+        "sha256": "8f5cabb93776661696485cbb3f1c21469521dd485fbac638646d5aa622069bb1"
+      },
+      {
+        "path": "call-target.js",
+        "sha256": "a457b49752dbfed9261a1ad7879ba4374b556ebd194555a0500bf408eb3d66ad"
+      },
+      {
+        "path": "run-harness.js",
+        "sha256": "8c9462c244000322c40e74fa008ebf4fbfedf7c28977a3a1b75163861d0f3d44"
+      }
+    ],
+    "humanReview": {
+      "decisionId": "HD-0026-a",
+      "decidedBy": "human (no-isa)",
+      "date": "2026-11-17",
+      "result": "ACCEPTED_LIMITED",
+      "scope": "the three harness files with exactly the recorded SHA-256, for the strip-final-newline 3.0.0 -> 4.0.0 case and its four fixed scenarios (bug-cr, ctl-lf, ctl-crlf, ctl-plain) only",
+      "conditions": [
+        "authoredBy stays agent",
+        "the harness Apache-2.0 declaration is accepted and kept separate from the dependency MIT licence",
+        "R1 places the fixed 4.0.0 dependency artifact (existing H-10 design); the harness package.json declaring 3.0.0 is not evidence of dependency authenticity",
+        "the non-string return value asymmetry between the harness and P0 is a known limitation of this fixed case",
+        "a non-string, missing or unexpected output is never PASS",
+        "not a general approval for other OSS, scenarios or harnesses"
+      ],
+      "grantsExecution": false
+    }
+  },
+  "prediction": {
+    "status": "PREDICTED_NOT_MEASURED",
+    "basis": "static reading of before/index.js and after/index.js",
+    "observableId": "obs-output",
+    "scenarios": [
+      {
+        "scenarioId": "bug-cr",
+        "input": "abc\r",
+        "R0": "abc",
+        "R1": "abc\r",
+        "expectedDelta": "CHANGED"
+      },
+      {
+        "scenarioId": "ctl-lf",
+        "input": "abc\n",
+        "R0": "abc",
+        "R1": "abc",
+        "expectedDelta": "UNCHANGED"
+      },
+      {
+        "scenarioId": "ctl-crlf",
+        "input": "abc\r\n",
+        "R0": "abc",
+        "R1": "abc",
+        "expectedDelta": "UNCHANGED"
+      },
+      {
+        "scenarioId": "ctl-plain",
+        "input": "abc",
+        "R0": "abc",
+        "R1": "abc",
+        "expectedDelta": "UNCHANGED"
+      }
+    ]
+  },
+  "offlineCaseFlow": {
+    "executionPermission": "NOT_GRANTED",
+    "executionStatus": "NOT_RUN",
+    "verdict": "NONE",
+    "caseDigest": "sha256:3f736a983c6bc76118ff9a540c5498ad93b686a4cc2a0aadcfc7b5b8ff140dc7",
+    "targetArtifactDigests": {
+      "before": "sha256:d3b2f3ef1583409a5ccdfcd01e7d9205bf0a04d9d876410fede30ff28b52c51f",
+      "after": "sha256:57552857fc366cf1eec3a2b0212646c5a06f330a15398e9e493c2f194ac24cdd"
+    },
+    "packageContentDigests": {
+      "before": "sha256:3cd404a370d79829bdcd1a344f09d40526949a849cde20d801d83a96e93e6b28",
+      "after": "sha256:d87e979b6e24bc71c8f1487066c478d7cb5a729dc16ebd430817398cab4f4209"
+    },
+    "referenceBundles": {
+      "R0": "sha256:0c64904a8574c16abe8f5efbf9f3d17daba3efb997fa5e54e709353d56660f7f",
+      "R1": "sha256:ef6eda9adcfa179fbfef464182e6e2ffb863327bfa0bd60d5631c4e643e6e69e"
+    },
+    "relationDigest": "sha256:d63b0ef5eb71814f0d35694ef6c3e59297d4d21f17631a2b79bcd39acb06b3ce",
+    "candidates": {
+      "P0": "sha256:d83575ce04ce1cc0ed43152482d544a09f77b8624a10ad413e31197d7a47c581",
+      "P1": "sha256:c858174724524cd460438c8d5db9794dc40314936baca5bd8b7be91430b9a415"
+    },
+    "plan": {
+      "trials": 48,
+      "executionStatus": "NOT_RUN",
+      "note": "48 = 4 scenarios x 4 cells x 3 trials, offline plan only; planned VM count, run budget and plan digests depend on caller-supplied plan limits and are not an authorization"
+    }
+  },
+  "contract": {
+    "revisionDecision": "HD-0026-WP-A-addendum (direction: HD-0026-a)",
+    "modeEntry": "change_comparison",
+    "contractVersion": "1.1.0",
+    "previous": {
+      "modeEntry": "bug_reproduction",
+      "contractVersion": "1.0.0",
+      "reproContractDigest": "sha256:db8014b597f8622cd0ec98b8f30c6c29145d96988c8229f14f36b507d21e2cb9"
+    },
+    "addedLimitation": "The difference between the two versions is a change of behaviour between versions (a major release). It is not established that either version is a bug; the scenario id bug-cr is kept as an identifier only.",
+    "reproContractDigest": "sha256:4c5531476d139a17bf30053b825c2684b0334ed6ad12df4fec075ea6a96cb501",
+    "changeSetDigest": "sha256:14af3350fbef4f16e6b3f13c95e21a5724dd864bbf2156a909e5f972fd26f8e9"
+  },
+  "caseAcceptance": {
+    "decisionId": "HD-0026-a",
+    "status": "PREDICTED_NOT_MEASURED",
+    "independentOfVerifier": true,
+    "note": "Case-specific acceptance of a future measurement: the measured R0 x R1 classification of every scenario, the measured P0 x P1 classification and the A1-A4 results are evaluated separately. A Verifier PASS alone is not a successful observation of the expected difference. Not judged PASS here.",
+    "expected": [
+      {
+        "scenarioId": "bug-cr",
+        "classification": "CHANGED"
+      },
+      {
+        "scenarioId": "ctl-lf",
+        "classification": "UNCHANGED"
+      },
+      {
+        "scenarioId": "ctl-crlf",
+        "classification": "UNCHANGED"
+      },
+      {
+        "scenarioId": "ctl-plain",
+        "classification": "UNCHANGED"
+      }
+    ]
+  }
+}

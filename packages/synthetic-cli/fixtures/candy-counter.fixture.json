@@ -1,0 +1,342 @@
+{
+  "fixtureFormat": "phantom-repro-synthetic-fixture/v1",
+  "caseId": "candy-counter",
+  "title": "candy-counter: a wrapper-only candy makes countCandies() throw in 1.0.0; 1.1.0 fixes it",
+  "fixtureNotice": [
+    "Every value in this file was written by hand for a synthetic demo. No application, Runner, process or VM produced it.",
+    "provenanceAssurance=runner_recorded in this file is a static Task A fixture value that stands for a hypothetical Runner output (.kiro/specs/01-contracts-pure-verifier/design.md §5.1). It is not evidence recorded by a PHANTOM REPRO Runner, not measured evidence and not REAL_OS verified.",
+    "The approval, the 'supported' RuntimeProfile and initialState.recreated=true are fixture states as well. They are not a human approval, a supported runtime or an observed fresh state."
+  ],
+  "projectRequest": {
+    "artifactType": "ProjectRequest",
+    "schemaVersion": "1",
+    "requestId": "request-candy-counter",
+    "entry": "bug_reproduction",
+    "usage": "local_only",
+    "allowedInputRefs": ["input-candy-counter"],
+    "runtimeProfileId": "synthetic-fixture-profile-v1",
+    "inputSnapshotDigest": "sha256:cfface6f46b4a62b3e4813e461635286c567f2eed4da124ab0b5f04c83f6de96"
+  },
+  "contract": {
+    "artifactType": "ReproContract",
+    "schemaVersion": "1",
+    "contractId": "contract-candy-counter",
+    "contractVersion": "1.0.0",
+    "mode": { "entry": "bug_reproduction", "requiredAxes": ["A1", "A2", "A3", "A4"], "notApplicableAxes": [] },
+    "scenarios": [
+      { "scenarioId": "scenario-wrapper-only-candy", "trials": { "R0": 3, "R1": 3, "P0": 3, "P1": 3 } },
+      { "scenarioId": "scenario-plain-bag", "trials": { "R0": 3, "R1": 3, "P0": 3, "P1": 3 } }
+    ],
+    "observables": [
+      {
+        "observableId": "obs-threw",
+        "observableType": "presence",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": { "relation": "EXACT" },
+        "delta": { "policy": "EXACT_CHANGE" },
+        "domain": { "kind": "boolean" },
+        "extractorId": "extractor-exception-presence",
+        "disclosure": "safe"
+      },
+      {
+        "observableId": "obs-count",
+        "observableType": "numeric",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": { "relation": "NUMERIC_TOLERANCE", "absTol": 0 },
+        "delta": { "policy": "NUMERIC_DELTA_TOLERANCE", "deltaAbsTol": 0 },
+        "domain": { "kind": "safe_integer", "min": 0, "max": 1000 },
+        "extractorId": "extractor-candy-count",
+        "disclosure": "safe"
+      },
+      {
+        "observableId": "obs-status",
+        "observableType": "categorical",
+        "required": true,
+        "isExceptionMessage": false,
+        "correspondence": {
+          "relation": "ENUM_EQUIVALENCE",
+          "classes": [
+            { "classId": "class-ok", "members": ["ok", "OK"] },
+            { "classId": "class-error", "members": ["error"] }
+          ]
+        },
+        "delta": {
+          "policy": "EQUIVALENCE_CLASS_CHANGE",
+          "classes": [
+            { "classId": "delta-ok", "members": ["ok", "OK"] },
+            { "classId": "delta-error", "members": ["error"] }
+          ]
+        },
+        "domain": { "kind": "string" },
+        "extractorId": "extractor-status",
+        "disclosure": "safe"
+      }
+    ],
+    "normalizationRules": [],
+    "controls": [
+      { "controlId": "control-counterfactual", "kind": "counterfactual", "scenarioId": "scenario-wrapper-only-candy", "evaluationPairs": ["BEFORE"] },
+      { "controlId": "control-neutral", "kind": "neutral", "scenarioId": "scenario-plain-bag", "evaluationPairs": ["BEFORE", "AFTER"] }
+    ],
+    "engagementObservations": [{ "engagementId": "engagement-candy-counter", "required": true, "methodId": "method-synthetic-fixture" }],
+    "targetDependencies": [
+      { "name": "candy-counter", "version": "1.0.0", "artifactDigest": "sha256:1fea584eff46f738c51891c25432fb378a437aff26bb24dc656cf7c80fae0836" }
+    ],
+    "limitations": ["合成fixtureの契約。実測ではない。実在のアプリやライブラリを表さない。"],
+    "approvalRef": "approval-contract-candy-counter"
+  },
+  "changeSet": {
+    "artifactType": "ChangeSet",
+    "schemaVersion": "1",
+    "changeSetId": "changeset-candy-counter-1.1.0",
+    "targetDependency": { "name": "candy-counter" },
+    "beforeVersion": "1.0.0",
+    "beforeArtifactDigest": "sha256:1fea584eff46f738c51891c25432fb378a437aff26bb24dc656cf7c80fae0836",
+    "afterVersion": "1.1.0",
+    "afterArtifactDigest": "sha256:91ae7e319621fc517c6276ee86aa59cd4884da26ec075f88419cc03b2775014f",
+    "applicationScope": ["node_modules/candy-counter"],
+    "derivationRule": "apply_same_change_set_to_p0"
+  },
+  "runtimeProfile": {
+    "artifactType": "RuntimeProfile",
+    "schemaVersion": "1",
+    "profileId": "synthetic-fixture-profile-v1",
+    "profileVersion": "1.0.0",
+    "os": "synthetic-os",
+    "cpu": "synthetic-cpu",
+    "runtime": { "kind": "node", "version": "22.18.0" },
+    "supportedFeatures": ["esm"],
+    "dependencyAcquisition": "lockfile-only",
+    "isolationDeclaration": "not-isolated-synthetic",
+    "supportStatus": "supported",
+    "capabilities": { "engagementObservation": { "available": true, "methodId": "method-synthetic-fixture" }, "changeApplicationEvidence": true },
+    "minimumTrials": 3,
+    "measuredPassEnabled": false
+  },
+  "candidate": {
+    "artifactType": "Candidate",
+    "schemaVersion": "1",
+    "candidateId": "candidate-candy-counter-phantom",
+    "files": [{ "path": "src/candy-counter-phantom.js", "digest": "sha256:52bf64da944ba2a72916d7fb721a6ed6cdb050b9fd6ee282dcc6b739c2b7d6b3" }],
+    "transformationRecord": ["人間が書いた合成fixture。候補生成器は使っていない。ファイルの中身は同梱しない。"],
+    "remainingConstraints": [],
+    "candidateOrigin": "fixture",
+    "generatorId": "fixture-author-human",
+    "sourceInputSnapshotDigest": "sha256:cfface6f46b4a62b3e4813e461635286c567f2eed4da124ab0b5f04c83f6de96"
+  },
+  "referenceSnapshotDigest": "sha256:240b9a1bc22a04392a6e204c8ca24cc9ed2c978e2f371386eb95aefd8c034d06",
+  "approvals": [
+    {
+      "artifactType": "ApprovalRecord",
+      "schemaVersion": "1",
+      "approvalId": "approval-contract-candy-counter",
+      "kind": "contract_approval",
+      "contractVersion": "1.0.0",
+      "checkVersion": "approval-check/v1",
+      "verifierVersion": "0.5.0",
+      "userAction": { "actionId": "fixture-user-action-1", "kind": "explicit_user_action" }
+    }
+  ],
+  "runs": [
+    {
+      "scenarioId": "scenario-wrapper-only-candy",
+      "cell": "R0",
+      "trials": [1, 2, 3],
+      "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.0.0", "artifactDigest": "sha256:1fea584eff46f738c51891c25432fb378a437aff26bb24dc656cf7c80fae0836" }] },
+      "initialState": { "recreated": true },
+      "executionStatus": "completed",
+      "observations": [
+        { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true },
+        { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 12 },
+        { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "error" }
+      ],
+      "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true }],
+      "evidenceClass": "synthetic",
+      "producerId": "fixture-candy-counter-v1",
+      "provenanceAssurance": "runner_recorded"
+    },
+    {
+      "scenarioId": "scenario-wrapper-only-candy",
+      "cell": "R1",
+      "trials": [1, 2, 3],
+      "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.1.0", "artifactDigest": "sha256:91ae7e319621fc517c6276ee86aa59cd4884da26ec075f88419cc03b2775014f" }] },
+      "initialState": { "recreated": true },
+      "executionStatus": "completed",
+      "observations": [
+        { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false },
+        { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 13 },
+        { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "ok" }
+      ],
+      "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true }],
+      "changeApplication": { "mappingStatus": "SUPPORTED", "result": "applied", "producerId": "fixture-candy-counter-v1", "provenanceAssurance": "runner_recorded" },
+      "evidenceClass": "synthetic",
+      "producerId": "fixture-candy-counter-v1",
+      "provenanceAssurance": "runner_recorded"
+    },
+    {
+      "scenarioId": "scenario-wrapper-only-candy",
+      "cell": "P0",
+      "trials": [1, 2, 3],
+      "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.0.0", "artifactDigest": "sha256:1fea584eff46f738c51891c25432fb378a437aff26bb24dc656cf7c80fae0836" }] },
+      "initialState": { "recreated": true },
+      "executionStatus": "completed",
+      "observations": [
+        { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true },
+        { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 12 },
+        { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "error" }
+      ],
+      "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true }],
+      "evidenceClass": "synthetic",
+      "producerId": "fixture-candy-counter-v1",
+      "provenanceAssurance": "runner_recorded"
+    },
+    {
+      "scenarioId": "scenario-wrapper-only-candy",
+      "cell": "P1",
+      "trials": [1, 2, 3],
+      "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.1.0", "artifactDigest": "sha256:91ae7e319621fc517c6276ee86aa59cd4884da26ec075f88419cc03b2775014f" }] },
+      "initialState": { "recreated": true },
+      "executionStatus": "completed",
+      "observations": [
+        { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false },
+        { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 13 },
+        { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "OK" }
+      ],
+      "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true }],
+      "changeApplication": { "mappingStatus": "SUPPORTED", "result": "applied", "producerId": "fixture-candy-counter-v1", "provenanceAssurance": "runner_recorded" },
+      "evidenceClass": "synthetic",
+      "producerId": "fixture-candy-counter-v1",
+      "provenanceAssurance": "runner_recorded"
+    },
+    {
+      "scenarioId": "scenario-plain-bag",
+      "cell": "R0",
+      "trials": [1, 2, 3],
+      "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.0.0", "artifactDigest": "sha256:1fea584eff46f738c51891c25432fb378a437aff26bb24dc656cf7c80fae0836" }] },
+      "initialState": { "recreated": true },
+      "executionStatus": "completed",
+      "observations": [
+        { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false },
+        { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 7 },
+        { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "ok" }
+      ],
+      "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true }],
+      "evidenceClass": "synthetic",
+      "producerId": "fixture-candy-counter-v1",
+      "provenanceAssurance": "runner_recorded"
+    },
+    {
+      "scenarioId": "scenario-plain-bag",
+      "cell": "R1",
+      "trials": [1, 2, 3],
+      "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.1.0", "artifactDigest": "sha256:91ae7e319621fc517c6276ee86aa59cd4884da26ec075f88419cc03b2775014f" }] },
+      "initialState": { "recreated": true },
+      "executionStatus": "completed",
+      "observations": [
+        { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false },
+        { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 7 },
+        { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "ok" }
+      ],
+      "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true }],
+      "changeApplication": { "mappingStatus": "SUPPORTED", "result": "applied", "producerId": "fixture-candy-counter-v1", "provenanceAssurance": "runner_recorded" },
+      "evidenceClass": "synthetic",
+      "producerId": "fixture-candy-counter-v1",
+      "provenanceAssurance": "runner_recorded"
+    },
+    {
+      "scenarioId": "scenario-plain-bag",
+      "cell": "P0",
+      "trials": [1, 2, 3],
+      "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.0.0", "artifactDigest": "sha256:1fea584eff46f738c51891c25432fb378a437aff26bb24dc656cf7c80fae0836" }] },
+      "initialState": { "recreated": true },
+      "executionStatus": "completed",
+      "observations": [
+        { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false },
+        { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 7 },
+        { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "OK" }
+      ],
+      "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true }],
+      "evidenceClass": "synthetic",
+      "producerId": "fixture-candy-counter-v1",
+      "provenanceAssurance": "runner_recorded"
+    },
+    {
+      "scenarioId": "scenario-plain-bag",
+      "cell": "P1",
+      "trials": [1, 2, 3],
+      "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.1.0", "artifactDigest": "sha256:91ae7e319621fc517c6276ee86aa59cd4884da26ec075f88419cc03b2775014f" }] },
+      "initialState": { "recreated": true },
+      "executionStatus": "completed",
+      "observations": [
+        { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false },
+        { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 7 },
+        { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "OK" }
+      ],
+      "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": true }],
+      "changeApplication": { "mappingStatus": "SUPPORTED", "result": "applied", "producerId": "fixture-candy-counter-v1", "provenanceAssurance": "runner_recorded" },
+      "evidenceClass": "synthetic",
+      "producerId": "fixture-candy-counter-v1",
+      "provenanceAssurance": "runner_recorded"
+    }
+  ],
+  "variants": {
+    "unengaged-phantom": {
+      "description": "The phantom never touches the candy-counter artifact (engagement=false in P0 and P1).",
+      "expectedOverallVerdict": "FAIL",
+      "expectedReason": "behavioral_mismatch",
+      "patches": [
+        { "scenarioId": "scenario-wrapper-only-candy", "cell": "P0", "set": { "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false }] } },
+        { "scenarioId": "scenario-wrapper-only-candy", "cell": "P1", "set": { "engagement": [{ "engagementId": "engagement-candy-counter", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false }] } }
+      ]
+    },
+    "mocked-phantom": {
+      "description": "The phantom replaced candy-counter 1.0.0 with a mock (positive substitution evidence in P0).",
+      "expectedOverallVerdict": "FAIL",
+      "expectedReason": "target_was_mocked",
+      "patches": [
+        { "scenarioId": "scenario-wrapper-only-candy", "cell": "P0", "set": { "targetSubstitution": { "targetArtifactDigest": "sha256:1fea584eff46f738c51891c25432fb378a437aff26bb24dc656cf7c80fae0836", "kind": "MOCK", "provenanceAssurance": "runner_recorded" } } }
+      ]
+    },
+    "wrong-change-p1": {
+      "description": "P1 runs a different candy-counter artifact than the ChangeSet's 1.1.0 (P1 was not derived from P0 with the same change).",
+      "expectedOverallVerdict": "FAIL",
+      "expectedReason": "change_mismatch",
+      "patches": [
+        { "scenarioId": "scenario-wrapper-only-candy", "cell": "P1", "set": { "environment": { "targetDependencies": [{ "name": "candy-counter", "version": "1.1.0", "artifactDigest": "sha256:b2b92e55e689fdcd13d181cac204abd111af5a2f9759b033f9fb0b771089fdfe" }] } } }
+      ]
+    },
+    "behavior-mismatch": {
+      "description": "After the change the phantom counts 14 candies where the reference counts 13.",
+      "expectedOverallVerdict": "FAIL",
+      "expectedReason": "behavioral_mismatch",
+      "patches": [
+        { "scenarioId": "scenario-wrapper-only-candy", "cell": "P1", "set": { "observations": [
+          { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": false },
+          { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": 14 },
+          { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "runner_recorded", "value": "OK" }
+        ] } }
+      ]
+    },
+    "claimed-observations": {
+      "description": "The phantom's observations in P0 are only claimed by the candidate, not runner_recorded.",
+      "expectedOverallVerdict": "UNVERIFIED",
+      "expectedReason": "observation_provenance_insufficient",
+      "patches": [
+        { "scenarioId": "scenario-wrapper-only-candy", "cell": "P0", "set": { "observations": [
+          { "observableId": "obs-threw", "extractionStatus": "ok", "provenanceAssurance": "claim", "value": true },
+          { "observableId": "obs-count", "extractionStatus": "ok", "provenanceAssurance": "claim", "value": 12 },
+          { "observableId": "obs-status", "extractionStatus": "ok", "provenanceAssurance": "claim", "value": "error" }
+        ] } }
+      ]
+    },
+    "absent-provenance": {
+      "description": "The P1 records carry no provenance at all (provenanceAssurance=absent).",
+      "expectedOverallVerdict": "UNVERIFIED",
+      "expectedReason": "observation_provenance_insufficient",
+      "patches": [
+        { "scenarioId": "scenario-plain-bag", "cell": "P1", "set": { "provenanceAssurance": "absent" } }
+      ]
+    }
+  }
+}

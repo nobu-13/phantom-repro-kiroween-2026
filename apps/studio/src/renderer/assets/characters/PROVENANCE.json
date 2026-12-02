@@ -1,0 +1,61 @@
+{
+  "provenanceFormat": "phantom-studio-asset-provenance/v1",
+  "note": "Byte-identical copies of the approved originals in docs/design/references (see PROVENANCE.md there). Not resized, re-encoded, cropped or recoloured (WP-5 HD-B4: no derivative exists). test/static/assets-package.test.ts checks every SHA-256.",
+  "assets": [
+    {
+      "file": "phantom.png",
+      "role": "Phantom character (central)",
+      "original": "docs/design/references/Phantom.png",
+      "sha256": "b111af2ef1431a06bae71f05d371e85184882dba5a85a43b0ac6a722655385e2",
+      "derivative": "none (identical copy)",
+      "usageCondition": "Always shown as the phantom. Its appearance does not mean that anything was materialized, executed or verified."
+    },
+    {
+      "file": "verification-pass.png",
+      "role": "Verification PASS character",
+      "original": "docs/design/references/Verification.png",
+      "sha256": "58f2924b4327d441d623d9d97481a4ea64907c1d8b35c87a04a179db6f683f83",
+      "derivative": "none (identical copy)",
+      "usageCondition": "Shown only when the Verifier's report for the loaded bundle says PASS, always together with SYNTHETIC and NOT REAL_OS VERIFIED."
+    },
+    {
+      "file": "verification-fail.png",
+      "role": "Verification FAIL character",
+      "original": "docs/design/references/VerificationFail.png",
+      "sha256": "2e0effcb88f9395a09ff217aeaff323839237d05415dfb87bf4c82c0aa89e53f",
+      "derivative": "none (identical copy)",
+      "usageCondition": "Shown only when the Verifier's overall verdict of a reader-accepted synthetic bundle is FAIL, always together with the reason codes and SYNTHETIC / NOT REAL_OS VERIFIED. Never for REJECTED, UNVERIFIED, NOT RUN, ERROR, UNKNOWN or while verifying."
+    },
+    {
+      "file": "verification-not-run.png",
+      "role": "Verification NOT RUN character",
+      "original": "docs/design/references/VerificationNotrun.png",
+      "sha256": "14919b432383a949a88d1f951fbb5506c220ace51292f0dc0953f35b4ea2b92a",
+      "derivative": "none (identical copy)",
+      "usageCondition": "Shown only when no bundle is loaded in the session. NOT RUN is not a Verifier verdict; the text next to it says so."
+    },
+    {
+      "file": "verification-unverified.png",
+      "role": "Verification UNVERIFIED character",
+      "original": "docs/design/references/VerificationUNVERIFIED.png",
+      "sha256": "6649fe5fb223847c1da749c0039798abd2aa54bd586d6c3d9cbe899134f5f3bc",
+      "derivative": "none (identical copy)",
+      "usageCondition": "Shown only when the Verifier's overall verdict of a reader-accepted synthetic bundle is UNVERIFIED (evidence insufficient), with its reason codes. Never for FAIL."
+    },
+    {
+      "file": "verification-rejected.png",
+      "role": "Verification REJECTED character",
+      "original": "docs/design/references/VerificationRejected.png",
+      "sha256": "be6101dd6a2925f1d99a5a58527eb3cc9f4a2e966351d0c651af3642f1c0283e",
+      "derivative": "none (identical copy)",
+      "usageCondition": "Shown only when the reader refused the bundle (no verdict exists), with the reader code. Never for an internal error (bundle_read_failed, ipc_failed, bundle_session_unknown), an unknown verdict, PASS, FAIL, UNVERIFIED or NOT RUN."
+    }
+  ],
+  "notUsedInApplication": [
+    {
+      "file": "docs/design/references/phantom-studio-approved.png",
+      "sha256": "badf59d9208b6e859f7cc882118cb988aeec8fdb736497bc04275b78889c20ec",
+      "reason": "Design benchmark only. Never used as a background with controls on top."
+    }
+  ]
+}

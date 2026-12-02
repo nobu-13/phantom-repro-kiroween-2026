@@ -1,0 +1,1012 @@
+diff --git a/prep-policy.json b/prep-policy.json
+index 890d9ae..4a10ef0 100644
+--- a/prep-policy.json
++++ b/prep-policy.json
+@@ -1,32 +1,29 @@
+ {
+   "schemaVersion": 1,
+-  "phase": "core-runner-integration-code-only",
++  "phase": "core-runner-runtime-validation-one-vm",
+   "productImplementationAuthorized": true,
+-  "implementationAuthorizationScope": "CORE_RUNNER_INTEGRATION_CODE_ONLY",
++  "implementationAuthorizationScope": "CORE_RUNNER_RUNTIME_VALIDATION_ONE_VM",
+   "implementationAuthorizationBasis": {
+-    "stage2ProposalCommit": "a47ec50f7fea20e3a00c570c37ca898fade7c548",
+-    "authorizedBy": "human",
+-    "date": "2026-11-09"
++    "stage2bAuditClosureCommit": "6189dfdc22d1ec61edc036237e7050df61ba9a8b",
++    "authorizedBy": "PENDING_HUMAN_APPROVAL_BY",
++    "date": "PENDING_HUMAN_APPROVAL_DATE",
++    "approvalRecord": "PENDING_HUMAN_APPROVAL_RECORD"
+   },
+   "implementationAllowed": [
+     "authorization_policy_migration",
+     "previous_policy_freezing",
+-    "runner_integration_contract_types",
+-    "candidate_artifact_handoff",
+-    "candidate_runtime_bundle_assembly",
+-    "fixture_dependency_materialization_code",
+-    "lima_copy_shell_command_construction",
+-    "guest_runner_agent_source",
+-    "engagement_observer_source",
+-    "observation_extraction_code",
+-    "runrecord_assembly_code",
+-    "candidate_run_authorization_schema",
+-    "generator_runner_contract_alignment",
+-    "candidate_reference_fixture_authoring",
+-    "runner_integration_unit_tests",
+-    "generator_test_tempdir_io",
++    "runtime_validation_entry_code",
++    "runtime_validation_workload_authoring",
++    "runtime_validation_gate_wiring",
++    "guest_agent_runtime_validation_enablement",
++    "trusted_public_key_registration",
++    "host_clock_adapter_binding",
++    "private_data_root_configuration",
++    "runtime_validation_unit_tests",
+     "test_tempdir_ledger_io",
+-    "runner_integration_documentation",
++    "human_terminal_runtime_validation_one_vm",
++    "sanitized_runtime_validation_evidence",
++    "runtime_validation_documentation",
+     "next_human_gate_proposal_documentation",
+     "kiro_development_evidence"
+   ],
+@@ -134,90 +131,287 @@
+     "candidate_run_authorization_enablement",
+     "isolated_runtime_validation_execution",
+     "real_candidate_execution",
+-    "measured_evidence_issuance"
++    "measured_evidence_issuance",
++    "candidate_or_reference_execution_in_runtime_validation",
++    "runtime_validation_more_than_one_vm",
++    "kiro_initiated_execution",
++    "guest_image_or_tool_installation",
++    "guest_network_enablement",
++    "raw_private_output_in_repository",
++    "runtime_validation_authorization_reuse",
++    "candidate_run_operation_enablement",
++    "stage2b_limit_change",
++    "clock_high_water_override"
+   ],
+   "implementationDeniedExceptions": [
+     {
+-      "denied": "candidate_generator",
+-      "deniedScope": "Any Candidate Generator.",
++      "denied": "runner_agent",
++      "deniedScope": "The denied item runner_agent outside this exception.",
+       "exceptionAllowed": [
+-        "generator_runner_contract_alignment",
+-        "candidate_reference_fixture_authoring",
+-        "generator_test_tempdir_io"
++        "guest_agent_runtime_validation_enablement"
+       ],
+-      "exceptionScope": "Only aligning the existing deterministic generator under packages/candidate-generator with the Runner contract (stdout-json/v1 observations, Runner-supplied scenario input, closed extractor and method ids), amending its hand-written synthetic fixtures (package manifests, a reference driver), and its tests writing to test temporary directories. Generated files and fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM.",
++      "exceptionScope": "Only enabling the guest Runner Agent source for the RUNTIME_VALIDATION_1VM operation (enumerated operations, fixed invocation, strace only when already present, no tool installation).",
+       "paths": [
+-        "packages/candidate-generator/**"
++        "packages/runner-controller/guest-agent/**"
+       ]
+     },
+     {
+-      "denied": "runner_agent",
+-      "deniedScope": "Any Runner Agent.",
++      "denied": "child_process_spawn",
++      "deniedScope": "The denied item child_process_spawn outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "lima_invocation",
++      "deniedScope": "The denied item lima_invocation outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "real_lima_transport_execution",
++      "deniedScope": "The denied item real_lima_transport_execution outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "vm_lifecycle_execution",
++      "deniedScope": "The denied item vm_lifecycle_execution outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "guest_execution",
++      "deniedScope": "The denied item guest_execution outside this exception.",
+       "exceptionAllowed": [
+-        "guest_runner_agent_source"
++        "human_terminal_runtime_validation_one_vm"
+       ],
+-      "exceptionScope": "Only the source of the guest Runner Agent under packages/runner-controller, checked statically and with fake facts. It is never copied into a VM, started or executed.",
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
+       "paths": [
+         "packages/runner-controller/**"
+       ]
+     },
+     {
+-      "denied": "engagement_extractor_implementation",
+-      "deniedScope": "Any engagement extractor.",
++      "denied": "node_runtime_execution",
++      "deniedScope": "The denied item node_runtime_execution outside this exception.",
+       "exceptionAllowed": [
+-        "engagement_observer_source"
++        "human_terminal_runtime_validation_one_vm"
+       ],
+-      "exceptionScope": "Only the engagement observer and trace parser source under packages/runner-controller, tested on synthetic trace text. No tracer is started.",
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
+       "paths": [
+         "packages/runner-controller/**"
+       ]
+     },
+     {
+-      "denied": "observation_extractor_registry_implementation",
+-      "deniedScope": "Any observation extractor registry.",
++      "denied": "production_private_ledger_write",
++      "deniedScope": "The denied item production_private_ledger_write outside this exception.",
+       "exceptionAllowed": [
+-        "observation_extraction_code"
++        "private_data_root_configuration"
+       ],
+-      "exceptionScope": "Only the closed extractor registry of design.md 9.1 under packages/runner-controller, tested on synthetic bytes. No process output is read.",
++      "exceptionScope": "Only the run ledgers, the private run registry (consumed nonces and the durable clock high-water mark: explicit one-time CLOCK_INITIALIZED, forward-only clock records, the clock head file) and the ownership journals of RUNTIME_VALIDATION_1VM runs under the human-chosen private data root outside the repository and outside temporary and cloud-synchronized folders (owner-only 0700, no symlink, closed layout, H-04); append-only, never deleted or rewritten by the Runner. Kiro never reads it.",
++      "paths": [
++        "packages/runner-controller/src/private-ledger-store.ts",
++        "packages/runner-controller/src/run-registry.ts",
++        "packages/runner-controller/src/ownership-journal.ts"
++      ]
++    },
++    {
++      "denied": "real_execution_gate_enablement",
++      "deniedScope": "The denied item real_execution_gate_enablement outside this exception.",
++      "exceptionAllowed": [
++        "runtime_validation_gate_wiring"
++      ],
++      "exceptionScope": "Only wiring the existing B2 gates, OS adapter and capability for the RUNTIME_VALIDATION_1VM operation under packages/runner-controller, with tests that the CANDIDATE_RUN entry, CANDIDATE_RUN in CANDIDATE_OPERATIONS_ENABLED and the B2_SMOKE_1VM operation stay refused.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "b2_p2_and_later_execution_features",
++      "deniedScope": "The denied item b2_p2_and_later_execution_features outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "os_process_binding_execution",
++      "deniedScope": "The denied item os_process_binding_execution outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
+       "paths": [
+         "packages/runner-controller/**"
+       ]
+     },
+     {
+-      "denied": "runrecord_full_acquisition",
+-      "deniedScope": "Acquiring RunRecords from runs.",
++      "denied": "actual_process_signal_delivery",
++      "deniedScope": "The denied item actual_process_signal_delivery outside this exception.",
+       "exceptionAllowed": [
+-        "runrecord_assembly_code"
++        "human_terminal_runtime_validation_one_vm"
+       ],
+-      "exceptionScope": "Only assembling Task A RunRecords from synthetic facts under packages/runner-controller, validated with the Task A public API. evidenceClass measured is never emitted.",
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
+       "paths": [
+         "packages/runner-controller/**"
+       ]
+     },
+     {
+-      "denied": "dependency_materialization_pipeline",
+-      "deniedScope": "Any dependency materialization.",
++      "denied": "approved_os_adapter_registration",
++      "deniedScope": "The denied item approved_os_adapter_registration outside this exception.",
+       "exceptionAllowed": [
+-        "fixture_dependency_materialization_code"
++        "runtime_validation_gate_wiring"
+       ],
+-      "exceptionScope": "Only building the TargetArtifactManifest and the read-only dependency tree of a synthetic package from the generator fixtures, in memory or in test temporary directories. No registry, lockfile install, network or script.",
++      "exceptionScope": "Only wiring the existing B2 gates, OS adapter and capability for the RUNTIME_VALIDATION_1VM operation under packages/runner-controller, with tests that the CANDIDATE_RUN entry, CANDIDATE_RUN in CANDIDATE_OPERATIONS_ENABLED and the B2_SMOKE_1VM operation stay refused.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "production_capability_enablement",
++      "deniedScope": "The denied item production_capability_enablement outside this exception.",
++      "exceptionAllowed": [
++        "runtime_validation_gate_wiring"
++      ],
++      "exceptionScope": "Only wiring the existing B2 gates, OS adapter and capability for the RUNTIME_VALIDATION_1VM operation under packages/runner-controller, with tests that the CANDIDATE_RUN entry, CANDIDATE_RUN in CANDIDATE_OPERATIONS_ENABLED and the B2_SMOKE_1VM operation stay refused.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "production_vm_config_write",
++      "deniedScope": "The denied item production_vm_config_write outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "trusted_wall_clock_enablement",
++      "deniedScope": "The denied item trusted_wall_clock_enablement outside this exception.",
++      "exceptionAllowed": [
++        "host_clock_adapter_binding"
++      ],
++      "exceptionScope": "Only binding the macOS host system clock (wall clock and monotonic clock) to the host-clock adapter of RUNTIME_VALIDATION_1VM authorizations, in one isolated source module, under the documented local host / operator trust assumption (HP-03-a). It is never claimed as an independent trusted-time attestation. The 1000 ms uncertainty bound, the backward / discontinuity checks and the signed issuance time stay enforced.",
++      "paths": [
++        "packages/runner-controller/src/host-clock.ts",
++        "packages/runner-controller/src/host-clock-source.ts",
++        "packages/runner-controller/src/runtime-validation-authorization.ts",
++        "packages/runner-controller/test/boundary.test.ts"
++      ]
++    },
++    {
++      "denied": "production_ownership_journal_write",
++      "deniedScope": "The denied item production_ownership_journal_write outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "trusted_human_key_enablement",
++      "deniedScope": "The denied item trusted_human_key_enablement outside this exception.",
++      "exceptionAllowed": [
++        "trusted_public_key_registration"
++      ],
++      "exceptionScope": "Only adding the Ed25519 public key that the human generated and keeps outside the repository for Stage 2B (key id hd-stage2b-runtime-validation-1, key validity at most 7 days) to TRUSTED_OPERATION_KEYS with operations exactly [RUNTIME_VALIDATION_1VM]. TRUSTED_HUMAN_AUTHORIZATION_KEYS (B2_SMOKE_1VM) stays empty. No private key in the repository, the workspace or Kiro.",
++      "paths": [
++        "packages/runner-controller/src/runtime-validation-authorization.ts"
++      ]
++    },
++    {
++      "denied": "actual_signal_zero_probe",
++      "deniedScope": "The denied item actual_signal_zero_probe outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "real_os_binding_execution_enablement",
++      "deniedScope": "The denied item real_os_binding_execution_enablement outside this exception.",
++      "exceptionAllowed": [
++        "runtime_validation_gate_wiring"
++      ],
++      "exceptionScope": "Only wiring the existing B2 gates, OS adapter and capability for the RUNTIME_VALIDATION_1VM operation under packages/runner-controller, with tests that the CANDIDATE_RUN entry, CANDIDATE_RUN in CANDIDATE_OPERATIONS_ENABLED and the B2_SMOKE_1VM operation stay refused.",
+       "paths": [
+         "packages/runner-controller/**"
+       ]
+     },
+     {
+       "denied": "runner_controller_integration",
+-      "deniedScope": "Integrating the Runner Controller with other packages.",
+-      "exceptionAllowed": [
+-        "runner_integration_contract_types",
+-        "candidate_artifact_handoff",
+-        "candidate_runtime_bundle_assembly",
+-        "lima_copy_shell_command_construction",
+-        "candidate_run_authorization_schema",
+-        "runner_integration_unit_tests",
++      "deniedScope": "The denied item runner_controller_integration outside this exception.",
++      "exceptionAllowed": [
++        "runtime_validation_entry_code",
++        "runtime_validation_workload_authoring",
++        "runtime_validation_unit_tests",
+         "test_tempdir_ledger_io"
+       ],
+-      "exceptionScope": "Only code and non-executing tests under packages/runner-controller connecting the Candidate artifact to the Controller (contract types, artifact handoff, runtime bundle, Lima copy / shell argv construction, candidate-run authorization schema). Every execution gate stays REFUSED and every execution constant stays unchanged.",
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM entry, its deterministic synthetic workload (written for this purpose; not a Candidate template, not the reference application) and non-executing tests under packages/runner-controller. The Candidate run entry stays REFUSED.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "runner_integration_execution_constant_change",
++      "deniedScope": "The denied item runner_integration_execution_constant_change outside this exception.",
++      "exceptionAllowed": [
++        "runtime_validation_gate_wiring"
++      ],
++      "exceptionScope": "Only wiring the existing B2 gates, OS adapter and capability for the RUNTIME_VALIDATION_1VM operation under packages/runner-controller, with tests that the CANDIDATE_RUN entry, CANDIDATE_RUN in CANDIDATE_OPERATIONS_ENABLED and the B2_SMOKE_1VM operation stay refused.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "guest_agent_execution",
++      "deniedScope": "The denied item guest_agent_execution outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "isolated_runtime_validation_execution",
++      "deniedScope": "The denied item isolated_runtime_validation_execution outside this exception.",
++      "exceptionAllowed": [
++        "human_terminal_runtime_validation_one_vm"
++      ],
++      "exceptionScope": "Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.",
+       "paths": [
+         "packages/runner-controller/**"
+       ]
+diff --git a/tools/b2-entry/test/authorization-migration.test.mjs b/tools/b2-entry/test/authorization-migration.test.mjs
+index a450ef3..fc25907 100644
+--- a/tools/b2-entry/test/authorization-migration.test.mjs
++++ b/tools/b2-entry/test/authorization-migration.test.mjs
+@@ -27,11 +27,11 @@ test('the frozen B2 Entry Closure authorization is the exact, unchanged B2 Entry
+ // Updated by the B2-P1b + P1d, B2-P1c, B2 real readiness, B2 pre-smoke hardening, B2 async boundary hardening, B2 OS
+ // binding safety closure, B2 process ownership closure, B2 durable ownership final safety (2026-11-05), B2 limited OS
+ // harness preparation, B2 limited OS execution preparation, B2 HS-01 real OS safety closure, B2 HS-01 real OS wiring
+-// source-only, B2 HS-01 execution entry code-only, B2 HS-01 CWD preflight code-only, synthetic product E2E CLI code-only (2026-11-06), synthetic CLI CI integration code-only and Phantom Studio client UI code-only (2026-11-07) and Core Generator code-only (2026-11-09) and Runner Integration code-only (Stage 2A) migrations: the live policy is now the Runner Integration code-only scope. The B2 Entry harness still refuses it exactly as it refused the earlier scopes.
+-test('the live policy is the Runner Integration code-only scope and is not accepted by the B2 Entry harness (no fallback, no union)', () => {
++// source-only, B2 HS-01 execution entry code-only, B2 HS-01 CWD preflight code-only, synthetic product E2E CLI code-only (2026-11-06), synthetic CLI CI integration code-only and Phantom Studio client UI code-only (2026-11-07) and Core Generator code-only (2026-11-09) and Runner Integration code-only (Stage 2A) and Runner Runtime Validation one-VM (Stage 2B) migrations: the live policy is now the Runner Runtime Validation one-VM scope. The B2 Entry harness still refuses it exactly as it refused the earlier scopes.
++test('the live policy is the Runner Runtime Validation one-VM scope and is not accepted by the B2 Entry harness (no fallback, no union)', () => {
+   const l = live();
+-  assert.equal(l.phase, 'core-runner-integration-code-only'); assert.equal(l.implementationAuthorizationScope, 'CORE_RUNNER_INTEGRATION_CODE_ONLY');
+-  assert.deepEqual(l.implementationAuthorizationBasis, { stage2ProposalCommit: 'a47ec50f7fea20e3a00c570c37ca898fade7c548', authorizedBy: 'human', date: '2026-11-09' });
++  assert.equal(l.phase, 'core-runner-runtime-validation-one-vm'); assert.equal(l.implementationAuthorizationScope, 'CORE_RUNNER_RUNTIME_VALIDATION_ONE_VM');
++  assert.deepEqual(l.implementationAuthorizationBasis, { stage2bAuditClosureCommit: '6189dfdc22d1ec61edc036237e7050df61ba9a8b', authorizedBy: 'PENDING_HUMAN_APPROVAL_BY', date: 'PENDING_HUMAN_APPROVAL_DATE', approvalRecord: 'PENDING_HUMAN_APPROVAL_RECORD' });
+   assert.equal(checkScope(l), 'PHASE_NOT_B2_ENTRY_CLOSURE');
+   // Combining the two scopes, or relabelling one with the other's phase / scope, is never SCOPE_OK.
+   const f = frozen();
+diff --git a/tools/prep/check.mjs b/tools/prep/check.mjs
+index 84a1214..5c98f98 100644
+--- a/tools/prep/check.mjs
++++ b/tools/prep/check.mjs
+@@ -458,6 +458,7 @@ const RUNNER_INTEGRATION_DENIED_EXCEPTIONS = [
+     exceptionScope: 'Only code and non-executing tests under packages/runner-controller connecting the Candidate artifact to the Controller (contract types, artifact handoff, runtime bundle, Lima copy / shell argv construction, candidate-run authorization schema). Every execution gate stays REFUSED and every execution constant stays unchanged.',
+     paths: RUNNER_INTEGRATION_RC_PATHS},
+ ];
++// RETIRED by the Runner Runtime Validation one-VM migration (Stage 2B): kept only in RETIRED_AUTHORIZATIONS_BY_PHASE.
+ const RUNNER_INTEGRATION_CODE_ONLY_AUTHORIZATION = {
+   scope: 'CORE_RUNNER_INTEGRATION_CODE_ONLY',
+   basis: {stage2ProposalCommit: 'a47ec50f7fea20e3a00c570c37ca898fade7c548', authorizedBy: 'human', date: '2026-11-09'},
+@@ -474,13 +475,64 @@ const RUNNER_INTEGRATION_CODE_ONLY_AUTHORIZATION = {
+     'isolated_runtime_validation_execution', 'real_candidate_execution', 'measured_evidence_issuance'],
+   deniedExceptions: RUNNER_INTEGRATION_DENIED_EXCEPTIONS,
+ };
++// Runner Runtime Validation, ONE VM (Stage 2B of docs/design/core/stage2/README.md; decision package
++// docs/design/core/stage2/stage2b-decision-package.md). Controlled isolation validation only: one fresh Lima 2.2.1 vz VM,
++// one deterministic synthetic workload written for this purpose (never a generated Candidate, never the reference
++// application), through the RUNTIME_VALIDATION_1VM operation, run by a human in a Terminal (H-05) with a signed,
++// single-use Human Authorization (H-03). All 104 earlier denied items stay in the same order and 10 are appended. The
++// execution-related denied items get exactly one exception each, scoped to that operation; Candidate / reference
++// execution, CANDIDATE_RUN, network, downloads, measured evidence, sharing and the Task A contract keep no exception.
++// Retires the Runner Integration code-only authorization (frozen fixture
++// tools/prep/fixtures/core-runner-integration-code-only-prep-policy.json).
++const RUNTIME_VALIDATION_RC_PATHS = ['packages/runner-controller/**'];
++const RUNTIME_VALIDATION_HUMAN_RUN_SCOPE = 'Only the RUNTIME_VALIDATION_1VM operation, started by a human in a macOS Terminal with a signed single-use Human Authorization consumed in the durable registry: one fresh Lima 2.2.1 vz VM from the approved image, the pinned Node.js 26.13.0 linux-arm64 runtime from the human-acquired archive (SHA-256 checked on the host and in the guest), the guest Runner Agent bound by its digest and one deterministic synthetic runtime-validation workload under packages/runner-controller, with exactly the Stage 2B limits (STAGE_2B_APPROVED_LIMITS, CPU included) applied and read back, only after evaluateReadiness returned GO, with the repository-external private data root and the designated temporary LIMA_HOME /private/tmp/prv2b[-id]. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro.';
++const RUNTIME_VALIDATION_GATE_SCOPE = 'Only wiring the existing B2 gates, OS adapter and capability for the RUNTIME_VALIDATION_1VM operation under packages/runner-controller, with tests that the CANDIDATE_RUN entry, CANDIDATE_RUN in CANDIDATE_OPERATIONS_ENABLED and the B2_SMOKE_1VM operation stay refused.';
++const RUNTIME_VALIDATION_EXCEPTION_TABLE = {
++  runner_agent: [['guest_agent_runtime_validation_enablement'], 'Only enabling the guest Runner Agent source for the RUNTIME_VALIDATION_1VM operation (enumerated operations, fixed invocation, strace only when already present, no tool installation).', ['packages/runner-controller/guest-agent/**']],
++  child_process_spawn: 'RUN', lima_invocation: 'RUN', real_lima_transport_execution: 'RUN', vm_lifecycle_execution: 'RUN', guest_execution: 'RUN', node_runtime_execution: 'RUN',
++  production_private_ledger_write: [['private_data_root_configuration'], 'Only the run ledgers, the private run registry (consumed nonces and the durable clock high-water mark: explicit one-time CLOCK_INITIALIZED, forward-only clock records, the clock head file) and the ownership journals of RUNTIME_VALIDATION_1VM runs under the human-chosen private data root outside the repository and outside temporary and cloud-synchronized folders (owner-only 0700, no symlink, closed layout, H-04); append-only, never deleted or rewritten by the Runner. Kiro never reads it.', ['packages/runner-controller/src/private-ledger-store.ts', 'packages/runner-controller/src/run-registry.ts', 'packages/runner-controller/src/ownership-journal.ts']],
++  real_execution_gate_enablement: 'GATE', b2_p2_and_later_execution_features: 'RUN', os_process_binding_execution: 'RUN', actual_process_signal_delivery: 'RUN',
++  approved_os_adapter_registration: 'GATE', production_capability_enablement: 'GATE', production_vm_config_write: 'RUN',
++  trusted_wall_clock_enablement: [['host_clock_adapter_binding'], 'Only binding the macOS host system clock (wall clock and monotonic clock) to the host-clock adapter of RUNTIME_VALIDATION_1VM authorizations, in one isolated source module, under the documented local host / operator trust assumption (HP-03-a). It is never claimed as an independent trusted-time attestation. The 1000 ms uncertainty bound, the backward / discontinuity checks and the signed issuance time stay enforced.', ['packages/runner-controller/src/host-clock.ts', 'packages/runner-controller/src/host-clock-source.ts', 'packages/runner-controller/src/runtime-validation-authorization.ts', 'packages/runner-controller/test/boundary.test.ts']],
++  production_ownership_journal_write: 'RUN',
++  trusted_human_key_enablement: [['trusted_public_key_registration'], 'Only adding the Ed25519 public key that the human generated and keeps outside the repository for Stage 2B (key id hd-stage2b-runtime-validation-1, key validity at most 7 days) to TRUSTED_OPERATION_KEYS with operations exactly [RUNTIME_VALIDATION_1VM]. TRUSTED_HUMAN_AUTHORIZATION_KEYS (B2_SMOKE_1VM) stays empty. No private key in the repository, the workspace or Kiro.', ['packages/runner-controller/src/runtime-validation-authorization.ts']],
++  actual_signal_zero_probe: 'RUN', real_os_binding_execution_enablement: 'GATE',
++  runner_controller_integration: [['runtime_validation_entry_code', 'runtime_validation_workload_authoring', 'runtime_validation_unit_tests', 'test_tempdir_ledger_io'], 'Only the RUNTIME_VALIDATION_1VM entry, its deterministic synthetic workload (written for this purpose; not a Candidate template, not the reference application) and non-executing tests under packages/runner-controller. The Candidate run entry stays REFUSED.', RUNTIME_VALIDATION_RC_PATHS],
++  runner_integration_execution_constant_change: 'GATE', guest_agent_execution: 'RUN', isolated_runtime_validation_execution: 'RUN',
++};
++// One exception per listed denied item, in the order of the denied list.
++const RUNTIME_VALIDATION_DENIED_EXCEPTIONS = RUNNER_INTEGRATION_CODE_ONLY_AUTHORIZATION.denied
++  .filter((d) => Object.hasOwn(RUNTIME_VALIDATION_EXCEPTION_TABLE, d))
++  .map((d) => {
++    const v = RUNTIME_VALIDATION_EXCEPTION_TABLE[d];
++    const [allowed, scope, paths] = v === 'RUN' ? [['human_terminal_runtime_validation_one_vm'], RUNTIME_VALIDATION_HUMAN_RUN_SCOPE, RUNTIME_VALIDATION_RC_PATHS]
++      : v === 'GATE' ? [['runtime_validation_gate_wiring'], RUNTIME_VALIDATION_GATE_SCOPE, RUNTIME_VALIDATION_RC_PATHS] : v;
++    return {denied: d, deniedScope: `The denied item ${d} outside this exception.`, exceptionAllowed: [...allowed], exceptionScope: scope, paths: [...paths]};
++  });
++const RUNTIME_VALIDATION_ONE_VM_AUTHORIZATION = {
++  scope: 'CORE_RUNNER_RUNTIME_VALIDATION_ONE_VM',
++  // The Human approval is NOT recorded yet: these placeholders make the proposal non-activatable (authorizationMatchesPolicy
++  // refuses any PENDING_HUMAN_APPROVAL value). At approval they are replaced by the human's decision record only.
++  basis: {stage2bAuditClosureCommit: '6189dfdc22d1ec61edc036237e7050df61ba9a8b', authorizedBy: 'PENDING_HUMAN_APPROVAL_BY', date: 'PENDING_HUMAN_APPROVAL_DATE', approvalRecord: 'PENDING_HUMAN_APPROVAL_RECORD'},
++  allowed: ['authorization_policy_migration', 'previous_policy_freezing', 'runtime_validation_entry_code',
++    'runtime_validation_workload_authoring', 'runtime_validation_gate_wiring', 'guest_agent_runtime_validation_enablement',
++    'trusted_public_key_registration', 'host_clock_adapter_binding', 'private_data_root_configuration',
++    'runtime_validation_unit_tests', 'test_tempdir_ledger_io', 'human_terminal_runtime_validation_one_vm',
++    'sanitized_runtime_validation_evidence', 'runtime_validation_documentation', 'next_human_gate_proposal_documentation',
++    'kiro_development_evidence'],
++  denied: [...RUNNER_INTEGRATION_CODE_ONLY_AUTHORIZATION.denied, 'candidate_or_reference_execution_in_runtime_validation',
++    'runtime_validation_more_than_one_vm', 'kiro_initiated_execution', 'guest_image_or_tool_installation',
++    'guest_network_enablement', 'raw_private_output_in_repository', 'runtime_validation_authorization_reuse',
++    'candidate_run_operation_enablement', 'stage2b_limit_change', 'clock_high_water_override'],
++  deniedExceptions: RUNTIME_VALIDATION_DENIED_EXCEPTIONS,
++};
+ const AUTHORIZATIONS_BY_PHASE = {'task-a-core-1': CORE_1_AUTHORIZATION, 'task-a-core-2-gates': CORE_2_GATES_AUTHORIZATION,
+   'task-a-core-2-correspondence': CORE_2_A1_A2_AUTHORIZATION, 'task-a-core-2-delta-control': CORE_2_A3_A4_AUTHORIZATION,
+   'task-a-finalization': TASK_A_FINALIZATION_AUTHORIZATION,
+   'task-a-integrity-amendment': TASK_A_INTEGRITY_AMENDMENT_AUTHORIZATION,
+   'task-b-b1-isolation': TASK_B_B1_ISOLATION_AUTHORIZATION,
+   'task-b-b2-entry-closure': TASK_B_B2_ENTRY_CLOSURE_AUTHORIZATION,
+-  'core-runner-integration-code-only': RUNNER_INTEGRATION_CODE_ONLY_AUTHORIZATION};
++  'core-runner-runtime-validation-one-vm': RUNTIME_VALIDATION_ONE_VM_AUTHORIZATION};
+ // Retired authorizations: recorded exactly (frozen fixture tools/prep/fixtures/b2-p1a-runner-policy-prep-policy.json) but
+ // never accepted again as a live policy. B2-P1a was superseded by the P1b + P1d offline scope; re-enabling it, falling back
+ // to it or combining it with the current scope is rejected.
+@@ -522,7 +574,9 @@ const RETIRED_AUTHORIZATIONS_BY_PHASE = {'task-b-b2-p1a-runner-policy': TASK_B_B
+   // Retired by the Core Generator code-only migration (frozen fixture tools/prep/fixtures/phantom-studio-client-ui-code-only-prep-policy.json).
+   'phantom-studio-client-ui-code-only': PHANTOM_STUDIO_CLIENT_UI_CODE_ONLY_AUTHORIZATION,
+   // Retired by the Runner Integration code-only migration (frozen fixture tools/prep/fixtures/core-generator-code-only-prep-policy.json).
+-  'core-generator-code-only': CORE_GENERATOR_CODE_ONLY_AUTHORIZATION};
++  'core-generator-code-only': CORE_GENERATOR_CODE_ONLY_AUTHORIZATION,
++  // Retired by the Runner Runtime Validation one-VM migration (frozen fixture tools/prep/fixtures/core-runner-integration-code-only-prep-policy.json).
++  'core-runner-integration-code-only': RUNNER_INTEGRATION_CODE_ONLY_AUTHORIZATION};
+ 
+ // True only for an exact copy of a retired authorization. Used to verify frozen fixtures; never grants anything.
+ export function retiredAuthorizationMatches(policy) {
+@@ -553,6 +607,8 @@ const CLOSED_PHASES = ['preparation', 'task-a-complete', 'task-b-design'];
+ // A closed phase with authorization false and no scope fields, or a scoped implementation phase
+ // with authorization true and exactly the scope this checker fixes for that phase.
+ export function authorizationMatchesPolicy(policy) {
++  // A proposal whose Human approval is not recorded is never an authorization (r4 audit, item 3).
++  if (JSON.stringify(policy?.implementationAuthorizationBasis ?? null).includes('PENDING_HUMAN_APPROVAL')) return false;
+   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+   if (policy.productImplementationAuthorized === false)
+     return CLOSED_PHASES.includes(policy.phase) && AUTHORIZATION_KEYS.every(key => !Object.hasOwn(policy, key));
+diff --git a/tools/prep/check.test.mjs b/tools/prep/check.test.mjs
+index 0be34d7..766e86d 100644
+--- a/tools/prep/check.test.mjs
++++ b/tools/prep/check.test.mjs
+@@ -558,7 +558,7 @@ function cgb(p){
+ }
+ const fromCg=fn=>p=>{cgb(p);fn(p);};
+ const asCg=fn=>asPolicy(fromCg(fn));
+-// Current state: CORE_RUNNER_INTEGRATION_CODE_ONLY (Stage 2A). 20 Allowed, 94 + 10 Denied, 7 phase-bound exceptions.
++// Retired: CORE_RUNNER_INTEGRATION_CODE_ONLY (Stage 2A). 20 Allowed, 94 + 10 Denied, 7 phase-bound exceptions.
+ // Code and non-executing tests only: every execution gate and execution constant of the B2 Runner stays as it is.
+ const RI_RC_PATHS=['packages/runner-controller/**'];
+ const RI_CONTROLLER_ITEMS=['runner_integration_contract_types','candidate_artifact_handoff','candidate_runtime_bundle_assembly','lima_copy_shell_command_construction','candidate_run_authorization_schema','runner_integration_unit_tests','test_tempdir_ledger_io'];
+@@ -568,7 +568,14 @@ const RI_BASIS={stage2ProposalCommit:'a47ec50f7fea20e3a00c570c37ca898fade7c548',
+ // The first proposal of this scope (basis 3c445ad) was not approved (H-16 moved the basis to a47ec50).
+ const RI_PROPOSAL_BASIS={stage1ImplementationCommit:'3c445adc493040c6f8163eeeec1dfab800b50aef',authorizedBy:'human',date:'2026-11-09'};
+ const RI_PROPOSED_POLICY=path.join(ROOT,'docs/design/core/stage2/proposed-prep-policy.r2.json');
+-const RI_EXCEPTIONS=()=>JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8')).implementationDeniedExceptions;
++// Retired by the Runner Runtime Validation one-VM migration (Stage 2B): frozen byte for byte.
++const FROZEN_RI_POLICY=path.join(ROOT,'tools/prep/fixtures/core-runner-integration-code-only-prep-policy.json');
++const FROZEN_RI_POLICY_SHA256='b05b5b31eea3188cf39c65f4fb7b55cf441f98c1f3fdd11286ae5012227f4a5b';
++const frozenRi=()=>JSON.parse(fs.readFileSync(FROZEN_RI_POLICY,'utf8'));
++const RI_EXCEPTIONS=()=>frozenRi().implementationDeniedExceptions;
++const rib=p=>{const f=frozenRi();for(const k of ['phase','implementationAuthorizationScope','implementationAuthorizationBasis','implementationAllowed','implementationDenied','implementationDeniedExceptions'])p[k]=structuredClone(f[k]);};
++const fromRi=fn=>p=>{rib(p);fn(p);};
++const asRi=fn=>asPolicy(fromRi(fn));
+ // The B2 execution constants that Stage 2A must not touch (runner_integration_execution_constant_change is denied).
+ const RI_EXECUTION_CONSTANTS=[
+   ['packages/runner-controller/src/execution-gate.ts','export const REAL_EXECUTION_ENABLED = false as const;'],
+@@ -601,17 +608,17 @@ test('B2 real readiness keeps every spawn, limactl / VM / smoke execution, gate
+   for(const item of [...P1A_ALLOWED,...P1BD_ALLOWED,...P1C_ALLOWED].filter(x=>!['task_b_traceability','kiro_development_evidence','task_b_design_alignment','test_tempdir_ledger_io','real_runtime_archive_offline_read'].includes(x)))
+     assert.ok(!RR_ALLOWED.includes(item),item);
+ });
+-test('current state: the Runner Integration code-only authorization (Stage 2A) is recognised exactly',()=>{
++test('current state: the Runner Runtime Validation one-VM authorization (Stage 2B) is recognised exactly',()=>{
+   const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
+-  assert.equal(policy.phase,'core-runner-integration-code-only');assert.equal(policy.productImplementationAuthorized,true);
+-  assert.equal(policy.implementationAuthorizationScope,'CORE_RUNNER_INTEGRATION_CODE_ONLY');
+-  assert.deepEqual(policy.implementationAuthorizationBasis,RI_BASIS);
+-  assert.deepEqual(policy.implementationAllowed,RI_ALLOWED);
+-  assert.deepEqual(policy.implementationDenied,[...CG_DENIED,...RI_ADDED_DENIED]);
+-  assert.equal(policy.implementationDeniedExceptions.length,7);
++  assert.equal(policy.phase,'core-runner-runtime-validation-one-vm');assert.equal(policy.productImplementationAuthorized,true);
++  assert.equal(policy.implementationAuthorizationScope,'CORE_RUNNER_RUNTIME_VALIDATION_ONE_VM');
++  assert.deepEqual(policy.implementationAuthorizationBasis,RV_BASIS);
++  assert.deepEqual(policy.implementationAllowed,RV_ALLOWED);
++  assert.deepEqual(policy.implementationDenied,[...CG_DENIED,...RI_ADDED_DENIED,...RV_ADDED_DENIED]);
++  assert.equal(policy.implementationDeniedExceptions.length,24);
+   assert.equal(policy.schemaVersion,1);assert.equal(policy.minimumNodeMajor,22);assert.equal(policy.newWorkspaceMcpServersAllowed,false);
+   assert.deepEqual(policy.baselineSha256,{'docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md':'8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05','docs/baseline/phantom-repro-product-quality-baseline-v1.md':'ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605'});
+-  for(const f of [frozenP1a(),frozenP1bd(),frozenP1c(),frozenRr(),frozenPs(),frozenAb(),frozenOs(),frozenPo(),frozenDo(),frozenLh(),frozenEp(),frozenSc(),frozenSw(),frozenEe(),frozenCp(),frozenSp(),frozenCi(),frozenUi(),frozenCg()])for(const k of ['schemaVersion','minimumNodeMajor','newWorkspaceMcpServersAllowed','baselineSha256'])assert.deepEqual(policy[k],f[k],k);
++  for(const f of [frozenP1a(),frozenP1bd(),frozenP1c(),frozenRr(),frozenPs(),frozenAb(),frozenOs(),frozenPo(),frozenDo(),frozenLh(),frozenEp(),frozenSc(),frozenSw(),frozenEe(),frozenCp(),frozenSp(),frozenCi(),frozenUi(),frozenCg(),frozenRi()])for(const k of ['schemaVersion','minimumNodeMajor','newWorkspaceMcpServersAllowed','baselineSha256'])assert.deepEqual(policy[k],f[k],k);
+   assert.equal(checkPreparation().ok,true);
+ });
+ test('synthetic CLI CI integration: the 59 earlier denied items are kept in order; the single exception is exact and leaves no Allowed / Denied contradiction',()=>{
+@@ -1497,7 +1504,7 @@ test('Core Generator: 81 earlier denied items kept in order, 13 appended; 18 all
+ });
+ test('Core Generator: package.json, the lockfile, verify.yml and apps/studio/package.json stay unchanged except the two recorded script appends; the generator has no package.json',()=>{
+   const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
+-  if(!['core-generator-code-only','core-runner-integration-code-only'].includes(policy.phase))return; // only while these scopes are live
++  if(!['core-generator-code-only','core-runner-integration-code-only','core-runner-runtime-validation-one-vm'].includes(policy.phase))return; // only while these scopes are live
+   const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
+   const {scripts,workspaces,...rest}=pkg;const {workspaces:_w,...baseRest}=CI_PACKAGE_JSON_NON_SCRIPT;
+   assert.deepEqual(rest,baseRest);assert.deepEqual(workspaces,UI_WORKSPACES_AFTER);
+@@ -1523,7 +1530,7 @@ test('Core Generator: the static boundary scanner rejects processes, network, ru
+ });
+ test('Core Generator: every file under packages/candidate-generator passes the static boundary and no symlink exists there',()=>{
+   const policy=JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
+-  if(!['core-generator-code-only','core-runner-integration-code-only'].includes(policy.phase))return; // only while these scopes are live
++  if(!['core-generator-code-only','core-runner-integration-code-only','core-runner-runtime-validation-one-vm'].includes(policy.phase))return; // only while these scopes are live
+   for(const file of generatorFiles(path.join(ROOT,'packages/candidate-generator'))){
+     const rel=path.relative(ROOT,file);
+     if(!/\.(ts|mts|cts|js|mjs|cjs)$/.test(file))continue;
+@@ -1654,44 +1661,44 @@ test('Runner Integration: the live policy equals the reviewed proposal artifact
+ });
+ test('Runner Integration authorization is accepted only as an exact match: every exception removed, widened, re-targeted, duplicated or carried over is rejected',t=>{
+   for(const item of ['real_candidate_execution','isolated_runtime_validation_execution','measured_evidence_issuance','child_process_spawn','lima_invocation','guest_execution','network_access','generated_candidate_execution','reference_fixture_execution','measured_pass','one_vm_smoke_execution','candidate_run_authorization_enablement','sharing','git_push','root_test_script_generator_inclusion','candidate_generator_interface'])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed.push(item);})),false,item);
+-  for(const item of [...CG_DENIED,...RI_ADDED_DENIED])assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false,item);
+-  for(const item of RI_ALLOWED)assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false,item);
+-  assert.equal(matchesAny(asPolicy(p=>{delete p.implementationDeniedExceptions;})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=[];})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions=structuredClone(CG_EXCEPTIONS);})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(...structuredClone(CG_EXCEPTIONS.slice(1)));})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.reverse();})),false);
++    assert.equal(matchesAny(asRi(p=>{p.implementationAllowed.push(item);})),false,item);
++  for(const item of [...CG_DENIED,...RI_ADDED_DENIED])assert.equal(matchesAny(asRi(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false,item);
++  for(const item of RI_ALLOWED)assert.equal(matchesAny(asRi(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false,item);
++  assert.equal(matchesAny(asRi(p=>{delete p.implementationDeniedExceptions;})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions=[];})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions=structuredClone(CG_EXCEPTIONS);})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions.push(...structuredClone(CG_EXCEPTIONS.slice(1)));})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions.reverse();})),false);
+   for(let i=0;i<7;i++){
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.splice(i,1);})),false,i);
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));})),false,i);
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].denied='child_process_spawn';})),false,i);
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('real_candidate_execution');})),false,i);
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';})),false,i);
++    assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions.splice(i,1);})),false,i);
++    assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));})),false,i);
++    assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions[i].denied='child_process_spawn';})),false,i);
++    assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('real_candidate_execution');})),false,i);
++    assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';})),false,i);
+     for(const paths of [['**'],['packages/**'],['packages/runner-controller/**','packages/verifier-core/**'],['tools/**'],['packages/runner-controller/../verifier-core/**']])
+-      assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[i].paths=paths;})),false,i);
++      assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions[i].paths=paths;})),false,i);
+   }
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDeniedExceptions[6].file='package.json';})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationDeniedExceptions[6].file='package.json';})),false);
+   for(const build of [cgb,uib,cib,spb,cpb,finalization])
+-    assert.equal(matchesAny(asPolicy(p=>{const e=p.implementationDeniedExceptions;build(p);p.implementationDeniedExceptions=e;})),false);
++    assert.equal(matchesAny(asRi(p=>{const e=p.implementationDeniedExceptions;build(p);p.implementationDeniedExceptions=e;})),false);
+   for(const scope of ['CORE_RUNNER_INTEGRATION','CORE_RUNNER_INTEGRATION_ONE_VM_ONLY','CORE_RUNNER_RUNTIME_VALIDATION_ONE_VM','CORE_CANDIDATE_EXECUTION_ONE_VM','CORE_GENERATOR_CODE_ONLY'])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationScope=scope;})),false,scope);
++    assert.equal(matchesAny(asRi(p=>{p.implementationAuthorizationScope=scope;})),false,scope);
+   for(const phase of ['core-runner-integration','core-runner-runtime-validation-one-vm','core-candidate-execution-one-vm','core-generator-code-only'])
+-    assert.equal(matchesAny(asPolicy(p=>{p.phase=phase;})),false,phase);
++    assert.equal(matchesAny(asRi(p=>{p.phase=phase;})),false,phase);
+   for(const basis of [CG_BASIS,{...RI_BASIS,...CG_BASIS},{...RI_BASIS,date:'2026-11-10'},{...RI_BASIS,authorizedBy:'kiro'},{...RI_BASIS,stage2ProposalCommit:'b01270c000000000000000000000000000000000'},RI_PROPOSAL_BASIS,{...RI_PROPOSAL_BASIS,...RI_BASIS},{stage2ProposalCommit:'3c445adc493040c6f8163eeeec1dfab800b50aef',authorizedBy:'human',date:'2026-11-09'}])
+-    assert.equal(matchesAny(asPolicy(p=>{p.implementationAuthorizationBasis={...basis};})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=[...p.implementationAllowed].reverse();})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationDenied.push('extra_denied_item');})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.productImplementationAuthorized=false;})),false);
+-  assert.equal(matchesAny(asPolicy(p=>{p.implementationAllowed=[...new Set([...RI_ALLOWED,...CG_ALLOWED])];})),false);
++    assert.equal(matchesAny(asRi(p=>{p.implementationAuthorizationBasis={...basis};})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationAllowed=[...p.implementationAllowed].reverse();})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationDenied.push('extra_denied_item');})),false);
++  assert.equal(matchesAny(asRi(p=>{p.productImplementationAuthorized=false;})),false);
++  assert.equal(matchesAny(asRi(p=>{p.implementationAllowed=[...new Set([...RI_ALLOWED,...CG_ALLOWED])];})),false);
+   // Representative cases through the full file-based check.
+   for(const fn of [p=>{p.implementationAllowed.push('real_candidate_execution');},p=>{p.implementationAllowed.push('isolated_runtime_validation_execution');},
+     p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!=='measured_evidence_issuance');},p=>{delete p.implementationDeniedExceptions;},
+     p=>{p.implementationDeniedExceptions[6].paths=['**'];},p=>{p.implementationDeniedExceptions[1].exceptionAllowed.push('guest_agent_execution');},
+     p=>{p.implementationDeniedExceptions.push(structuredClone(UI_EXCEPTIONS.find(e=>e.denied==='child_process_spawn')));},
+     p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';},p=>{const e=p.implementationDeniedExceptions;cgb(p);p.implementationDeniedExceptions=e;}])
+-    rejects(t,d=>update(d,'prep-policy.json',fn),'preparation_scope_changed');
++    rejects(t,d=>update(d,'prep-policy.json',fromRi(fn)),'preparation_scope_changed');
+ });
+ test('the Core Generator code-only authorization is frozen with a fixed SHA-256 and recorded exactly as retired (with its own exceptions only)',()=>{
+   assert.equal(createHash('sha256').update(fs.readFileSync(FROZEN_CG_POLICY)).digest('hex'),FROZEN_CG_POLICY_SHA256);
+@@ -1713,3 +1720,133 @@ test('re-enabling the Core Generator code-only authorization is rejected (exact
+   for(const from of [fromCg,fromUi])
+     rejects(t,d=>update(d,'prep-policy.json',from(p=>{p.implementationAllowed=[...RI_ALLOWED];p.implementationDenied=[...CG_DENIED,...RI_ADDED_DENIED];p.implementationDeniedExceptions=RI_EXCEPTIONS();})),'preparation_scope_changed');
+ });
++
++// Current state: CORE_RUNNER_RUNTIME_VALIDATION_ONE_VM (Stage 2B). 16 Allowed, 104 + 10 Denied, 24 phase-bound exceptions,
++// one per execution-related denied item, in denied-list order. Controlled isolation validation of one VM with a
++// deterministic synthetic workload, run by a human; Candidate / reference execution and CANDIDATE_RUN keep no exception.
++const RV_ALLOWED=['authorization_policy_migration','previous_policy_freezing','runtime_validation_entry_code','runtime_validation_workload_authoring','runtime_validation_gate_wiring','guest_agent_runtime_validation_enablement','trusted_public_key_registration','host_clock_adapter_binding','private_data_root_configuration','runtime_validation_unit_tests','test_tempdir_ledger_io','human_terminal_runtime_validation_one_vm','sanitized_runtime_validation_evidence','runtime_validation_documentation','next_human_gate_proposal_documentation','kiro_development_evidence'];
++const RV_ADDED_DENIED=['candidate_or_reference_execution_in_runtime_validation','runtime_validation_more_than_one_vm','kiro_initiated_execution','guest_image_or_tool_installation','guest_network_enablement','raw_private_output_in_repository','runtime_validation_authorization_reuse','candidate_run_operation_enablement','stage2b_limit_change','clock_high_water_override'];
++const RV_BASIS={stage2bAuditClosureCommit:'6189dfdc22d1ec61edc036237e7050df61ba9a8b',authorizedBy:'PENDING_HUMAN_APPROVAL_BY',date:'PENDING_HUMAN_APPROVAL_DATE',approvalRecord:'PENDING_HUMAN_APPROVAL_RECORD'};
++// Built from parts so that the approval substitution never turns it into the recorded value.
++const PENDING_BY=['PENDING','HUMAN','APPROVAL','BY'].join('_');
++// r4 audit item 2: the behavior refusal tests (Candidate run, B2 Smoke, single-use grant) are pinned while Stage 2B is live.
++const RV_REFUSAL_BOUNDARY_TEST=['packages/runner-controller/test/stage2b-refusal-boundary.test.ts','0bb18d1aef90a59de20dcba1385dba945584a4d33f1629e66d5c0df5597a7a88'];
++// STAGE2B-R5-DESIGN-20261110-01 + r6 audit P0-1 / P0-2: the mandatory entry admission (readiness GO over verifier-issued
++// preflight evidence only, private root, single grant claim, no post-execution acceptance before execution) is pinned too.
++const RV_ENTRY_ADMISSION_TEST=['packages/runner-controller/test/stage2b-entry-admission.test.ts','7183ddaff9cf27b96b3cc38ec73b1fa8e79f2ee7b15c3916e2254a3257a6a1c3'];
++const RV_PROPOSED_POLICY=path.join(ROOT,'docs/design/core/stage2/proposed-prep-policy.stage2b.r9.json');
++const RV_RUN_DENIED=['child_process_spawn','lima_invocation','real_lima_transport_execution','vm_lifecycle_execution','guest_execution','node_runtime_execution','b2_p2_and_later_execution_features','os_process_binding_execution','actual_process_signal_delivery','production_vm_config_write','production_ownership_journal_write','actual_signal_zero_probe','guest_agent_execution','isolated_runtime_validation_execution'];
++const RV_GATE_DENIED=['real_execution_gate_enablement','approved_os_adapter_registration','production_capability_enablement','real_os_binding_execution_enablement','runner_integration_execution_constant_change'];
++const RV_NO_EXCEPTION=['generated_candidate_execution','generated_candidate_import_or_evaluation','reference_fixture_execution','real_candidate_execution','in_process_candidate_or_target_execution','production_target_execution','real_user_project_execution','full_runner_execution_engine','network_access','node_runtime_download','one_vm_smoke_execution','candidate_run_authorization_enablement','registry_dependency_materialization','dependency_materialization_pipeline','reference_snapshot_in_candidate_vm','expected_observation_substitution','measured_pass','measured_verification_enablement','measured_evidence_generation_or_change','measured_runrecord_emission','measured_evidence_issuance','synthetic_evidence_promotion_to_measured','real_os_verified_evidence_generation','real_os_verified_evidence_issuance','cli_runner_recorded_minting','trust_anchor_or_signing_key_generation','os_lifecycle_harness_execution_enablement','ci_real_os_job_execution','candidate_generator','task_a_verifier_or_contract_change','sharing','git_push','pr_merge','dependency_addition','package_lock_change','apps_studio_change','ci_workflow_change','aws','full_probe_execution','b2_entry_probe_execution','packaging_or_distribution','installer_publication_or_release_upload','auto_update','telemetry_or_crash_report_upload','repository_settings_change','protected_or_ignored_path_access','ui'];
++const livePolicy=()=>JSON.parse(fs.readFileSync(path.join(ROOT,'prep-policy.json'),'utf8'));
++const asRv=fn=>{const p=livePolicy();fn(p);return p;};
++
++test('Runner Runtime Validation: 104 earlier denied items kept in order, 10 appended; 16 allowed; 24 exceptions in denied-list order; no Candidate or reference execution',()=>{
++  const p=livePolicy();
++  if(p.phase!=='core-runner-runtime-validation-one-vm')return; // only while this scope is live
++  const RV_DENIED=[...CG_DENIED,...RI_ADDED_DENIED,...RV_ADDED_DENIED];
++  assert.equal(RV_DENIED.length,114);assert.equal(new Set(RV_DENIED).size,114);assert.deepEqual(p.implementationDenied,RV_DENIED);
++  assert.deepEqual(p.implementationAllowed,RV_ALLOWED);for(const a of RV_ALLOWED)assert.ok(!RV_DENIED.includes(a),a);
++  const ex=p.implementationDeniedExceptions;
++  assert.deepEqual(ex.map(e=>e.denied),RV_DENIED.filter(d=>[...RV_RUN_DENIED,...RV_GATE_DENIED,'runner_agent','production_private_ledger_write','trusted_wall_clock_enablement','trusted_human_key_enablement','runner_controller_integration'].includes(d)));
++  for(const e of ex){
++    assert.deepEqual(Object.keys(e),['denied','deniedScope','exceptionAllowed','exceptionScope','paths'],e.denied);
++    for(const a of e.exceptionAllowed)assert.ok(RV_ALLOWED.includes(a),a);
++    for(const q of e.paths)assert.ok(['packages/runner-controller/**','packages/runner-controller/guest-agent/**','packages/runner-controller/src/human-authorization.ts','packages/runner-controller/src/runtime-validation-authorization.ts','packages/runner-controller/src/host-clock.ts','packages/runner-controller/src/host-clock-source.ts','packages/runner-controller/test/boundary.test.ts','packages/runner-controller/src/private-ledger-store.ts','packages/runner-controller/src/run-registry.ts','packages/runner-controller/src/ownership-journal.ts'].includes(q),`${e.denied}: ${q}`);
++  }
++  for(const d of RV_RUN_DENIED)assert.deepEqual(ex.find(e=>e.denied===d).exceptionAllowed,['human_terminal_runtime_validation_one_vm'],d);
++  for(const d of RV_GATE_DENIED)assert.deepEqual(ex.find(e=>e.denied===d).exceptionAllowed,['runtime_validation_gate_wiring'],d);
++  for(const e of ex.filter(e=>e.exceptionAllowed.includes('human_terminal_runtime_validation_one_vm')))assert.match(e.exceptionScope,/RUNTIME_VALIDATION_1VM.*human in a macOS Terminal.*STAGE_2B_APPROVED_LIMITS, CPU included.*evaluateReadiness returned GO.*\/private\/tmp\/prv2b\[-id\]\. Never a generated Candidate, never the reference application, never more than one VM, never network inside the unit, never by Kiro\./,e.denied);
++  assert.deepEqual(ex.find(e=>e.denied==='trusted_human_key_enablement').paths,['packages/runner-controller/src/runtime-validation-authorization.ts']);
++  assert.match(ex.find(e=>e.denied==='trusted_human_key_enablement').exceptionScope,/TRUSTED_OPERATION_KEYS with operations exactly \[RUNTIME_VALIDATION_1VM\]\. TRUSTED_HUMAN_AUTHORIZATION_KEYS \(B2_SMOKE_1VM\) stays empty\./);
++  assert.match(ex.find(e=>e.denied==='trusted_wall_clock_enablement').exceptionScope,/local host \/ operator trust assumption \(HP-03-a\)\. It is never claimed as an independent trusted-time attestation\. The 1000 ms uncertainty bound/);
++  assert.deepEqual(ex.find(e=>e.denied==='runner_agent').paths,['packages/runner-controller/guest-agent/**']);
++  // The private data root exception is limited to the three store modules (no wider write path), append-only.
++  assert.deepEqual(ex.find(e=>e.denied==='production_private_ledger_write').paths,['packages/runner-controller/src/private-ledger-store.ts','packages/runner-controller/src/run-registry.ts','packages/runner-controller/src/ownership-journal.ts']);
++  assert.match(ex.find(e=>e.denied==='production_private_ledger_write').exceptionScope,/explicit one-time CLOCK_INITIALIZED, forward-only clock records.*append-only, never deleted or rewritten by the Runner\./);
++  // Allowed items outside every exception: migration, documentation, sanitized evidence and development evidence only.
++  const exItems=new Set(ex.flatMap(e=>e.exceptionAllowed));
++  assert.deepEqual(RV_ALLOWED.filter(x=>!exItems.has(x)),['authorization_policy_migration','previous_policy_freezing','sanitized_runtime_validation_evidence','runtime_validation_documentation','next_human_gate_proposal_documentation','kiro_development_evidence']);
++  // Candidate / reference execution, CANDIDATE_RUN, network, downloads, measured, sharing and the contract get no exception.
++  for(const name of [...RV_NO_EXCEPTION,...RV_ADDED_DENIED])assert.ok(RV_DENIED.includes(name)&&!ex.some(e=>e.denied===name),name);
++  for(const item of RV_ALLOWED)assert.ok(!/candidate_execution|candidate_run|reference_fixture|network|download|measured|shar|publish|packag|push|merge|studio|issuance/.test(item),item);
++});
++test('Runner Runtime Validation: the Candidate run stays refused in code; scripts, lockfile and workflows unchanged',()=>{
++  if(livePolicy().phase!=='core-runner-runtime-validation-one-vm')return; // only while this scope is live
++  const orchestrator=fs.readFileSync(path.join(ROOT,'packages/runner-controller/src/candidate-run-orchestrator.ts'),'utf8');
++  assert.ok(orchestrator.includes("rules.push('candidate_run_executor_not_implemented');"));
++  // The live basis is a recorded Human approval, never a placeholder.
++  const basis=livePolicy().implementationAuthorizationBasis;
++  assert.equal(basis.authorizedBy,'human');assert.match(basis.date,/^\d{4}-\d{2}-\d{2}$/);assert.match(basis.approvalRecord,/^HD-[A-Z0-9-]{4,64}$/);
++  // The refusal boundary tests are unchanged and listed in the package test run.
++  for(const [f,h] of [RV_REFUSAL_BOUNDARY_TEST,RV_ENTRY_ADMISSION_TEST])assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,f))).digest('hex'),h,f);
++  // H-02: the approved Stage 2B limits stay exactly as reviewed (stage2b_limit_change is denied without exception).
++  const rv=fs.readFileSync(path.join(ROOT,'packages/runner-controller/src/runtime-validation-authorization.ts'),'utf8');
++  assert.ok(rv.includes("  trialWallMs: 5000, graceMs: 1000, memoryMiB: 512, diskMiB: 64, pids: 128, stdoutBytes: 65536, stderrBytes: 65536, cpuPercent: 100,\n  maxVms: 1, maxTrials: 1, runBudgetMs: 900000,\n"));
++  const executor=fs.readFileSync(path.join(ROOT,'packages/runner-controller/src/candidate-executor.ts'),'utf8');
++  assert.ok(executor.includes("const v = verifyCandidateAuthorization(authorization, 'CANDIDATE_RUN');")&&executor.includes("return Object.freeze({ ok: false as const, rules: Object.freeze([...new Set(rules)]) });"));
++  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
++  for(const c of CG_SCRIPT_CHANGES)assert.equal(pkg.scripts[c.script],c.after,c.script);
++  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'package-lock.json'))).digest('hex'),CG_PACKAGE_LOCK_SHA256);
++  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,'.github/workflows/verify.yml'))).digest('hex'),CI_VERIFY_WORKFLOW_SHA256);
++});
++test('Runner Runtime Validation: the live policy equals the reviewed proposal artifact byte for byte',()=>{
++  if(livePolicy().phase!=='core-runner-runtime-validation-one-vm'||!fs.existsSync(RV_PROPOSED_POLICY))return;
++  assert.deepEqual(fs.readFileSync(path.join(ROOT,'prep-policy.json')),fs.readFileSync(RV_PROPOSED_POLICY));
++});
++test('Runner Runtime Validation authorization is accepted only as an exact match: no Candidate / reference execution, no widening, no carry-over',t=>{
++  if(livePolicy().phase!=='core-runner-runtime-validation-one-vm')return; // only while this scope is live
++  assert.equal(authorizationMatchesPolicy(livePolicy()),true);
++  for(const item of ['generated_candidate_execution','reference_fixture_execution','real_candidate_execution','network_access','node_runtime_download','one_vm_smoke_execution','candidate_run_authorization_enablement','measured_evidence_issuance','sharing','git_push','runner_integration_documentation','guest_runner_agent_source'])
++    assert.equal(matchesAny(asRv(p=>{p.implementationAllowed.push(item);})),false,item);
++  for(const item of [...CG_DENIED,...RI_ADDED_DENIED,...RV_ADDED_DENIED])assert.equal(matchesAny(asRv(p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!==item);})),false,item);
++  for(const item of RV_ALLOWED)assert.equal(matchesAny(asRv(p=>{p.implementationAllowed=p.implementationAllowed.filter(x=>x!==item);})),false,item);
++  assert.equal(matchesAny(asRv(p=>{delete p.implementationDeniedExceptions;})),false);
++  assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions=RI_EXCEPTIONS();})),false);
++  assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions.push(...RI_EXCEPTIONS());})),false);
++  for(const name of RV_NO_EXCEPTION)
++    assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions.push({denied:name,deniedScope:'x',exceptionAllowed:['human_terminal_runtime_validation_one_vm'],exceptionScope:'x',paths:['packages/runner-controller/**']});})),false,name);
++  for(let i=0;i<24;i++){
++    assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions.splice(i,1);})),false,i);
++    assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions.push(structuredClone(p.implementationDeniedExceptions[i]));})),false,i);
++    assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions[i].denied='generated_candidate_execution';})),false,i);
++    assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions[i].exceptionAllowed.push('real_candidate_execution');})),false,i);
++    assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions[i].exceptionScope+=' And anything else.';})),false,i);
++    if(livePolicy().implementationDeniedExceptions[i].exceptionAllowed.includes('human_terminal_runtime_validation_one_vm'))
++      assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions[i].exceptionScope=p.implementationDeniedExceptions[i].exceptionScope.replace('never more than one VM','up to 24 VMs');})),false,i);
++    for(const paths of [['**'],['packages/**'],['packages/runner-controller/**','packages/candidate-generator/**'],['tools/**']])
++      assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions[i].paths=paths;})),false,i);
++  }
++  assert.equal(matchesAny(asRv(p=>{p.implementationDeniedExceptions.reverse();})),false);
++  for(const scope of ['CORE_RUNNER_INTEGRATION_CODE_ONLY','CORE_CANDIDATE_EXECUTION_ONE_VM','CORE_RUNNER_RUNTIME_VALIDATION'])
++    assert.equal(matchesAny(asRv(p=>{p.implementationAuthorizationScope=scope;})),false,scope);
++  for(const phase of ['core-runner-integration-code-only','core-candidate-execution-one-vm','core-runner-runtime-validation'])
++    assert.equal(matchesAny(asRv(p=>{p.phase=phase;})),false,phase);
++  for(const basis of [RI_BASIS,{...RV_BASIS,authorizedBy:'kiro'},{...RV_BASIS,date:'1999-01-01'},{...RV_BASIS,stage2bAuditClosureCommit:'951ea9b000000000000000000000000000000000'},{...RV_BASIS,stage2bAuditClosureCommit:'9672e99abcd36d34418314721a74089a95d7a87f'},{stage2bClockRegistryCommit:'6279301e4443e2d0cf782737166a8dd468d7eb9a',authorizedBy:'human',date:'2026-11-09'},{...RV_BASIS,authorizedBy:PENDING_BY},{stage2bFinalGateCommit:'d2f823df1e765c25f70191126fce46eb9a5a5d6f',authorizedBy:'human',date:'2026-11-09'},{stage2bReadinessCommit:'9358f8eb0369a54bd9eac8c4e15044ce25f3d0f2',authorizedBy:'human',date:'2026-11-09'},{stage2aFinalClosureCommit:'96839cd64cffbb6a19fcdbdf0ab09e812e8a3bc8',authorizedBy:'human',date:'2026-11-09'},{...RV_BASIS,...RI_BASIS}])
++    assert.equal(matchesAny(asRv(p=>{p.implementationAuthorizationBasis={...basis};})),false);
++  assert.equal(matchesAny(asRv(p=>{p.productImplementationAuthorized=false;})),false);
++  assert.equal(matchesAny(asRv(p=>{p.implementationAllowed=[...new Set([...RV_ALLOWED,...RI_ALLOWED])];})),false);
++  for(const fn of [p=>{p.implementationAllowed.push('real_candidate_execution');},p=>{p.implementationAllowed.push('generated_candidate_execution');},
++    p=>{p.implementationDenied=p.implementationDenied.filter(x=>x!=='reference_fixture_execution');},p=>{delete p.implementationDeniedExceptions;},
++    p=>{p.implementationDeniedExceptions[1].paths=['**'];},p=>{p.implementationAuthorizationBasis.authorizedBy='kiro';},
++    p=>{p.implementationDeniedExceptions.push({denied:'network_access',deniedScope:'x',exceptionAllowed:['human_terminal_runtime_validation_one_vm'],exceptionScope:'x',paths:['packages/runner-controller/**']});}])
++    rejects(t,d=>update(d,'prep-policy.json',fn),'preparation_scope_changed');
++});
++test('the Runner Integration code-only authorization is frozen with a fixed SHA-256 and recorded exactly as retired (with its own exceptions only)',()=>{
++  assert.equal(createHash('sha256').update(fs.readFileSync(FROZEN_RI_POLICY)).digest('hex'),FROZEN_RI_POLICY_SHA256);
++  const f=frozenRi();
++  assert.equal(f.phase,'core-runner-integration-code-only');assert.equal(f.implementationAuthorizationScope,'CORE_RUNNER_INTEGRATION_CODE_ONLY');
++  assert.deepEqual(f.implementationAuthorizationBasis,RI_BASIS);assert.deepEqual(f.implementationAllowed,RI_ALLOWED);assert.deepEqual(f.implementationDenied,[...CG_DENIED,...RI_ADDED_DENIED]);
++  assert.equal(f.implementationDeniedExceptions.length,7);
++  assert.equal(retiredAuthorizationMatches(f),true);assert.equal(authorizationMatchesPolicy(f),false);
++  assert.equal(retiredAuthorizationMatches({...f,implementationDeniedExceptions:livePolicy().implementationDeniedExceptions}),false);
++  const {implementationDeniedExceptions:_e,...noException}=f;assert.equal(retiredAuthorizationMatches(noException),false);
++});
++test('re-enabling the Runner Integration code-only authorization is rejected (exact copy, byte-identical fixture, widened or unioned)',t=>{
++  rejects(t,d=>update(d,'prep-policy.json',rib),'preparation_scope_changed');
++  rejects(t,d=>fs.copyFileSync(FROZEN_RI_POLICY,path.join(d,'prep-policy.json')),'preparation_scope_changed');
++  for(const item of RV_ALLOWED.filter(x=>!RI_ALLOWED.includes(x)))assert.equal(matchesAny(asRi(p=>{p.implementationAllowed.push(item);})),false,item);
++  rejects(t,d=>update(d,'prep-policy.json',fromRi(p=>{p.implementationAuthorizationScope='CORE_RUNNER_RUNTIME_VALIDATION_ONE_VM';})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromRi(p=>{p.implementationDeniedExceptions.push(...structuredClone(livePolicy().implementationDeniedExceptions));})),'preparation_scope_changed');
++  rejects(t,d=>update(d,'prep-policy.json',fromRi(p=>{p.implementationAllowed=[...new Set([...RI_ALLOWED,...RV_ALLOWED])];})),'preparation_scope_changed');
++});
+diff --git a/tools/prep/fixtures/core-runner-integration-code-only-prep-policy.json b/tools/prep/fixtures/core-runner-integration-code-only-prep-policy.json
+new file mode 100644
+index 0000000..890d9ae
+--- /dev/null
++++ b/tools/prep/fixtures/core-runner-integration-code-only-prep-policy.json
+@@ -0,0 +1,232 @@
++{
++  "schemaVersion": 1,
++  "phase": "core-runner-integration-code-only",
++  "productImplementationAuthorized": true,
++  "implementationAuthorizationScope": "CORE_RUNNER_INTEGRATION_CODE_ONLY",
++  "implementationAuthorizationBasis": {
++    "stage2ProposalCommit": "a47ec50f7fea20e3a00c570c37ca898fade7c548",
++    "authorizedBy": "human",
++    "date": "2026-11-09"
++  },
++  "implementationAllowed": [
++    "authorization_policy_migration",
++    "previous_policy_freezing",
++    "runner_integration_contract_types",
++    "candidate_artifact_handoff",
++    "candidate_runtime_bundle_assembly",
++    "fixture_dependency_materialization_code",
++    "lima_copy_shell_command_construction",
++    "guest_runner_agent_source",
++    "engagement_observer_source",
++    "observation_extraction_code",
++    "runrecord_assembly_code",
++    "candidate_run_authorization_schema",
++    "generator_runner_contract_alignment",
++    "candidate_reference_fixture_authoring",
++    "runner_integration_unit_tests",
++    "generator_test_tempdir_io",
++    "test_tempdir_ledger_io",
++    "runner_integration_documentation",
++    "next_human_gate_proposal_documentation",
++    "kiro_development_evidence"
++  ],
++  "implementationDenied": [
++    "runner_agent",
++    "full_runner_execution_engine",
++    "child_process_spawn",
++    "lima_invocation",
++    "real_lima_transport_execution",
++    "vm_lifecycle_execution",
++    "network_access",
++    "guest_execution",
++    "node_runtime_download",
++    "node_runtime_execution",
++    "production_target_execution",
++    "real_user_project_execution",
++    "production_private_ledger_write",
++    "real_execution_gate_enablement",
++    "one_vm_smoke_execution",
++    "full_probe_execution",
++    "b2_entry_probe_execution",
++    "measured_pass",
++    "measured_verification_enablement",
++    "measured_evidence_generation_or_change",
++    "aws",
++    "git_push",
++    "pr_merge",
++    "candidate_generator",
++    "automatic_phantom_generation",
++    "engagement_extractor_implementation",
++    "observation_extractor_registry_implementation",
++    "runrecord_full_acquisition",
++    "dependency_materialization_pipeline",
++    "sharing",
++    "ui",
++    "github_integration_product_feature",
++    "public_verification_summary_generation",
++    "real_world_bug_e2e",
++    "b2_p2_and_later_execution_features",
++    "os_process_binding_execution",
++    "trust_anchor_or_signing_key_generation",
++    "actual_process_signal_delivery",
++    "actual_os_process_lifecycle_testing",
++    "approved_os_adapter_registration",
++    "production_capability_enablement",
++    "production_vm_config_write",
++    "trusted_wall_clock_enablement",
++    "production_ownership_journal_write",
++    "os_lifecycle_harness_execution_enablement",
++    "real_os_verified_evidence_generation",
++    "real_os_verified_evidence_issuance",
++    "ci_real_os_job_execution",
++    "trusted_human_key_enablement",
++    "actual_signal_zero_probe",
++    "real_os_binding_execution_enablement",
++    "real_os_primitive_release",
++    "repository_settings_change",
++    "cli_runner_recorded_minting",
++    "in_process_candidate_or_target_execution",
++    "task_a_verifier_or_contract_change",
++    "synthetic_evidence_promotion_to_measured",
++    "runner_controller_integration",
++    "ci_workflow_or_root_test_script_integration",
++    "ci_workflow_change",
++    "root_npm_script_set_change",
++    "root_npm_script_change_beyond_synthetic_cli_inclusion",
++    "package_json_non_script_change",
++    "dependency_addition",
++    "package_lock_change",
++    "renderer_verdict_generation",
++    "renderer_evidence_mutation",
++    "renderer_node_integration",
++    "renderer_arbitrary_command_execution",
++    "ipc_unlisted_or_unvalidated_channel",
++    "external_navigation_or_remote_content",
++    "file_access_outside_user_selected_bundle_settings_or_saved_draft",
++    "runner_adapter_execution",
++    "ui_backend_operation_simulation",
++    "unapproved_or_generated_asset_substitution",
++    "auto_update",
++    "telemetry_or_crash_report_upload",
++    "developer_id_signing_or_notarization",
++    "installer_publication_or_release_upload",
++    "dependency_outside_approved_list",
++    "studio_ci_electron_e2e_without_workflow_gate",
++    "generated_candidate_execution",
++    "generated_candidate_import_or_evaluation",
++    "reference_fixture_execution",
++    "generator_model_or_api_connectivity",
++    "reference_source_copy_as_generated_candidate",
++    "independence_claim_from_digest_only",
++    "generator_input_outside_declared_fixtures",
++    "generator_write_outside_test_tempdir",
++    "candidate_admission_as_execution_permission",
++    "generated_candidate_promotion_to_verified_or_shareable",
++    "apps_studio_change",
++    "packaging_or_distribution",
++    "protected_or_ignored_path_access",
++    "runner_integration_execution_constant_change",
++    "guest_agent_execution",
++    "registry_dependency_materialization",
++    "measured_runrecord_emission",
++    "expected_observation_substitution",
++    "reference_snapshot_in_candidate_vm",
++    "candidate_run_authorization_enablement",
++    "isolated_runtime_validation_execution",
++    "real_candidate_execution",
++    "measured_evidence_issuance"
++  ],
++  "implementationDeniedExceptions": [
++    {
++      "denied": "candidate_generator",
++      "deniedScope": "Any Candidate Generator.",
++      "exceptionAllowed": [
++        "generator_runner_contract_alignment",
++        "candidate_reference_fixture_authoring",
++        "generator_test_tempdir_io"
++      ],
++      "exceptionScope": "Only aligning the existing deterministic generator under packages/candidate-generator with the Runner contract (stdout-json/v1 observations, Runner-supplied scenario input, closed extractor and method ids), amending its hand-written synthetic fixtures (package manifests, a reference driver), and its tests writing to test temporary directories. Generated files and fixtures are data: never executed, imported, required or evaluated. No model, network, process, Runner, Lima or VM.",
++      "paths": [
++        "packages/candidate-generator/**"
++      ]
++    },
++    {
++      "denied": "runner_agent",
++      "deniedScope": "Any Runner Agent.",
++      "exceptionAllowed": [
++        "guest_runner_agent_source"
++      ],
++      "exceptionScope": "Only the source of the guest Runner Agent under packages/runner-controller, checked statically and with fake facts. It is never copied into a VM, started or executed.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "engagement_extractor_implementation",
++      "deniedScope": "Any engagement extractor.",
++      "exceptionAllowed": [
++        "engagement_observer_source"
++      ],
++      "exceptionScope": "Only the engagement observer and trace parser source under packages/runner-controller, tested on synthetic trace text. No tracer is started.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "observation_extractor_registry_implementation",
++      "deniedScope": "Any observation extractor registry.",
++      "exceptionAllowed": [
++        "observation_extraction_code"
++      ],
++      "exceptionScope": "Only the closed extractor registry of design.md 9.1 under packages/runner-controller, tested on synthetic bytes. No process output is read.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "runrecord_full_acquisition",
++      "deniedScope": "Acquiring RunRecords from runs.",
++      "exceptionAllowed": [
++        "runrecord_assembly_code"
++      ],
++      "exceptionScope": "Only assembling Task A RunRecords from synthetic facts under packages/runner-controller, validated with the Task A public API. evidenceClass measured is never emitted.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "dependency_materialization_pipeline",
++      "deniedScope": "Any dependency materialization.",
++      "exceptionAllowed": [
++        "fixture_dependency_materialization_code"
++      ],
++      "exceptionScope": "Only building the TargetArtifactManifest and the read-only dependency tree of a synthetic package from the generator fixtures, in memory or in test temporary directories. No registry, lockfile install, network or script.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    },
++    {
++      "denied": "runner_controller_integration",
++      "deniedScope": "Integrating the Runner Controller with other packages.",
++      "exceptionAllowed": [
++        "runner_integration_contract_types",
++        "candidate_artifact_handoff",
++        "candidate_runtime_bundle_assembly",
++        "lima_copy_shell_command_construction",
++        "candidate_run_authorization_schema",
++        "runner_integration_unit_tests",
++        "test_tempdir_ledger_io"
++      ],
++      "exceptionScope": "Only code and non-executing tests under packages/runner-controller connecting the Candidate artifact to the Controller (contract types, artifact handoff, runtime bundle, Lima copy / shell argv construction, candidate-run authorization schema). Every execution gate stays REFUSED and every execution constant stays unchanged.",
++      "paths": [
++        "packages/runner-controller/**"
++      ]
++    }
++  ],
++  "minimumNodeMajor": 22,
++  "newWorkspaceMcpServersAllowed": false,
++  "baselineSha256": {
++    "docs/baseline/phantom-repro-kiro-handoff-design-v1.1.md": "8a93f7a6b8ff426c56303a0e721ab498e8329407e9618151ea72957af3a0fb05",
++    "docs/baseline/phantom-repro-product-quality-baseline-v1.md": "ffa5b0206675835a642f104fd16fcc743d512c658e8b1da24ff0170801f9c605"
++  }
++}

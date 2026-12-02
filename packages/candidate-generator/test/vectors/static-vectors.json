@@ -1,0 +1,486 @@
+{
+  "vectorsFormat": "phantom-repro/candidate-static-vectors/v1",
+  "notice": [
+    "Test data only. Each vector overlays files on the generated Candidate and names the failure code the static reader must report.",
+    "Kept as JSON (not code) because the repository boundary scan rejects these constructs in any generator code file. Nothing here is executed, imported or evaluated."
+  ],
+  "vectors": [
+    {
+      "name": "builtin outside the allow list (process control)",
+      "files": {
+        "src/extra.mjs": "import { spawn } from 'node:child_process';\nexport const s = spawn;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "builtin without the node: prefix",
+      "files": {
+        "src/extra.mjs": "import fs from 'fs';\nexport const f = fs;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "network builtin",
+      "files": {
+        "src/extra.mjs": "import net from 'node:net';\nexport const n = net;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "http builtin",
+      "files": {
+        "src/extra.mjs": "import https from 'node:https';\nexport const h = https;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "worker builtin",
+      "files": {
+        "src/extra.mjs": "import { Worker as W } from 'node:worker_threads';\nexport const w = W;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "vm builtin",
+      "files": {
+        "src/extra.mjs": "import vm from 'node:vm';\nexport const v = vm;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "URL import",
+      "files": {
+        "src/extra.mjs": "import x from 'https://example.invalid/x.mjs';\nexport const y = x;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "data URL import",
+      "files": {
+        "src/extra.mjs": "import x from 'data:text/javascript,export default 1';\nexport const y = x;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "absolute path import",
+      "files": {
+        "src/extra.mjs": "import x from '/etc/hosts';\nexport const y = x;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "escaped specifier hiding a forbidden builtin",
+      "files": {
+        "src/extra.mjs": "import x from 'node:child\\u005fprocess';\nexport const y = x;\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "re-export from a forbidden builtin",
+      "files": {
+        "src/extra.mjs": "export { spawn } from 'node:child_process';\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "side-effect import of a forbidden builtin",
+      "files": {
+        "src/extra.mjs": "import 'node:dns';\n"
+      },
+      "expect": "forbidden_import"
+    },
+    {
+      "name": "dynamic import",
+      "files": {
+        "src/extra.mjs": "export async function load(p) { return import(p); }\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "require",
+      "files": {
+        "src/extra.mjs": "const r = require('candy-counter');\nexport { r };\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "eval",
+      "files": {
+        "src/extra.mjs": "export const v = eval('1');\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "Function constructor",
+      "files": {
+        "src/extra.mjs": "export const f = new Function('return 1');\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "constructor chain via computed key",
+      "files": {
+        "src/extra.mjs": "export const F = [].map['constructor'];\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "environment access",
+      "files": {
+        "src/extra.mjs": "export const v = process.env.HOME;\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "computed environment access",
+      "files": {
+        "src/extra.mjs": "export const v = process['env'];\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "process binding",
+      "files": {
+        "src/extra.mjs": "export const b = process.binding('fs');\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "process kill",
+      "files": {
+        "src/extra.mjs": "process.kill(1);\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "bare process reference",
+      "files": {
+        "src/extra.mjs": "const p = process;\nexport { p };\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "globalThis",
+      "files": {
+        "src/extra.mjs": "globalThis.leak = 1;\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "network global",
+      "files": {
+        "src/extra.mjs": "fetch('https://example.invalid/');\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "socket global",
+      "files": {
+        "src/extra.mjs": "export const s = new WebSocket('wss://example.invalid/');\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "worker global",
+      "files": {
+        "src/extra.mjs": "export const w = new Worker('x.mjs');\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "import.meta member outside the allow list",
+      "files": {
+        "src/extra.mjs": "export const r = import.meta.resolve('x');\n"
+      },
+      "expect": "forbidden_construct"
+    },
+    {
+      "name": "undeclared dependency",
+      "files": {
+        "src/extra.mjs": "import pad from 'left-pad';\nexport const p = pad;\n"
+      },
+      "expect": "undeclared_dependency"
+    },
+    {
+      "name": "dependency subpath",
+      "files": {
+        "src/extra.mjs": "import x from 'candy-counter/lib/internal.js';\nexport const y = x;\n"
+      },
+      "expect": "undeclared_dependency"
+    },
+    {
+      "name": "scoped undeclared dependency",
+      "files": {
+        "src/extra.mjs": "import x from '@scope/pkg';\nexport const y = x;\n"
+      },
+      "expect": "undeclared_dependency"
+    },
+    {
+      "name": "unresolved relative import",
+      "files": {
+        "src/extra.mjs": "import x from './missing.mjs';\nexport const y = x;\n"
+      },
+      "expect": "unresolved_relative_import"
+    },
+    {
+      "name": "relative import escaping the candidate",
+      "files": {
+        "src/extra.mjs": "import x from '../../outside.mjs';\nexport const y = x;\n"
+      },
+      "expect": "absolute_or_escaping_path"
+    },
+    {
+      "name": "escaping path literal",
+      "files": {
+        "src/extra.mjs": "export const p = '../../../etc/passwd';\n"
+      },
+      "expect": "absolute_or_escaping_path"
+    },
+    {
+      "name": "absolute path literal",
+      "files": {
+        "src/extra.mjs": "export const p = '/Users/someone/project/file.txt';\n"
+      },
+      "expect": "absolute_or_escaping_path"
+    },
+    {
+      "name": "windows absolute path literal",
+      "files": {
+        "src/extra.mjs": "export const p = 'C:\\\\Users\\\\someone';\n"
+      },
+      "expect": "absolute_or_escaping_path"
+    },
+    {
+      "name": "file URL literal",
+      "files": {
+        "src/extra.mjs": "export const p = 'file:///etc/hosts';\n"
+      },
+      "expect": "absolute_or_escaping_path"
+    },
+    {
+      "name": "protected env path literal",
+      "files": {
+        "src/extra.mjs": "export const p = 'config/.env';\n"
+      },
+      "expect": "protected_path_reference"
+    },
+    {
+      "name": "protected key path literal",
+      "files": {
+        "src/extra.mjs": "export const p = 'home/.ssh/id_ed25519';\n"
+      },
+      "expect": "protected_path_reference"
+    },
+    {
+      "name": "private evidence path literal",
+      "files": {
+        "src/extra.mjs": "export const p = 'x/.phantom-private/raw';\n"
+      },
+      "expect": "protected_path_reference"
+    },
+    {
+      "name": "reference path literal",
+      "files": {
+        "src/extra.mjs": "export const p = 'fixtures/reference/candy-counter-synthetic/consumer/trick-or-treat-tally.js';\n"
+      },
+      "expect": "reference_path_reference"
+    },
+    {
+      "name": "reference consumer import",
+      "files": {
+        "src/extra.mjs": "import { tallyBag } from 'trick-or-treat-tally';\nexport const t = tallyBag;\n"
+      },
+      "expect": "reference_path_reference"
+    },
+    {
+      "name": "regular expression literal",
+      "files": {
+        "src/extra.mjs": "export const r = /abc/;\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "division",
+      "files": {
+        "src/extra.mjs": "export const half = (a) => a / 2;\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "template literal with a substitution",
+      "files": {
+        "src/extra.mjs": "export const s = (b) => `a${b}`;\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "escape outside a string",
+      "files": {
+        "src/extra.mjs": "const \\u0065val = 1;\nexport { x };\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "non-ASCII identifier",
+      "files": {
+        "src/extra.mjs": "export const café = 1;\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "private name",
+      "files": {
+        "src/extra.mjs": "class A { #x = 1; }\nexport { A };\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "hashbang",
+      "files": {
+        "src/extra.mjs": "#!/usr/bin/env node\nexport const a = 1;\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "unterminated string",
+      "files": {
+        "src/extra.mjs": "export const a = 'open;\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "unterminated comment",
+      "files": {
+        "src/extra.mjs": "/* open\nexport const a = 1;\n"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "CommonJS file",
+      "files": {
+        "src/extra.cjs": "module.exports = 1;\n"
+      },
+      "expect": "unsupported_file_type"
+    },
+    {
+      "name": "plain .js file",
+      "files": {
+        "src/extra.js": "export const a = 1;\n"
+      },
+      "expect": "unsupported_file_type"
+    },
+    {
+      "name": "shell script",
+      "files": {
+        "run.sh": "echo hi\n"
+      },
+      "expect": "unsupported_file_type"
+    },
+    {
+      "name": "path traversal in the file list",
+      "files": {
+        "../escape.mjs": "export const a = 1;\n"
+      },
+      "expect": "unsafe_path"
+    },
+    {
+      "name": "sensitive directory name",
+      "files": {
+        "secrets/data.json": "{}\n"
+      },
+      "expect": "protected_path_reference"
+    },
+    {
+      "name": "nested package.json",
+      "files": {
+        "sub/package.json": "{\"name\":\"x\"}\n"
+      },
+      "expect": "dependency_manifest_invalid"
+    },
+    {
+      "name": "package.json with an install script",
+      "files": {
+        "package.json": "{\"name\":\"phantom-candy-counter-tally\",\"version\":\"0.0.0\",\"private\":true,\"type\":\"module\",\"dependencies\":{\"candy-counter\":\"1.0.0\"},\"scripts\":{\"postinstall\":\"node x.mjs\"}}"
+      },
+      "expect": "dependency_manifest_invalid"
+    },
+    {
+      "name": "package.json with a floating version",
+      "files": {
+        "package.json": "{\"name\":\"phantom-candy-counter-tally\",\"version\":\"0.0.0\",\"private\":true,\"type\":\"module\",\"dependencies\":{\"candy-counter\":\"^1.0.0\"}}"
+      },
+      "expect": "dependency_manifest_invalid"
+    },
+    {
+      "name": "package.json with an extra dependency",
+      "files": {
+        "package.json": "{\"name\":\"phantom-candy-counter-tally\",\"version\":\"0.0.0\",\"private\":true,\"type\":\"module\",\"dependencies\":{\"candy-counter\":\"1.0.0\",\"left-pad\":\"1.3.0\"}}"
+      },
+      "expect": "undeclared_dependency"
+    },
+    {
+      "name": "package.json without the type module",
+      "files": {
+        "package.json": "{\"name\":\"phantom-candy-counter-tally\",\"version\":\"0.0.0\",\"private\":true,\"dependencies\":{\"candy-counter\":\"1.0.0\"}}"
+      },
+      "expect": "dependency_manifest_invalid"
+    },
+    {
+      "name": "declared dependency never imported",
+      "files": {
+        "src/phantom-tally.mjs": "export const a = 1;\n"
+      },
+      "expect": "unused_declared_dependency"
+    },
+    {
+      "name": "JSON data with an absolute path",
+      "files": {
+        "data/extra.json": "{\"path\":\"/etc/hosts\"}"
+      },
+      "expect": "absolute_or_escaping_path"
+    },
+    {
+      "name": "JSON data naming the reference",
+      "files": {
+        "data/extra.json": "{\"from\":\"trick-or-treat-tally\"}"
+      },
+      "expect": "reference_path_reference"
+    },
+    {
+      "name": "JSON data that does not parse",
+      "files": {
+        "data/extra.json": "{\"a\":"
+      },
+      "expect": "unsupported_syntax"
+    },
+    {
+      "name": "invalid UTF-8 is not readable",
+      "files": {
+        "src/extra.mjs": {
+          "bytesHex": "6578706f727420636f6e737420613d27ff273b0a"
+        }
+      },
+      "expect": "unsupported_syntax"
+    }
+  ],
+  "clean": [
+    {
+      "name": "clean extra module",
+      "files": {
+        "src/extra.mjs": "export const extra = Object.freeze({ count: 1 });\n"
+      }
+    },
+    {
+      "name": "clean JSON data",
+      "files": {
+        "data/extra.json": "{\"label\":\"OK\",\"items\":[\"a\",\"b\"]}"
+      }
+    },
+    {
+      "name": "property named like a keyword",
+      "files": {
+        "src/extra.mjs": "export const o = { value: 1 };\nexport const v = o.value;\n"
+      }
+    }
+  ]
+}
