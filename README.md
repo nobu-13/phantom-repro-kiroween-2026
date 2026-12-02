@@ -90,8 +90,9 @@ code behaves as designed against fakes; they are not measurements of a real syst
 
 ## Quick start (synthetic tests only)
 
-This public repository `nobu-13/phantom-repro-kiroween-2026` was exported from the audited source `3677d05` of the
-private development repository; the development history (from 2026-11-02) stays there and is not part of this one.
+The public repository `nobu-13/phantom-repro-kiroween-2026` holds the audited source exported from the private
+development repository (commit `295c501`, from `3677d05`); the development history (from 2026-11-02) stays in the
+private repository.
 
 ```sh
 git clone https://github.com/nobu-13/phantom-repro-kiroween-2026.git phantom-repro
@@ -121,11 +122,14 @@ Everything Phantom Studio shows in this build is **synthetic**. Measured verific
 measured, `REAL_OS_VERIFIED` is never issued, and no VM or isolated run happens. A PASS is the Verifier's result on a
 hand-written fixture (`SYNTHETIC · NOT REAL_OS VERIFIED`), not a measurement of a real application.
 
-**State: verified by the maintainer from a clean source tree, not yet from the public repository.** On 2026-12-02 the
-maintainer ran these steps in a separate directory extracted with `git archive 46542b1`: install, Electron, launch,
-Generate (`GENERATED · NOT RUN`), PASS, FAIL, REJECTED and Re-verify behaved as described, and the Studio unit tests
-passed (474 / 474), see [gui-acceptance.md](apps/studio/docs/gui-acceptance.md), "Clean source human run". A clone
-of the public GitHub repository, another Mac and Intel Macs are NOT_RUN.
+**State (2026-12-02, maintainer runs on macOS, see [gui-acceptance.md](apps/studio/docs/gui-acceptance.md)):**
+- From an anonymous clone of the public repository (commit `295c501`): `npm ci`, the Electron install, the CLI
+  results (PASS, FAIL `target_was_mocked`, REJECTED `bundle_file_sha256_mismatch`), the Studio unit tests (474 / 474)
+  and the Studio build passed. The Studio window was started, but its five operations (Generate, PASS, FAIL,
+  REJECTED, Re-verify) were **not yet checked by eye from the public clone** (NOT_PROVEN).
+- From a clean source tree (`git archive 46542b1`): the same setup and all five Studio operations behaved as
+  described.
+- Another Mac and Intel Macs are NOT_RUN.
 
 Needs macOS, Node.js 22.18.0 or later (the Studio runs above used v26.8.1 on arm64) and network access for
 `npm ci` and the Electron binary. Electron is pinned to 45.2.3 by `package-lock.json`, which records no install

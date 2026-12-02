@@ -302,6 +302,30 @@ GitHub repository: no public repository exists yet, so a public clone is NOT_RUN
 
 All bundles are synthetic: PASS is the Verifier's result on a hand-written fixture, not a real-environment result.
 
+### Public clone human run (public repository, commit `295c501`, 2026-12-02)
+
+Separate from the clean source run above. The maintainer cloned the public repository
+`https://github.com/nobu-13/phantom-repro-kiroween-2026` anonymously at commit
+`295c50124e508f6fb18e5d8a48e1d2700801ab5c` (exported from `3677d05`; only README lines 93–94 differ) and ran the
+checks below. The agent received the results as a report, not as a log.
+
+| Item | Class | Result |
+|---|---|---|
+| Anonymous clone | HUMAN_VERIFIED | succeeded |
+| `npm ci --ignore-scripts` | HUMAN_VERIFIED | succeeded |
+| Electron install | HUMAN_VERIFIED | succeeded |
+| CLI: baseline | HUMAN_VERIFIED | PASS, as expected |
+| CLI: mocked-phantom | HUMAN_VERIFIED | FAIL `target_was_mocked`, as expected |
+| CLI: tampered-sha | HUMAN_VERIFIED | REJECTED `bundle_file_sha256_mismatch`, as expected |
+| Vitest | HUMAN_VERIFIED | 474 / 474, 23 / 23 files, 22.46 s |
+| Studio build and build check | HUMAN_VERIFIED | `PHANTOM_STUDIO_BUILD_OK`, `PHANTOM_STUDIO_BUILD_VERIFY_OK` |
+| Summary line of the maintainer's script | HUMAN_VERIFIED | `PUBLIC CLONE TESTS PASSED` shown |
+| Studio GUI: Generate, PASS, FAIL, REJECTED, Re-verify from disk | **NOT_PROVEN** | Electron was started, but this run has no visual result for the five operations; not PUBLIC_CLONE_GUI_HUMAN_VERIFIED until the maintainer reports it |
+| Exit codes, Node.js version, machine | NOT_PROVEN by the agent | not in the report |
+| `npm audit` | open | 9 advisories (1 critical, 2 high, 6 moderate), all in development dependencies; production-only audit 0 (saved `npm audit` results dated 2026-12-02 08:33 PST); not fixed |
+
+The GUI results from the clean source run above (`46542b1`) are not carried over to this run.
+
 ## Step 6 — Application exit
 
 Playwright closes the app itself (G-17). After a manual launch (step 3), quit with Cmd+Q. Check that no process is

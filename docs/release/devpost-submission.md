@@ -100,17 +100,21 @@ receives typed view data over IPC.
 - Phantom generation works only for the bundled invented case `candy-counter`.
 - Bundles are integrity-checked but not signed: a consistently rewritten bundle is accepted.
 - Generate is unavailable in a packaged app; packaging and installation have never been run.
-- The setup was verified by the maintainer from a clean source tree (`git archive` of the release candidate), not yet
-  from a clone of the public repository, and only on the maintainer's Mac.
+- The setup was verified by the maintainer on macOS: from an anonymous clone of the public repository (install,
+  CLI results, unit tests, build) and from a clean source tree (also the five Studio operations). The Studio
+  operations have not yet been checked by eye from the public clone.
+- `npm audit` reports 9 advisories in development-only dependencies (packaging and test tools); the production-only
+  audit reports none. They are not fixed in this build.
 - Running the four cells, sharing and Evidence export are disabled in Studio, with the reasons shown.
 
 ## Judge Quick Start (macOS, from source)
 
 Needs macOS (tested on arm64), Node.js 22.18.0 or later, and network access for `npm ci` and the Electron binary.
-Verified by the maintainer from a clean source tree (2026-12-02); a clone of the public repository is not yet tested.
+Install, CLI, unit tests and build verified by the maintainer from an anonymous clone of the public repository
+(2026-12-02); the Studio window steps were verified from a clean source tree and are not yet checked from the clone.
 
 ```sh
-git clone <public repository URL> phantom-repro && cd phantom-repro
+git clone https://github.com/nobu-13/phantom-repro-kiroween-2026.git phantom-repro && cd phantom-repro
 npm ci --ignore-scripts
 node node_modules/electron/install.js        # downloads the Electron 45.2.3 binary
 DEMO="$(mktemp -d "${TMPDIR:-/tmp}/phantom-demo.XXXXXX")"
